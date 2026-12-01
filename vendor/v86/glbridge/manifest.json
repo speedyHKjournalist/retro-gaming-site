@@ -1,5 +1,5 @@
 {
-  "revision": "64378aa6ca60e754a869",
+  "revision": "4654a7d151dd5d403df8",
   "files": [
     "libv86-webgpu.js",
     "d3d9_shader_worker.js",

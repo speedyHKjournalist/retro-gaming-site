@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Run after `make -C ../v86 build/libv86.js build/v86.wasm build/cpu-worker.js build/v86-bochs-vga.js glbridge`.
-// The core files go to the site root (app.js loads the CPU worker, the wasm
-// and the display plugin with the revision of game.html's libv86.js tag, so
-// all four are always from one build); the graphics bundle to vendor/v86/glbridge.
+// Run after `make -C ../v86 build/libv86.js build/v86.wasm build/cpu-worker.js glbridge`.
+// The runtime and device plugins share the revision in game.html's libv86.js
+// tag. The WebGPU graphics bundle goes to vendor/v86/glbridge.
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +12,7 @@ const graphics = join(v86, "build/glbridge");
 const manifest = JSON.parse(await readFile(join(graphics, "manifest.json"), "utf8"));
 const output = join(site, "vendor/v86/glbridge");
 // Validate every input before replacing any site assets.
-const names = ["libv86.js", "v86.wasm", "cpu-worker.js", "v86-bochs-vga.js"];
+const names = ["libv86.js", "v86.wasm", "cpu-worker.js", "v86-bochs-vga.js", "v86-ne2k.js", "v86-sb16.js"];
 const core = await Promise.all(names.map(name => readFile(join(v86, "build", name))));
 const assets = await Promise.all(manifest.files.map(name => readFile(join(graphics, name))));
 await mkdir(output, { recursive: true });

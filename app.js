@@ -508,6 +508,12 @@ function attachEmulatorListeners(emulator, gameId) {
         const placeholder = document.getElementById("screen_placeholder");
         if (placeholder) placeholder.classList.add("is-hidden");
     });
+
+    emulator.add_listener("emulator-error", function(error) {
+        hideProgress();
+        const message = (error?.message || String(error)).split("\n", 1)[0];
+        updateStatus("Emulator error: " + message);
+    });
 }
 
 // Game launcher function

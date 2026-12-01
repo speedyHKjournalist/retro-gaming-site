@@ -9,16 +9,17 @@ requires the updated driver; see [driver build and deployment](v86gl_driver/READ
 After changing v86 or its graphics runtime, build and refresh the site:
 
 ```sh
-make -C ../v86 build/libv86.js build/v86.wasm build/cpu-worker.js build/v86-bochs-vga.js glbridge
+make -C ../v86 build/libv86.js build/v86.wasm build/cpu-worker.js glbridge
 node utils/sync-v86.mjs ../v86
 ```
 
 Run these commands from the retro-gaming-site root. The sync tool copies the
-v86 core (`libv86.js`, `v86.wasm`, the CPU worker `cpu-worker.js` and the
-Bochs VGA display plugin `v86-bochs-vga.js`, all to the site root) and the
-generated graphics bundle/worker resources, and updates the page's
-cache-busting versions: the four core files share one revision, which
-`app.js` reads from the `libv86.js` tag and puts on the other three. `vendor/v86/` contains generated assets:
+v86 core (`libv86.js`, `v86.wasm`, `cpu-worker.js`) and the Bochs VGA,
+NE2000 and SB16 device plugins (`v86-bochs-vga.js`, `v86-ne2k.js`,
+`v86-sb16.js`) to the site root. It also copies the generated graphics
+bundle and worker resources and updates the page's cache-busting versions.
+The runtime and device plugins share the revision in the `libv86.js` tag.
+`vendor/v86/` contains generated assets:
 commit them with the core files (the site is deployed from Git, and without
 them a game fails with "graphics_proxy requires libv86-webgpu.js").
 

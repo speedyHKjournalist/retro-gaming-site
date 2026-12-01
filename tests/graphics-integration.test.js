@@ -26,6 +26,8 @@ test("site attaches graphics diagnostics after v86 loads and leaves canvas lifec
     assert.equal(window.v86gl, adapter);
     events.get("download-progress")({ lengthComputable: true, loaded: 5, total: 10 });
     assert.equal(document.getElementById("progress_bar").style.width, "50%");
+    events.get("emulator-error")(new Error("Snapshot could not start\nWorker stack"));
+    assert.equal(document.getElementById("status_text").innerText, "Emulator error: Snapshot could not start");
 });
 
 test("rapid launches wait for the previous canvas/device teardown", async () => {

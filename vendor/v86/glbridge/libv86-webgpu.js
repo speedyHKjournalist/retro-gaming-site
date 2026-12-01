@@ -1,4 +1,4 @@
-globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
+globalThis.V86GL_BUILD_REVISION = "4654a7d151dd5d403df8";
 (function(module, require) {
 globalThis.V86SVGADXFormats = [["","","",1,1,0],["bgra8unorm","srbmx","",1,1,4],["bgra8unorm","srbm","unorm8x4-bgra",1,1,4],["rgba8unorm","srbme","",1,1,2],["rgba8unorm","srbmxe","",1,1,2],["rgba8unorm","srbme","",1,1,2],["rgba8unorm","srbme","",1,1,2],["depth32float","dum","",1,1,4],["depth16unorm","dum","",1,1,2],["depth24plus-stencil8","dum","",1,1,4],["","","",1,1,2],["rgba8unorm","se","",1,1,1],["","","",1,1,1],["","","",1,1,2],["rgba8unorm","se","",1,1,2],["bc1-rgba-unorm","s","",4,4,8],["bc2-rgba-unorm","s","",4,4,16],["bc2-rgba-unorm","s","",4,4,16],["bc3-rgba-unorm","s","",4,4,16],["bc3-rgba-unorm","s","",4,4,16],["","","",1,1,2],["","","",1,1,2],["","","",1,1,4],["","","",1,1,3],["rgba16float","srbm","float16x4",1,1,8],["rgba32float","srb","float32x4",1,1,16],["rgb10a2unorm","srbme","",1,1,4],["","","",1,1,2],["","","",1,1,4],["","","",1,1,2],["","","",1,1,4],["","","",1,1,4],["rgba8unorm","srbe","",1,1,1],["r16float","srbm","float16",1,1,2],["r32float","srb","float32",1,1,4],["rg16float","srbm","float16x2",1,1,4],["rg32float","srb","float32x2",1,1,8],["","","",1,1,1],["depth24plus","dum","",1,1,4],["","","",1,1,4],["rg16uint","ue","",1,1,4],["rgba16uint","ue","",1,1,8],["","","",2,1,4],["","","",2,1,4],["","","",2,2,6],["","","",1,1,4],["rgba32float","srb","float32x4",1,1,16],["rgba32uint","ur","uint32x4",1,1,16],["rgba32sint","ur","sint32x4",1,1,16],["rgba32float","se","float32x3",1,1,12],["rgba32float","se","float32x3",1,1,12],["rgba32uint","ue","uint32x3",1,1,12],["rgba32sint","ue","sint32x3",1,1,12],["rgba16float","srbm","float16x4",1,1,8],["rgba16uint","urm","uint16x4",1,1,8],["rgba32float","srbe","snorm16x4",1,1,8],["rgba16sint","urm","sint16x4",1,1,8],["rg32float","srb","float32x2",1,1,8],["rg32uint","ur","uint32x2",1,1,8],["rg32sint","ur","sint32x2",1,1,8],["depth32float-stencil8","du","",1,1,8],["depth32float-stencil8","du","",1,1,8],["depth32float-stencil8","u","",1,1,8],["depth32float-stencil8","u","",1,1,8],["rgb10a2unorm","srbm","unorm10-10-10-2",1,1,4],["rgb10a2uint","urm","pull:uint10-10-10-2",1,1,4],["rg11b10ufloat","srb","pull:ufloat11-11-10",1,1,4],["rgba8unorm","srbm","unorm8x4",1,1,4],["rgba8unorm","srbm","unorm8x4",1,1,4],["rgba8unorm-srgb","srbm","",1,1,4],["rgba8uint","urm","uint8x4",1,1,4],["rgba8sint","urm","sint8x4",1,1,4],["rg16float","srbm","float16x2",1,1,4],["rg16uint","urm","uint16x2",1,1,4],["rg16sint","urm","sint16x2",1,1,4],["r32float","srb","float32",1,1,4],["depth32float","dum","",1,1,4],["r32uint","urm","uint32",1,1,4],["r32sint","urm","sint32",1,1,4],["depth24plus-stencil8","dum","",1,1,4],["depth24plus-stencil8","dum","",1,1,4],["depth24plus-stencil8","u","",1,1,4],["depth24plus-stencil8","u","",1,1,4],["rg8unorm","srbm","unorm8x2",1,1,2],["rg8unorm","srbm","unorm8x2",1,1,2],["rg8uint","urm","uint8x2",1,1,2],["rg8sint","urm","sint8x2",1,1,2],["r16float","srbm","float16",1,1,2],["r32float","srbe","unorm16",1,1,2],["r16uint","urm","uint16",1,1,2],["r32float","srbe","snorm16",1,1,2],["r16sint","urm","sint16",1,1,2],["r8unorm","srbm","unorm8",1,1,1],["r8unorm","srbm","unorm8",1,1,1],["r8uint","urm","uint8",1,1,1],["r16float","srbe","snorm8",1,1,1],["r8sint","urm","sint8",1,1,1],["","","",1,1,1],["rgb9e5ufloat","s","",1,1,4],["rgba8unorm","se","",2,1,4],["rgba8unorm","se","",2,1,4],["bc1-rgba-unorm","s","",4,4,8],["bc1-rgba-unorm-srgb","s","",4,4,8],["bc2-rgba-unorm","s","",4,4,16],["bc2-rgba-unorm-srgb","s","",4,4,16],["bc3-rgba-unorm","s","",4,4,16],["bc3-rgba-unorm-srgb","s","",4,4,16],["bc4-r-unorm","s","",4,4,8],["bc4-r-unorm","s","",4,4,8],["bc4-r-snorm","s","",4,4,8],["bc5-rg-unorm","s","",4,4,16],["bc5-rg-unorm","s","",4,4,16],["bc5-rg-snorm","s","",4,4,16],["rgb10a2unorm","","",1,1,4],["bgra8unorm","srbm","unorm8x4-bgra",1,1,4],["bgra8unorm-srgb","srbm","",1,1,4],["bgra8unorm","srbmx","",1,1,4],["bgra8unorm-srgb","srbmx","",1,1,4],["depth16unorm","dum","",1,1,2],["depth24plus","dum","",1,1,4],["depth24plus-stencil8","dum","",1,1,4],["","","",2,2,6],["rgba32float","srb","float32x4",1,1,16],["rgba16float","srbm","float16x4",1,1,8],["rgba32float","srbe","unorm16x4",1,1,8],["rg32float","srb","float32x2",1,1,8],["rgb10a2unorm","srbm","unorm10-10-10-2",1,1,4],["rgba16float","srbe","snorm8x4",1,1,4],["rg16float","srbm","float16x2",1,1,4],["rg32float","srbe","unorm16x2",1,1,4],["rg32float","srbe","snorm16x2",1,1,4],["r32float","srbm","float32",1,1,4],["rg16float","srbe","snorm8x2",1,1,2],["r16float","srbm","float16",1,1,2],["depth16unorm","dum","",1,1,2],["rgba8unorm","srbe","",1,1,1],["bc1-rgba-unorm","s","",4,4,8],["bc2-rgba-unorm","s","",4,4,16],["bc3-rgba-unorm","s","",4,4,16],["rgba8unorm","srbme","",1,1,2],["rgba8unorm","srbme","",1,1,2],["bgra8unorm","srbm","unorm8x4-bgra",1,1,4],["bgra8unorm","srbmx","pull:unorm8x4-bgrx",1,1,4],["bc4-r-unorm","s","",4,4,8],["bc5-rg-unorm","s","",4,4,16],["rgba8unorm","srbme","",1,1,2],["bc6h-rgb-ufloat","s","",4,4,16],["bc6h-rgb-ufloat","s","",4,4,16],["bc6h-rgb-float","s","",4,4,16],["bc7-rgba-unorm","s","",4,4,16],["bc7-rgba-unorm","s","",4,4,16],["bc7-rgba-unorm-srgb","s","",4,4,16],["","","",1,1,4],["rg11b10ufloat","srb","",1,1,4]];
 globalThis.V86VenusFormats = {"4":["rgba8unorm","frbmcp",null,2],"6":["rgba8unorm","frbmcp",null,2],"8":["rgba8unorm","frbmcp",null,2],"9":["r8unorm","frbmc","unorm8",1],"10":["r8snorm","fc","snorm8",1],"13":["r8uint","irmc","uint8",1],"14":["r8sint","irmc","sint8",1],"16":["rg8unorm","frbmc","unorm8x2",2],"17":["rg8snorm","fc","snorm8x2",2],"20":["rg8uint","irmc","uint8x2",2],"21":["rg8sint","irmc","sint8x2",2],"37":["rgba8unorm","frbmsc","unorm8x4",4],"38":["rgba8snorm","fsc","snorm8x4",4],"41":["rgba8uint","irmsc","uint8x4",4],"42":["rgba8sint","irmsc","sint8x4",4],"43":["rgba8unorm-srgb","frbmc",null,4],"44":["bgra8unorm","frbmc","unorm8x4-bgra",4],"50":["bgra8unorm-srgb","frbmc",null,4],"51":["rgba8unorm","frbmsc","unorm8x4",4],"52":["rgba8snorm","fsc","snorm8x4",4],"55":["rgba8uint","irmsc","uint8x4",4],"56":["rgba8sint","irmsc","sint8x4",4],"57":["rgba8unorm-srgb","frbmc",null,4],"64":["rgb10a2unorm","frbmc","unorm10-10-10-2",4],"68":["rgb10a2uint","irmc",null,4],"70":[null,"","unorm16",2],"71":[null,"","snorm16",2],"74":["r16uint","irmc","uint16",2],"75":["r16sint","irmc","sint16",2],"76":["r16float","frbmc","float16",2],"77":[null,"","unorm16x2",4],"78":[null,"","snorm16x2",4],"81":["rg16uint","irmc","uint16x2",4],"82":["rg16sint","irmc","sint16x2",4],"83":["rg16float","frbmc","float16x2",4],"91":[null,"","unorm16x4",8],"92":[null,"","snorm16x4",8],"95":["rgba16uint","irmsc","uint16x4",8],"96":["rgba16sint","irmsc","sint16x4",8],"97":["rgba16float","frbmsc","float16x4",8],"98":["r32uint","irmsc","uint32",4],"99":["r32sint","irmsc","sint32",4],"100":["r32float","xrmsc","float32",4],"101":["rg32uint","irsc","uint32x2",8],"102":["rg32sint","irsc","sint32x2",8],"103":["rg32float","xrsc","float32x2",8],"104":[null,"","uint32x3",12],"105":[null,"","sint32x3",12],"106":[null,"","float32x3",12],"107":["rgba32uint","irsc","uint32x4",16],"108":["rgba32sint","irsc","sint32x4",16],"109":["rgba32float","xrsc","float32x4",16],"122":["rg11b10ufloat","fc",null,4],"123":["rgb9e5ufloat","fc",null,4],"124":["depth16unorm","dmc",null,2],"125":["depth24plus","dmc",null,4],"126":["depth32float","dmc",null,4],"127":["stencil8","dmc",null,1],"129":["depth24plus-stencil8","dmc",null,4],"130":["depth32float-stencil8","dmc",null,8]};
@@ -7214,15 +7214,14 @@ fn nv40_alu(op: u32, s: vec4<f32>) -> vec4<f32> {
                     mipLevelCount: Math.max(1, levelCount),
                     ...(isDepth && sampleCount > 1 ? { sampleCount } : {}),
                     usage: (isDepth
-                            ? TEXTURE_USAGE_RENDER_ATTACHMENT |
+                            ? TEXTURE_USAGE_RENDER_ATTACHMENT | TEXTURE_USAGE_TEXTURE_BINDING |
                               // A D3D9 depth *texture* is the standard hardware
                               // shadow map: rendered into as a depth attachment,
                               // then bound to a sampler so the lighting pass can
                               // compare against it. Leaving the binding usage off
                               // made that second half impossible -- see the
                               // `view` field below.
-                              (sampleCount > 1 ? 0 : TEXTURE_USAGE_TEXTURE_BINDING |
-                                  TEXTURE_USAGE_COPY_SRC | TEXTURE_USAGE_COPY_DST)
+                              (sampleCount > 1 ? 0 : TEXTURE_USAGE_COPY_SRC | TEXTURE_USAGE_COPY_DST)
                             : TEXTURE_USAGE_COPY_DST | TEXTURE_USAGE_COPY_SRC |
                               TEXTURE_USAGE_TEXTURE_BINDING) |
                         // A blit writes through a render pass, so anything that can
@@ -7544,7 +7543,7 @@ fn nv40_alu(op: u32, s: vec4<f32>) -> vec4<f32> {
             // visibly wrong in a way that points at the right place.
             createTextureOrNull(descriptor, d3dFormat) {
                 try {
-                    return this.device.createTexture(descriptor);
+                    return this.createSnapshotTexture(descriptor);
                 } catch (error) {
                     ++this.stats.texturesRejected;
                     this.warnOnce("createtexture-" + descriptor.format,
@@ -12487,7 +12486,7 @@ fn main(@builtin(global_invocation_id) pos: vec3<u32>,
                 // back buffer is undefined across a Reset that changes its size.
                 this.retireColorPromotions(state);
                 this.retireGPUObject(state.backBufferTexture);
-                state.backBufferTexture = this.device.createTexture({
+                state.backBufferTexture = this.createSnapshotTexture({
                     label: "D3D9 back buffer",
                     size: { width, height, depthOrArrayLayers: 1 },
                     format: this.format,
@@ -12569,7 +12568,7 @@ fn main(@builtin(global_invocation_id) pos: vec3<u32>,
                     sampleCount: state.sampleCount,
                     usage: TEXTURE_USAGE_RENDER_ATTACHMENT | TEXTURE_USAGE_TEXTURE_BINDING,
                 };
-                state.backBufferMsaaTexture = this.device.createTexture(descriptor);
+                state.backBufferMsaaTexture = this.createSnapshotTexture(descriptor);
                 state.backBufferMsaaView = state.backBufferMsaaTexture.createView();
                 state.backBufferMsaaSrgbView = this.swapchainSrgbFormat
                     ? state.backBufferMsaaTexture.createView(
@@ -12682,6 +12681,16 @@ fn main(@builtin(global_invocation_id) pos: vec3<u32>,
                         surface, canvas: null, context: null });
                     return;
                 }
+                const chain = { handle, backBufferHandle, surface, canvas: null, context: null };
+                this.attachSwapChainCanvas(chain);
+                state.swapChains.set(handle, chain);
+                ++this.stats.swapChainsCreated;
+            },
+
+            attachSwapChainCanvas(chain) {
+                const create = this.options.createSwapChainCanvas;
+                if (typeof create !== "function") return;
+                const surface = chain.surface;
                 let canvas = null;
                 try {
                     canvas = create(surface);
@@ -12704,9 +12713,8 @@ fn main(@builtin(global_invocation_id) pos: vec3<u32>,
                         });
                     }
                 }
-                state.swapChains.set(handle,
-                    { handle, backBufferHandle, surface, canvas, context });
-                ++this.stats.swapChainsCreated;
+                chain.canvas = canvas;
+                chain.context = context;
                 this.notifySwapChainSurface(surface, "create");
             },
 
@@ -12836,7 +12844,7 @@ fn main(@builtin(global_invocation_id) pos: vec3<u32>,
                         label: "D3D9 gamma ramp",
                         size: { width: 256, height: 1, depthOrArrayLayers: 1 },
                         format: "rgba32float",
-                        usage: TEXTURE_USAGE_TEXTURE_BINDING |
+                        usage: TEXTURE_USAGE_TEXTURE_BINDING | TEXTURE_USAGE_COPY_SRC |
                             TEXTURE_USAGE_COPY_DST,
                     });
                     state.gammaRampView = state.gammaRampTexture.createView();
@@ -12886,7 +12894,7 @@ fn main(@builtin(global_invocation_id) pos: vec3<u32>,
                         label: "D3D9 hardware cursor",
                         size: { width, height, depthOrArrayLayers: 1 },
                         format: "bgra8unorm",
-                        usage: TEXTURE_USAGE_COPY_DST | TEXTURE_USAGE_TEXTURE_BINDING,
+                        usage: TEXTURE_USAGE_COPY_DST | TEXTURE_USAGE_TEXTURE_BINDING | TEXTURE_USAGE_COPY_SRC,
                     });
                     this.cursor.view = this.cursor.texture.createView();
                     this.cursor.width = width;
@@ -14411,6 +14419,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
             this.frameReplayer = new FrameReplayer(this);
             this.readyPromise = null;
             this.pendingReadbacks = new Set();
+            this.textureViewFormats = new WeakMap();
             this.work = Promise.resolve();
             // Host exceptions, kept in strict mode for tests to assert on
             this.hostErrors = [];
@@ -14827,10 +14836,20 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 
         idle() { return this.work; }
 
+        hasCheckpointState() {
+            return this.sessionStates.size > 0 || this.sessionKey !== null || this.pendingReadbacks.size > 0;
+        }
+
         async checkpointIdle() {
             await this.work;
             while (this.pendingReadbacks.size)
                 await Promise.all(Array.from(this.pendingReadbacks));
+        }
+
+        createSnapshotTexture(descriptor) {
+            const texture = this.device.createTexture(descriptor);
+            if (descriptor.viewFormats) this.textureViewFormats.set(texture, descriptor.viewFormats);
+            return texture;
         }
 
         flushForCheckpoint() {
@@ -15430,12 +15449,12 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
             }
             state.hasDepth = !!enabled;
             if (!enabled || !width || !height) return;
-            state.depthTexture = this.device.createTexture({
+            state.depthTexture = this.createSnapshotTexture({
                 label: "D3D9 auto depth-stencil",
                 size: { width, height, depthOrArrayLayers: 1 },
                 format: DEPTH_FORMAT,
                 sampleCount: state.sampleCount || 1,
-                usage: TEXTURE_USAGE_RENDER_ATTACHMENT | ((state.sampleCount || 1) === 1
+                usage: TEXTURE_USAGE_RENDER_ATTACHMENT | TEXTURE_USAGE_TEXTURE_BINDING | ((state.sampleCount || 1) === 1
                     ? TEXTURE_USAGE_COPY_SRC | TEXTURE_USAGE_COPY_DST : 0),
             });
             state.depthView = state.depthTexture.createView();
@@ -20730,7 +20749,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// The OpenGL protocol, once (docs/opengl-webgpu-plan.md C1): the VGL2 records
+// The OpenGL protocol, once (docs/plan/opengl-webgpu-plan.md C1): the VGL2 records
 // openglproxy's opengl32.dll writes and gl_executor.js reads -- every opcode,
 // the control records, the flat argument lists, the fixed headers of the
 // hand-written records and the constants both sides use. The guest's
@@ -21354,7 +21373,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 // openglproxy/opengl32_proxy.c's #defines; the wire opcodes and control
 // records come from gl_protocol.js.
 //
-// See docs/opengl-webgpu-plan.md C1.
+// See docs/plan/opengl-webgpu-plan.md C1.
 
 (function(global) {
     "use strict";
@@ -22273,7 +22292,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// What the renderer can do, as OpenGL reports it (docs/opengl-webgpu-plan.md
+// What the renderer can do, as OpenGL reports it (docs/plan/opengl-webgpu-plan.md
 // C3: the capabilities come from one place). The page's executor and the CPU
 // side's shadow (gl_shadow.js) both answer from here. A capabilities object
 // is { limits, features } as the WebGPU adapter reports them -- plain data:
@@ -22538,7 +22557,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// glslang for the GL shadow (docs/opengl-webgpu-plan.md C4, the first step:
+// glslang for the GL shadow (docs/plan/opengl-webgpu-plan.md C4, the first step:
 // glslang checks and reflects desktop GLSL 1.10/1.20 on the CPU side). The
 // module is the GLES host's (bios/glslang.wasm, tools/glslang/build.sh); this
 // is a classic script for the v86gl device and its CPU worker, with the
@@ -23298,7 +23317,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// The CPU side's OpenGL state (docs/opengl-webgpu-plan.md C3). It lives in
+// The CPU side's OpenGL state (docs/plan/opengl-webgpu-plan.md C3). It lives in
 // the v86gl device (v86gl_device.js), on the thread the CPU runs on, and
 // reads every GL batch in guest memory before the renderer gets it: the
 // guest's synchronous queries are answered there, before the device
@@ -23911,7 +23930,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// The GL shadow's shaders and programs (docs/opengl-webgpu-plan.md C4, the
+// The GL shadow's shaders and programs (docs/plan/opengl-webgpu-plan.md C4, the
 // first step): GLSL 1.10/1.20 checked, linked and reflected by glslang on the
 // CPU side, so glGetShaderiv, glGetProgramiv, the info logs, the active
 // uniforms and attributes, the locations and glGetUniform* are answered in
@@ -24742,7 +24761,7 @@ fn d9_ps_main() -> @location(0) vec4<f32> {
 
 ;
 // The GL shadow's textures, renderbuffers and framebuffer objects
-// (docs/opengl-webgpu-plan.md C3): their names, what each texture level and
+// (docs/plan/opengl-webgpu-plan.md C3): their names, what each texture level and
 // renderbuffer holds (size and internal format), what each framebuffer
 // object has attached, and the bindings -- so glCheckFramebufferStatus is
 // answered on the CPU side, by EXT_framebuffer_object's rules.
@@ -29376,7 +29395,7 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
 // exist, in which slots, packed how -- is only decidable once both stages are
 // known. That split matches GL's own semantics exactly.
 //
-// See docs/opengl-webgpu-plan.md E1/E3.
+// See docs/plan/opengl-webgpu-plan.md E1/E3.
 
 (function(global) {
     "use strict";
@@ -35575,7 +35594,7 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
 // are literally the same expression -- which is what GL requires for a depth
 // pre-pass drawn one way and shaded the other not to z-fight.
 //
-// See docs/opengl-webgpu-plan.md D4.
+// See docs/plan/opengl-webgpu-plan.md D4.
 
 (function(global) {
     "use strict";
@@ -37059,7 +37078,7 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
 // built-ins use, so an ARB program and a fixed-function draw see one set of
 // matrices rather than two that can drift.
 //
-// See docs/opengl-webgpu-plan.md E2.
+// See docs/plan/opengl-webgpu-plan.md E2.
 
 (function(global) {
     "use strict";
@@ -38707,7 +38726,7 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// The GL shadow's ARB assembly programs (docs/opengl-webgpu-plan.md C5):
+// The GL shadow's ARB assembly programs (docs/plan/opengl-webgpu-plan.md C5):
 // ARB_vertex_program's and ARB_fragment_program's objects, parameters and
 // queries, on the CPU side and by the extensions' rules:
 // - a program string that does not assemble leaves the program as it was
@@ -39091,13 +39110,15 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
 (function(global) {
     "use strict";
     const MAGIC = 0x31534C47, HEADER = 24, MAX_NODES = 1000000, MAX_JSON = 64 * 1024 * 1024;
+    const PART_BYTES = 1024 * 1024;
     const types = { Int8Array, Uint8Array, Uint8ClampedArray, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array, BigInt64Array, BigUint64Array, DataView };
     const align = n => Math.ceil(n / 8) * 8;
-    function encode(root, options = {}) {
+    function pack(root, options) {
         const nodes = [], buffers = [], ids = new Map();
         function value(v, path = "root") {
             if (v === undefined) return { n: "undefined" };
             if (typeof v === "number") return Number.isNaN(v) ? { n: "nan" } : v === Infinity ? { n: "+inf" } : v === -Infinity ? { n: "-inf" } : Object.is(v, -0) ? { n: "-0" } : v;
+            if (typeof v === "bigint") return { b: String(v) };
             if (v === null || typeof v === "string" || typeof v === "boolean") return v;
             if (typeof v !== "object") throw new Error("Unsupported GL snapshot value: " + typeof v + " at " + path);
             if (ids.has(v)) return { r: ids.get(v) };
@@ -39116,7 +39137,7 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
             else if (Array.isArray(v)) node = ["array", v.length, Object.keys(v).map(k => [k, value(v[k], path + "[" + k + "]")])];
             else {
                 const prototype = Object.getPrototypeOf(v);
-                if (prototype !== null && prototype !== Object.prototype) throw new Error("Unsupported GL snapshot object " + v.constructor?.name);
+                if (prototype !== null && prototype !== Object.prototype) throw new Error("Unsupported graphics snapshot object " + v.constructor?.name + " at " + path);
                 const fields = options.project?.(v) || v;
                 node = ["object", prototype === null, Object.keys(fields).map(k => [k, value(fields[k], path + "." + k)])];
             }
@@ -39124,6 +39145,10 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
         }
         const graph = { root: value(root), nodes }, json = new TextEncoder().encode(JSON.stringify(graph));
         if (json.length > MAX_JSON) throw new Error("GL snapshot metadata limit exceeded");
+        return { json, buffers };
+    }
+    function encode(root, options = {}) {
+        const { json, buffers } = pack(root, options);
         const total = align(HEADER + json.length) + buffers.reduce((n, b) => n + 8 + align(b.length), 0);
         if (total > 0xFFFFFFFF) throw new Error("GL snapshot byte limit exceeded");
         const bytes = new Uint8Array(total), view = new DataView(bytes.buffer);
@@ -39132,21 +39157,79 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
         for (const b of buffers) { view.setUint32(at, b.length, true); bytes.set(b, at + 8); at += 8 + align(b.length); }
         return bytes;
     }
-    function decode(bytes, options = {}) {
+    function encodeParts(root, options = {}) {
+        const { json, buffers } = pack(root, options);
+        const parts = bytes => {
+            const chunks = [];
+            for (let at = 0; at < bytes.length; at += PART_BYTES) chunks.push(bytes.slice(at, at + PART_BYTES));
+            return chunks;
+        };
+        return [parts(json), buffers.map(parts)];
+    }
+    function readParts(parts, limit) {
+        if (!Array.isArray(parts)) throw new Error("Invalid graphics snapshot buffer parts");
+        let length = 0;
+        for (const [i, part] of parts.entries()) {
+            if (!(part instanceof Uint8Array) || !part.length || part.length > PART_BYTES || i + 1 < parts.length && part.length !== PART_BYTES)
+                throw new Error("Invalid graphics snapshot chunk size");
+            length += part.length;
+        }
+        if (length > limit) throw new Error("Graphics snapshot buffer limit exceeded");
+        if (parts.length === 1 && parts[0].byteOffset === 0 && parts[0].buffer.byteLength === length) return parts[0];
+        const bytes = new Uint8Array(length);
+        let at = 0;
+        for (const part of parts) { bytes.set(part, at); at += part.length; }
+        return bytes;
+    }
+    function decodeParts(parts, options = {}) {
+        if (!Array.isArray(parts) || parts.length !== 2 || !Array.isArray(parts[1]) || parts[1].length > MAX_NODES)
+            throw new Error("Invalid graphics snapshot graph parts");
+        const graph = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(readParts(parts[0], MAX_JSON)));
+        return unpack(graph, parts[1].map(buffer => readParts(buffer, 0xFFFFFFFF).buffer), options);
+    }
+    function readArchive(bytes) {
         if (!(bytes instanceof Uint8Array) || bytes.length < HEADER) throw new Error("GL snapshot is truncated");
         const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), jsonSize = view.getUint32(12, true), count = view.getUint32(16, true);
         if (view.getUint32(0, true) !== MAGIC || view.getUint32(4, true) !== 1 || view.getUint32(8, true) !== bytes.length || view.getUint32(20, true) ||
             jsonSize > MAX_JSON || jsonSize > bytes.length - HEADER || count > MAX_NODES) throw new Error("GL snapshot header is invalid");
         const graph = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(HEADER, HEADER + jsonSize))), buffers = [];
-        if (!graph || !Array.isArray(graph.nodes) || graph.nodes.length > MAX_NODES) throw new Error("GL snapshot graph is invalid");
         let at = align(HEADER + jsonSize);
         for (let i = 0; i < count; ++i) {
             if (at + 8 > bytes.length) throw new Error("GL snapshot buffer header is truncated");
             const size = view.getUint32(at, true);
             if (view.getUint32(at + 4, true) || size > bytes.length - at - 8) throw new Error("GL snapshot buffer is invalid");
-            buffers.push(bytes.slice(at + 8, at + 8 + size).buffer); at += 8 + align(size);
+            buffers.push(bytes.subarray(at + 8, at + 8 + size)); at += 8 + align(size);
         }
         if (at !== bytes.length) throw new Error("GL snapshot has trailing data");
+        return { graph, buffers };
+    }
+    function decode(bytes, options = {}) {
+        const { graph, buffers } = readArchive(bytes);
+        return unpack(graph, buffers.map(buffer => new Uint8Array(buffer).buffer), options);
+    }
+    // Old mixed checkpoints used an outer GLS1 object with two byte views.
+    // Borrow the fields while deciding whether any command history is present.
+    function inspectLegacyWrapper(bytes) {
+        const { graph, buffers } = readArchive(bytes);
+        const invalid = () => { throw new Error("Invalid legacy graphics resource checkpoint"); };
+        if (!Array.isArray(graph?.nodes) || graph.nodes.length > MAX_NODES) invalid();
+        const root = graph.nodes[graph.root?.r];
+        if (root?.[0] !== "object" || !Array.isArray(root[2])) invalid();
+        const fields = new Map(root[2]);
+        if (fields.get("version") !== 4) invalid();
+        function byteView(key) {
+            const node = graph.nodes[fields.get(key)?.r];
+            if (node?.length !== 5 || node[0] !== "view" || node[1] !== "Uint8Array") invalid();
+            const parent = graph.nodes[node[2]?.r], offset = node[3], length = node[4];
+            const buffer = parent?.[0] === "buffer" && buffers[parent[1]];
+            if (!buffer || !Number.isInteger(offset) || !Number.isInteger(length) ||
+                    offset < 0 || length < 0 || offset + length > buffer.length) invalid();
+            return buffer.subarray(offset, offset + length);
+        }
+        return { history: byteView("history"), renderer: byteView("renderer") };
+    }
+    function unpack(graph, buffers, options) {
+        if (!graph || !Array.isArray(graph.nodes) || graph.nodes.length > MAX_NODES) throw new Error("GL snapshot graph is invalid");
         const objects = new Array(graph.nodes.length), building = new Set();
         function value(v) {
             if (v === null || typeof v === "string" || typeof v === "boolean" || typeof v === "number" && Number.isFinite(v)) return v;
@@ -39155,6 +39238,7 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
                 switch (v.n) { case "undefined": return undefined; case "nan": return NaN; case "+inf": return Infinity; case "-inf": return -Infinity; case "-0": return -0; }
                 throw new Error("Invalid GL snapshot number");
             }
+            if (Object.hasOwn(v, "b") && typeof v.b === "string" && /^-?\d{1,40}$/.test(v.b)) return BigInt(v.b);
             if (!Object.hasOwn(v, "r") || !Number.isInteger(v.r) || v.r < 0 || v.r >= objects.length) throw new Error("Invalid GL snapshot reference");
             return node(v.r);
         }
@@ -39203,7 +39287,7 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
         for (let i = 0; i < objects.length; ++i) node(i);
         return result;
     }
-    const api = { encode, decode };
+    const api = { encode, decode, encodeParts, decodeParts, inspectLegacyWrapper };
     global.GLSnapshotCodec = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
@@ -39215,23 +39299,25 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
     "use strict";
     const B = { READ: 1, SRC: 4, DST: 8, UNIFORM: 64, STORAGE: 128 }, T = { SRC: 1, DST: 2, BIND: 4, RENDER: 16 };
     const align = n => Math.ceil(n / 256) * 256;
+    const textureDescriptors = new WeakMap();
     const SLICE_BYTES = 4 * 1024 * 1024;
     const vertex = "@vertex fn vs(@builtin(vertex_index) i:u32)->@builtin(position) vec4f { var p=array<vec2f,3>(vec2f(-1,-1),vec2f(3,-1),vec2f(-1,3)); return vec4f(p[i],0,1); }";
     const hasDepth = format => format.startsWith("depth"), hasStencil = format => format.includes("stencil");
     function descriptor(resource) {
-        const d = resource.descriptor || {}, size = d.size || {};
+        const d = textureDescriptors.get(resource) || resource.descriptor || {}, size = d.size || {};
         if (typeof resource.createView !== "function") return { size: resource.size, usage: resource.usage ?? d.usage, label: d.label || resource.label || "GL restored buffer" };
         return { size: { width: resource.width ?? size.width ?? size[0], height: resource.height ?? size.height ?? size[1] ?? 1,
             depthOrArrayLayers: resource.depthOrArrayLayers ?? size.depthOrArrayLayers ?? size[2] ?? 1 },
         dimension: resource.dimension || d.dimension || "2d", format: resource.format || d.format,
         mipLevelCount: resource.mipLevelCount || d.mipLevelCount || 1, sampleCount: resource.sampleCount || d.sampleCount || 1,
-        usage: resource.usage ?? d.usage, label: d.label || resource.label || "GL restored texture" };
+            usage: resource.usage ?? d.usage, label: d.label || resource.label || "Restored texture",
+            ...(d.viewFormats ? { viewFormats: Array.from(d.viewFormats) } : {}) };
     }
     function bytesPerBlock(format) {
         if (/^bc1-/.test(format)) return [4, 8];
         if (/^bc[23]-/.test(format)) return [4, 16];
         const sizes = { r8uint: 1, r8unorm: 1, rgba8unorm: 4, "rgba8unorm-srgb": 4, bgra8unorm: 4, "bgra8unorm-srgb": 4,
-            r32float: 4, rgba16float: 8, rgba32float: 16, stencil8: 1 };
+            rgba8snorm: 4, r16float: 2, rg16float: 4, r32float: 4, rg32float: 8, rgba16float: 8, rgba32float: 16, stencil8: 1 };
         if (!sizes[format]) throw new Error("GL snapshot does not support texture format " + format);
         return [1, sizes[format]];
     }
@@ -39245,7 +39331,7 @@ struct CopyOut {${active.map(i => "@location(" + i + ") color" + i + ":vec4<f32>
             !integer(d.size?.width, 32768) || !integer(d.size?.height, 32768) || !integer(d.size?.depthOrArrayLayers, 32768) ||
             !integer(d.mipLevelCount, 16) || d.mipLevelCount > Math.floor(Math.log2(Math.max(d.size.width, d.size.height, d.dimension === "3d" ? d.size.depthOrArrayLayers : 1))) + 1 ||
             d.sampleCount > 1 && (d.dimension !== "2d" || d.mipLevelCount !== 1 || d.size.depthOrArrayLayers !== 1) || !Array.isArray(saved.levels)) bad();
-        const depth = ["depth16unorm", "depth32float", "depth24plus-stencil8"].includes(d.format), stencil = hasStencil(d.format),
+        const depth = ["depth16unorm", "depth24plus", "depth32float", "depth24plus-stencil8", "depth32float-stencil8"].includes(d.format), stencil = hasStencil(d.format),
             [block, unit] = depth ? [1, 4] : bytesPerBlock(d.format), seen = new Set();
         if (d.dimension === "3d" && (depth || stencil)) bad();
         let expected = 0;
@@ -39385,7 +39471,7 @@ output[local]=textureLoad(image,vec2i(i32(p%${width}u),i32(p/${width}u)),${multi
     async function restore(executor, saved) {
         const { device } = executor, d = saved.descriptor;
         if (saved.kind === "buffer") { const buffer = device.createBuffer(d); device.queue.writeBuffer(buffer, 0, saved.data); return buffer; }
-        const texture = device.createTexture({ ...d, usage: d.usage | (d.sampleCount > 1 ? T.BIND : T.DST) });
+        const texture = createTexture(device, { ...d, usage: d.usage | (d.sampleCount > 1 ? T.BIND : T.DST) });
         try {
             for (const image of saved.levels) {
                 if (["depth", "samples", "stencil-samples"].includes(image.aspect)) {
@@ -39416,6 +39502,11 @@ output[local]=textureLoad(image,vec2i(i32(p%${width}u),i32(p/${width}u)),${multi
         const error = await executor.device.popErrorScope();
         if (failure || error) { if (restoreImage) result?.destroy(); throw failure || new Error("GL resource snapshot: " + error.message); }
         return result;
+    }
+    function createTexture(device, descriptor) {
+        const texture = device.createTexture(descriptor);
+        textureDescriptors.set(texture, descriptor);
+        return texture;
     }
     const api = { descriptor, validate, capture: (executor, resource) => checked(executor, () => capture(executor, resource)),
         restore: (executor, saved) => { validate(saved); return checked(executor, () => restore(executor, saved), true); } };
@@ -39456,23 +39547,25 @@ output[local]=textureLoad(image,vec2i(i32(p%${width}u),i32(p/${width}u)),${multi
             analyzer = new translator.Analyzer(source.stage, ast, { ...options, library: true }), usage = analyzer.run();
         return { ...source, ok: true, ast, usage, functions: analyzer.functions };
     }
-    async function capture(executor) {
+    async function capture(executor, split = false) {
         await executor.idle(); executor.flushFrame(); await executor.idle();
         await executor.awaitReadback(executor.device.queue.onSubmittedWorkDone(), "GL snapshot fence");
-        const resources = [], state = codec.encode(Object.fromEntries(fields.map(key => [key, executor[key]])), { project, external: object => {
+        const encode = split ? codec.encodeParts : codec.encode;
+        const resources = [], state = encode(Object.fromEntries(fields.map(key => [key, executor[key]])), { project, external: object => {
             if (object.ok && object.ast && object.usage && ["vertex", "fragment"].includes(object.stage)) return { shader: shaderSource(object) };
             if (typeof object.destroy !== "function" || typeof object.createView !== "function" && typeof object.mapAsync !== "function") return;
             const index = resources.length; resources.push(object); return { resource: index };
         } }), images = [];
         // Bound transient GPU allocations to one resource at a time.
         for (const resource of resources) images.push(await gpu.capture(executor, resource));
-        return codec.encode({ version: 1, state, resources: images });
+        return split ? [1, state, codec.encodeParts(images)] : codec.encode({ version: 1, state, resources: images });
     }
     function inspect(bytes) {
-        const archive = codec.decode(bytes);
-        if (archive?.version !== 1 || !(archive.state instanceof Uint8Array) || !Array.isArray(archive.resources)) throw new Error("Invalid GL renderer checkpoint");
+        const split = Array.isArray(bytes), decode = split ? codec.decodeParts : codec.decode;
+        const archive = split ? { version: bytes[0], state: bytes[1], resources: decode(bytes[2]) } : codec.decode(bytes);
+        if (archive?.version !== 1 || !Array.isArray(archive.resources)) throw new Error("Invalid GL renderer checkpoint");
         const objects = archive.resources.map((resource, i) => ({ resource: i }));
-        const state = codec.decode(archive.state, { external: reference => {
+        const state = decode(archive.state, { external: reference => {
             if (reference?.shader) return reference;
             if (!Number.isInteger(reference?.resource) || reference.resource < 0 || reference.resource >= objects.length) throw new Error("Invalid GL resource reference");
             return objects[reference.resource];
@@ -39483,11 +39576,13 @@ output[local]=textureLoad(image,vec2i(i32(p%${width}u),i32(p/${width}u)),${multi
         }
         return archive;
     }
-    async function restore(executor, bytes) {
+    async function prepare(executor, bytes) {
         const archive = inspect(bytes), resources = [];
+        const decode = Array.isArray(bytes) ? codec.decodeParts : codec.decode;
+        const discard = () => { for (const resource of resources) resource.destroy(); };
         try {
             for (const image of archive.resources) resources.push(await gpu.restore(executor, image));
-            const state = codec.decode(archive.state, { external: reference => reference?.shader ? shader(reference, executor.options.translator || {}) : resources[reference.resource] });
+            const state = decode(archive.state, { external: reference => reference?.shader ? shader(reference, executor.options.translator || {}) : resources[reference.resource] });
             // ARB reflection is generated state, just like GLSL ASTs. Rebuild it
             // from source so archives made before layout changes remain valid.
             const arbPrograms = new Set();
@@ -39502,40 +39597,48 @@ output[local]=textureLoad(image,vec2i(i32(p%${width}u),i32(p/${width}u)),${multi
                 if (!compiled.ok) throw new Error("GL checkpoint ARB program: " + compiled.log);
                 program.compiled = compiled;
             }
-            // Decode and allocate before changing the installed renderer.
-            await executor.idle(); executor.resetForReplay();
-            for (const context of state.contexts.values()) {
-                // Before D1 these were renderer copies of CPU-owned errors.
-                delete context.error;delete context.errorQueue;delete context.arbErrorString;delete context.arbErrorPosition;
-            }
-            for (const resource of resources) executor.resources.track(resource);
-            for (const key of fields) {
-                if (["drawables", "currentDrawable"].includes(key) && state[key] === undefined) continue;
-                executor[key] = state[key];
-            }
-            // Older archives contain one drawable at the root.
-            if (!(state.drawables instanceof Map)) executor.drawables.set(executor.current?.hwnd || 0, executor.currentDrawable);
-            for (const drawable of executor.drawables.values()) {
-                drawable.backBufferView = drawable.backBuffer?.createView() || null;
-                drawable.depthTargetView = drawable.depthTarget?.createView() || null;
-                drawable.multisampleView = drawable.multisampleTarget?.createView() || null;
-                if (drawable.accumBuffer) {
-                    drawable.accumBuffer.currentView = drawable.accumBuffer.currentTexture.createView();
-                    drawable.accumBuffer.nextView = drawable.accumBuffer.nextTexture.createView();
-                }
-            }
-            executor.backBufferView = executor.backBuffer?.createView() || null;
-            executor.depthTargetView = executor.depthTarget?.createView() || null;
-            executor.multisampleView = executor.multisampleTarget?.createView() || null;
-            if (executor.accumBuffer) {
-                executor.accumBuffer.currentView = executor.accumBuffer.currentTexture.createView();
-                executor.accumBuffer.nextView = executor.accumBuffer.nextTexture.createView();
-            }
-            if ([...executor.contexts.values()].some(c => c.activeQuery)) executor.ensureOcclusionQuerySet();
-            executor.notifySurface("restore");
-        } catch (error) { for (const resource of resources) resource.destroy(); throw error; }
+            return { resources, state, discard };
+        } catch (error) { discard(); throw error; }
     }
-    const api = { capture, restore, inspect };
+    async function install(executor, prepared) {
+        const { state, resources } = prepared;
+        await executor.idle(); executor.resetForReplay();
+        for (const context of state.contexts.values()) {
+            // Before D1 these were renderer copies of CPU-owned errors.
+            delete context.error;delete context.errorQueue;delete context.arbErrorString;delete context.arbErrorPosition;
+        }
+        for (const resource of resources) executor.resources.track(resource);
+        for (const key of fields) {
+            if (["drawables", "currentDrawable"].includes(key) && state[key] === undefined) continue;
+            executor[key] = state[key];
+        }
+        // Older archives contain one drawable at the root.
+        if (!(state.drawables instanceof Map)) executor.drawables.set(executor.current?.hwnd || 0, executor.currentDrawable);
+        for (const drawable of executor.drawables.values()) {
+            drawable.backBufferView = drawable.backBuffer?.createView() || null;
+            drawable.depthTargetView = drawable.depthTarget?.createView() || null;
+            drawable.multisampleView = drawable.multisampleTarget?.createView() || null;
+            if (drawable.accumBuffer) {
+                drawable.accumBuffer.currentView = drawable.accumBuffer.currentTexture.createView();
+                drawable.accumBuffer.nextView = drawable.accumBuffer.nextTexture.createView();
+            }
+        }
+        executor.backBufferView = executor.backBuffer?.createView() || null;
+        executor.depthTargetView = executor.depthTarget?.createView() || null;
+        executor.multisampleView = executor.multisampleTarget?.createView() || null;
+        if (executor.accumBuffer) {
+            executor.accumBuffer.currentView = executor.accumBuffer.currentTexture.createView();
+            executor.accumBuffer.nextView = executor.accumBuffer.nextTexture.createView();
+        }
+        if ([...executor.contexts.values()].some(c => c.activeQuery)) executor.ensureOcclusionQuerySet();
+        executor.notifySurface("restore");
+    }
+    async function restore(executor, bytes) {
+        const prepared = await prepare(executor, bytes);
+        try { await install(executor, prepared); }
+        catch (error) { prepared.discard(); throw error; }
+    }
+    const api = { capture, restore, inspect, prepare, install };
     global.GLRendererSnapshot = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
@@ -41511,6 +41614,10 @@ output[local]=textureLoad(image,vec2i(i32(p%${width}u),i32(p/${width}u)),${multi
                 await Promise.all(Array.from(this.pendingReadbacks));
         }
 
+        hasCheckpointState() {
+            return this.contexts.size > 0 || this.drawables.size > 0 || this.pendingReadbacks.size > 0 || this.pending.length > 0;
+        }
+
         saveSnapshot() {
             const snapshot = nodeRequire ? nodeRequire("./gl_renderer_snapshot.js") : global.GLRendererSnapshot;
             return snapshot.capture(this);
@@ -41794,6 +41901,16 @@ output[local]=textureLoad(image,vec2i(i32(p%${width}u),i32(p/${width}u)),${multi
         // pipelines cached by its program names (review S1-4)
         endOwnerSessions() {
             this.destroyContext(null);
+            for (const drawable of this.drawables.values()) {
+                this.retire(drawable.backBuffer);
+                this.retire(drawable.depthTarget);
+                this.retire(drawable.multisampleTarget);
+                this.retire(drawable.accumBuffer?.currentTexture);
+                this.retire(drawable.accumBuffer?.nextTexture);
+            }
+            this.drawables.clear();
+            this.currentDrawable = { backBufferWidth: 0, backBufferHeight: 0 };
+            this.releaseRetired();
             this.pipelineCache.clear();
             this.bindGroupCache.clear();
             this.activeQuery = null;
@@ -51746,6 +51863,218 @@ struct Params { value : vec4<f32>, }
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
+// D3D8 and DirectDraw go through the same D9WG device and resource tables.
+// Keep their handle namespaces and current objects, with a single readback
+// per backing texture. Frame encoders, transport writers and derived GPU
+// caches are recreated as work arrives after restore.
+(function(global) {
+    "use strict";
+    const codec = global.GLSnapshotCodec || require("../gl-webgpu/gl_snapshot_codec.js");
+    const gpu = global.GLGPUArchive || require("../gl-webgpu/gl_gpu_snapshot.js");
+    const stateFactory = global.D9WGState || require("./d9wg_state.js");
+    const VERSION = 1;
+    const cacheFields = new Set([
+        "frame", "lastSwapTexture", "uploads", "lastDraws", "ddPaletteBuffers", "ddPaletteSerials",
+        "uniformRingChunks", "uniformStaging", "uniformRingIndex", "uniformRingCursor",
+        "lastProgram", "lastConstants", "colorPromotions", "frameReferenced", "variants", "translated",
+        "gpuBuffer", "stripIndexBuffer", "srgbCopyTexture", "ddSampleViews", "targetViews", "blitViews",
+        "view", "srgbView", "msaaView", "msaaSrgbView", "backBufferView", "backBufferSrgbView", "depthView",
+        "backBufferMsaaView", "backBufferMsaaSrgbView", "gammaRampView", "pipeline", "sampler", "uniform", "bindGroupLayout",
+        "pending", "metadata", "canvas", "context",
+    ]);
+
+    function gpuContext(executor) {
+        return { device: executor.device, async awaitReadback(work, label) {
+            let timer;
+            try {
+                return await Promise.race([work, new Promise((_, reject) => {
+                    timer = global.setTimeout(() => reject(new Error(label + " timed out")), 30000);
+                })]);
+            } finally { global.clearTimeout(timer); }
+        } };
+    }
+
+    function project(object) {
+        const fields = {};
+        for (const [key, value] of Object.entries(object)) {
+            if (!cacheFields.has(key)) fields[key] = value;
+        }
+        return fields;
+    }
+
+    async function capture(executor, frontBuffers) {
+        await executor.checkpointIdle();
+        executor.saveActiveSessionState();
+        const textures = [], images = [];
+        const live = key => executor.sessionStates.has(key);
+        const scopes = new Map();
+        for (const [owner, keys] of executor.ownerSessionScopes) {
+            const active = [...keys].filter(live);
+            if (active.length) scopes.set(owner, new Set(active));
+        }
+        const state = codec.encodeParts({ sessions: executor.sessionStates, active: executor.sessionKey,
+            ownerSessions: new Set([...executor.ownerSessions].filter(live)), scopes, frontBuffers,
+            ownerCapabilities: new Map([...executor.hostCapabilitiesByOwner].filter(([owner]) => scopes.has(owner)).map(
+                ([owner, capability]) => [owner, capability.publishedBits ?? null])),
+            format: executor.format, features: executor.hostFeatureBits() }, {
+            project,
+            external(object) {
+                if (typeof object.createView !== "function" || typeof object.destroy !== "function") return;
+                return { texture: textures.push(object) - 1 };
+            },
+        });
+        const context = gpuContext(executor);
+        for (const texture of textures) {
+            try {
+                const image = await gpu.capture(context, texture);
+                const formats = executor.textureViewFormats.get(texture);
+                if (formats) image.descriptor.viewFormats = Array.from(formats);
+                images.push(image);
+            } catch (error) {
+                throw new Error(`D3D graphics snapshot could not read ${texture.label || texture.format}: ${error.message}`);
+            }
+        }
+        return [VERSION, state, codec.encodeParts(images)];
+    }
+
+    function inspect(archive) {
+        if (!Array.isArray(archive) || archive.length !== 3 || archive[0] !== VERSION)
+            throw new Error("Unsupported D3D resource checkpoint");
+        const images = codec.decodeParts(archive[2]);
+        if (!Array.isArray(images)) throw new Error("Invalid D3D texture directory");
+        for (const image of images) {
+            if (image.kind !== "texture") throw new Error("Invalid D3D resource image");
+            gpu.validate(image);
+        }
+        const placeholders = images.map(() => ({}));
+        const decodeState = textures => codec.decodeParts(archive[1], { external(reference) {
+            if (!Number.isInteger(reference?.texture) || reference.texture < 0 || reference.texture >= textures.length)
+                throw new Error("Invalid D3D texture reference");
+            return textures[reference.texture];
+        } });
+        const state = decodeState(placeholders);
+        if (!(state.sessions instanceof Map) || !(state.ownerSessions instanceof Set) || !(state.scopes instanceof Map) ||
+                state.active !== null && !state.sessions.has(state.active) || !(state.frontBuffers instanceof Map) ||
+                !(state.ownerCapabilities instanceof Map) || typeof state.format !== "string" || !Number.isInteger(state.features))
+            throw new Error("Invalid D3D session directory");
+        for (const [owner, keys] of state.scopes) {
+            if (!Number.isInteger(owner) || owner < 0 || owner > 0xffffffff || !(keys instanceof Set) ||
+                    [...keys].some(key => !state.sessions.has(key) || !state.ownerSessions.has(key)))
+                throw new Error("Invalid D3D owner scope");
+        }
+        const objects = new Set(placeholders);
+        for (const [key, texture] of state.frontBuffers) {
+            if (typeof key !== "string" && !Number.isInteger(key) || !objects.has(texture))
+                throw new Error("Invalid D3D front buffer reference");
+        }
+        for (const [key, session] of state.sessions) {
+            if (typeof key !== "string" || session?.key !== key || !(session.devices instanceof Map) ||
+                    !(session.resources instanceof Map) || !(session.palettes instanceof Map) || !session.cursor)
+                throw new Error("Invalid D3D session state");
+            for (const [handle, device] of session.devices) {
+                if (!Number.isInteger(handle) || handle !== device?.handle || !(device.swapChains instanceof Map) || !(device.renderStates instanceof Map))
+                    throw new Error("Invalid D3D device state");
+            }
+            for (const resource of session.resources.values()) {
+                if (!resource || typeof resource !== "object" || resource.shadow &&
+                        (!(resource.shadow instanceof Uint8Array) || !resource.shadow.length || resource.shadow.length % 4 ||
+                        !Number.isInteger(resource.byteCount) || resource.byteCount < 0 || resource.byteCount > resource.shadow.length))
+                    throw new Error("Invalid D3D resource state");
+            }
+        }
+        return { images, decodeState, format: state.format, features: state.features };
+    }
+
+    function views(executor, device) {
+        const srgb = executor.swapchainSrgbFormat;
+        device.backBufferView = device.backBufferTexture?.createView() || null;
+        device.backBufferSrgbView = srgb ? device.backBufferTexture?.createView({ format: srgb }) || null : device.backBufferView;
+        device.backBufferMsaaView = device.backBufferMsaaTexture?.createView() || null;
+        device.backBufferMsaaSrgbView = srgb ? device.backBufferMsaaTexture?.createView({ format: srgb }) || null : device.backBufferMsaaView;
+        device.depthView = device.depthTexture?.createView() || null;
+        device.gammaRampView = device.gammaRampTexture?.createView() || null;
+    }
+
+    async function prepare(executor, archive) {
+        const { images, decodeState, format, features } = inspect(archive);
+        await executor.initialize();
+        if (format !== executor.format || (features & ~executor.hostFeatureBits()) !== 0)
+            throw new Error("Saved D3D resources require a different WebGPU format or features");
+        const textures = [], buffers = [], context = gpuContext(executor);
+        const discard = () => { for (const object of [...textures, ...buffers]) object.destroy(); };
+        executor.device.pushErrorScope("validation");
+        let scopeOpen = true;
+        try {
+            for (const image of images) {
+                const texture = await gpu.restore(context, image);
+                if (image.descriptor.viewFormats) executor.textureViewFormats.set(texture, image.descriptor.viewFormats);
+                textures.push(texture);
+            }
+            const state = decodeState(textures);
+            for (const [key, contents] of state.sessions) {
+                const session = Object.assign(executor.createSessionState(key), contents);
+                for (const resource of session.resources.values()) {
+                    if (resource.shadow) {
+                        const descriptor = { size: resource.shadow.length, usage: (resource.kind === 2 ? 16 : 32) | 8 };
+                        const buffer = executor.device.createBuffer(descriptor);
+                        buffers.push(buffer);
+                        executor.device.queue.writeBuffer(buffer, 0, resource.shadow);
+                        resource.gpuBuffer = buffer;
+                    }
+                    if (resource.tokens) {
+                        resource.translated = executor.shaderCache.compile(resource.tokens, resource.hashLow, resource.hashHigh);
+                        resource.variants = new Map();
+                    }
+                    if (resource.gpuTexture) {
+                        if (resource.isDepth)
+                            resource.view = resource.sampleCount > 1 ? null : resource.gpuTexture.createView({ aspect: "depth-only" });
+                        else resource.view = resource.gpuTexture.createView(resource.textureType === "2d" ? undefined : { dimension: resource.textureType });
+                    }
+                }
+                for (const device of session.devices.values()) views(executor, device);
+                const backBufferState = [...session.devices.values()].find(device => device.backBufferTexture === session.backBufferTexture);
+                session.backBufferView = backBufferState?.backBufferView || null;
+                session.backBufferSrgbView = backBufferState?.backBufferSrgbView || null;
+                session.cursor.view = session.cursor.texture?.createView() || null;
+                if (session.activeOcclusion) session.activeOcclusion.pending = Promise.resolve();
+                state.sessions.set(key, session);
+            }
+            await context.awaitReadback(executor.device.queue.onSubmittedWorkDone(), "D3D resource upload");
+            scopeOpen = false;
+            const validation = await executor.device.popErrorScope();
+            if (validation) throw new Error("Invalid D3D resource checkpoint: " + validation.message);
+            return { state, discard };
+        } catch (error) {
+            discard();
+            if (scopeOpen) await executor.device.popErrorScope();
+            throw error;
+        }
+    }
+
+    async function install(executor, prepared) {
+        const { state } = prepared;
+        await executor.resetForReplay();
+        executor.sessionStates = state.sessions;
+        executor.ownerSessions = state.ownerSessions;
+        executor.ownerSessionScopes = state.scopes;
+        executor.hostCapabilitiesByOwner = new Map([...state.ownerCapabilities].map(([owner, bits]) =>
+            [owner, bits === null ? {} : { publishedBits: bits }]));
+        for (const session of state.sessions.values())
+            for (const device of session.devices.values())
+                for (const chain of device.swapChains.values()) executor.attachSwapChainCanvas(chain);
+        if (state.active !== null) {
+            executor.sessionKey = state.active;
+            stateFactory.activateSession(executor, state.sessions.get(state.active));
+        }
+        return state.frontBuffers;
+    }
+
+    const api = { capture, inspect, prepare, install };
+    global.D9WGSnapshot = api;
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+;
 // Lossless, paged command history. The budget limits the compressed RAM cache,
 // not the amount of graphics work that can be included in a save state.
 (function(global) {
@@ -52062,6 +52391,100 @@ struct Params { value : vec4<f32>, }
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
+// Shared by the CPU-side virtio device and the page. An old journal must
+// be refused before guest RAM or the destination renderer changes.
+(function(global) {
+    "use strict";
+    const codec = global.GLSnapshotCodec || require("./gl-webgpu/gl_snapshot_codec.js");
+    const Journal = global.V86GraphicsJournal || require("./graphics_journal.js").GraphicsJournal;
+    const TAG = "v86gl-resources", VERSION = 1;
+    const VGS2 = 0x32534756, GLS1 = 0x31534C47;
+
+    function legacyError() {
+        const error = new Error("This snapshot depends on an old graphics command journal. Boot the game from its original disks and save it again.");
+        error.name = "GraphicsCheckpointPreflightError";
+        return error;
+    }
+
+    async function verifyEmptyHistory(bytes) {
+        if (!bytes.length) return;
+        if (bytes.length < 32) throw new Error("Graphics checkpoint is truncated");
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        if (view.getUint32(0, true) !== VGS2 || view.getUint16(6, true) !== 32 || view.getUint32(8, true) !== bytes.length)
+            throw new Error("Invalid graphics checkpoint header");
+        switch (view.getUint16(4, true)) {
+        case 1: {
+            const gl = view.getUint32(12, true), d3d8 = view.getUint32(16, true);
+            if (32 + gl + d3d8 !== bytes.length) throw new Error("Invalid graphics checkpoint length");
+            if (gl || d3d8) throw legacyError();
+            return;
+        }
+        case 2: {
+            const legacy = view.getUint32(12, true), count = view.getUint32(16, true);
+            if (legacy > bytes.length - 32) throw new Error("Invalid graphics checkpoint legacy length");
+            if (legacy) {
+                if (legacy < 32 || view.getUint16(36, true) !== 1) throw new Error("Invalid nested graphics checkpoint version");
+                await verifyEmptyHistory(bytes.subarray(32, 32 + legacy));
+            }
+            let at = 32 + legacy;
+            for (let i = 0; i < count; ++i) {
+                if (at + 32 > bytes.length) throw new Error("Graphics checkpoint record is truncated");
+                if (view.getUint32(at, true) || view.getUint32(at + 24, true) !== 1) throw legacyError();
+                at += 32;
+            }
+            if (at !== bytes.length) throw new Error("Trailing bytes in graphics checkpoint");
+            return;
+        }
+        case 3: case 4: {
+            const parsed = Journal.parse(bytes);
+            if (parsed.legacy.length) {
+                if (parsed.legacy[4] !== 1 || parsed.legacy[5]) throw new Error("Invalid nested graphics checkpoint version");
+                await verifyEmptyHistory(parsed.legacy);
+            }
+            for await (const record of Journal.records(parsed)) if (!record.barrier) throw legacyError();
+            return;
+        }
+        default: throw new Error("Unsupported graphics checkpoint version");
+        }
+    }
+
+    async function inspect(saved) {
+        if (saved === null || saved === undefined || saved instanceof Uint8Array && !saved.length) return null;
+        if (Array.isArray(saved)) {
+            if (saved.length !== 5 || saved[0] !== TAG || saved[1] !== VERSION ||
+                    saved[2] !== null && !Array.isArray(saved[2]) || saved[3] !== null && !Array.isArray(saved[3]) ||
+                    saved[2] === null && saved[3] === null)
+                throw new Error("Unsupported graphics resource checkpoint");
+            const bridge = codec.decodeParts(saved[4]);
+            if (!bridge || ![null, "gl", "d3d9"].includes(bridge.activeOwner) || !bridge.glSurface || !bridge.d3d9Surface)
+                throw new Error("Invalid graphics display checkpoint");
+            return { gl: saved[2], d3d: saved[3], bridge };
+        }
+        if (!(saved instanceof Uint8Array)) throw new Error("Invalid graphics checkpoint type");
+        if (saved.length >= 4 && new DataView(saved.buffer, saved.byteOffset, 4).getUint32(0, true) === GLS1) {
+            const wrapper = codec.inspectLegacyWrapper(saved);
+            await verifyEmptyHistory(wrapper.history);
+            const legacy = codec.decode(saved);
+            return { gl: legacy.renderer, d3d: null, bridge: legacy };
+        }
+        await verifyEmptyHistory(saved);
+        return null;
+    }
+
+    async function validate(saved) {
+        try { await inspect(saved); }
+        catch (error) {
+            error.name = "GraphicsCheckpointPreflightError";
+            throw error;
+        }
+    }
+
+    const api = { TAG, VERSION, inspect, validate };
+    global.V86GraphicsCheckpointFormat = api;
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+;
 // v86 PCI DMA graphics router.
 //
 // OpenGL records are executed directly by gl-webgpu/gl_executor.js. D3D9
@@ -52078,6 +52501,10 @@ struct Params { value : vec4<f32>, }
         (typeof require === "function" ? require("./gl-webgpu/gl_snapshot_codec.js") : null);
     const rendererSnapshot = global.GLRendererSnapshot ||
         (typeof require === "function" ? require("./gl-webgpu/gl_renderer_snapshot.js") : null);
+    const d3dSnapshot = global.D9WGSnapshot ||
+        (typeof require === "function" ? require("./d3d9-webgpu/d9wg_snapshot.js") : null);
+    const checkpointFormat = global.V86GraphicsCheckpointFormat ||
+        (typeof require === "function" ? require("./graphics_checkpoint_format.js") : null);
     const V86GL_BRIDGE_VERSION = "gl-webgpu-only-v1-20260824";
     // The retired D8WG renderer's envelope: a d3d8.dll from before D3D8 was
     // translated onto D9WG. Refused, with a message.
@@ -52088,15 +52515,8 @@ struct Params { value : vec4<f32>, }
     // record like a batch's so the journal replays it in order.
     const CTRL_OWNER_RELEASED = 0xFFE2;
     const EXTENDED_RECORD_SIZE = 0xFFFF;
-    const CHECKPOINT_MAGIC = 0x32534756; // "VGS2"
-    const CHECKPOINT_VERSION = 2;
     const JOURNAL_ENTRY_BYTES = 32;
-    const CHECKPOINT_HEADER_BYTES = 32;
     const DEFAULT_JOURNAL_MEMORY_BYTES = 64 * 1024 * 1024;
-
-    // Version 3 compresses/spools every accepted batch, including queries and Presents.
-    // Readback writers are disabled during replay; object creation and query
-    // begin/end still run, so guest handles and unfinished frames survive.
 
     function u16(bytes, offset) {
         return bytes[offset] | bytes[offset + 1] << 8;
@@ -52113,10 +52533,6 @@ struct Params { value : vec4<f32>, }
             return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
         if (value instanceof ArrayBuffer) return new Uint8Array(value);
         return new Uint8Array(value || []);
-    }
-
-    function ownedBytes(value) {
-        return asBytes(value).slice();
     }
 
     function ownerReleasedRecord(ownerToken) {
@@ -52156,17 +52572,15 @@ struct Params { value : vec4<f32>, }
             this.d3d9OwnerSessionKey = null;
             this.d3d9SwapChainCanvases = new Map();
             this.d3d9SwapChainSurfaces = new Map();
+            this.transportOwnerCount = 0;
 
+            this.recordDebugJournal = this.options.recordGraphicsJournal === true;
             this.journalBudget = this.options.graphicsJournalMemoryBytes ??
                 this.options.maxGraphicsJournalBytes ?? this.options.maxGLJournalBytes ?? DEFAULT_JOURNAL_MEMORY_BYTES;
             this.graphicsJournal = new GraphicsJournal({ budget: this.journalBudget });
             this.preparedCheckpoint = null;
             this.graphicsJournalBytes = 0;
-            this.legacyCheckpoint = new Uint8Array(0);
-            this.glJournal = [];
             this.glJournalBytes = 0;
-            this.glJournalOverflow = false;
-            this.replayingState = false;
             this.restoringState = false;
             this.restorePrepared = false;
             this.restoreSeen = false;
@@ -52229,7 +52643,7 @@ struct Params { value : vec4<f32>, }
 
         // An answer the GL executor writes into the batch's record in guest memory
         writeGLGuestMemory(offsetInBatch, data, metadata, inline = true) {
-            if (this.destroyed || this.suspended || this.restoringState || this.replayingState) return;
+            if (this.destroyed || this.suspended || this.restoringState) return;
             if (metadata && metadata.graphicsGeneration !== undefined &&
                 metadata.graphicsGeneration !== this.memoryGeneration) return;
             if (!metadata || metadata.batchAddress === undefined) return;
@@ -52365,7 +52779,7 @@ struct Params { value : vec4<f32>, }
                 this.pendingBatches.push({ ...event, bytes: bytes.slice() });
                 return;
             }
-            if (!this.replayingState) this.recordGraphicsBatch(event, bytes);
+            this.recordGraphicsBatch(event, bytes);
             return this.executePCIBatch(event, bytes);
         }
 
@@ -52377,11 +52791,21 @@ struct Params { value : vec4<f32>, }
                 const ownerToken = size ? u32(bytes, 8) : undefined;
                 if (!ownerToken && this.glExecutor) this.glExecutor.endOwnerSessions();
                 const executor = this.d3d9Executor;
-                if (!executor) return;
+                const journal = this.graphicsJournal;
+                const records = journal.count;
+                const retire = () => {
+                    if (executor) executor.endOwnerSessions(ownerToken);
+                    // A later accepted batch may already be in the journal even
+                    // though it hasn't reached the executor yet.
+                    if (!this.restoringState && journal === this.graphicsJournal &&
+                        records === journal.count && !this.hasLiveGraphics())
+                        return this.discardHistory();
+                };
+                if (!executor) return retire();
                 // submit() is asynchronous even with a ready local device.
                 // Queue retirement on the same chain so accepted batches can
                 // never recreate a session after its owner was released.
-                executor.work = Promise.resolve(executor.work).then(() => executor.endOwnerSessions(ownerToken));
+                executor.work = Promise.resolve(executor.work).then(retire);
                 return executor.work;
             }
             if (this.isEnvelope(bytes, CTRL_D3D9_BATCH))
@@ -52463,8 +52887,7 @@ struct Params { value : vec4<f32>, }
 
         recordGraphicsBatch(event, bytes) {
             this.preparedCheckpoint = null;
-            if (this.glExecutor?.saveSnapshot && !event.barrier && !this.isEnvelope(bytes, CTRL_D3D9_BATCH) &&
-                !this.isEnvelope(bytes, CTRL_OWNER_RELEASED)) return;
+            if (!this.recordDebugJournal) return;
             this.graphicsJournal.append(event, bytes);
             this.graphicsJournalBytes += JOURNAL_ENTRY_BYTES + bytes.byteLength;
             if (!event.barrier && !this.isEnvelope(bytes, CTRL_D3D9_BATCH))
@@ -52472,14 +52895,27 @@ struct Params { value : vec4<f32>, }
         }
 
         async resetJournal() {
-            await this.graphicsJournal.destroy();
+            const retired = this.graphicsJournal;
             this.graphicsJournal = new GraphicsJournal({ budget: this.journalBudget });
             this.graphicsJournalBytes = 0;
             this.preparedCheckpoint = null;
+            await retired.destroy();
+        }
+
+        hasLiveGraphics() {
+            return this.transportOwnerCount > 0 || this.glSurface.visible || this.d3d9Surface.visible ||
+                this.d3d9SwapChainSurfaces.size > 0 || [this.glExecutor, this.d3d9Executor].some(executor =>
+                    executor && (executor.hasCheckpointState ? executor.hasCheckpointState() :
+                        this.graphicsJournal.count > 0));
+        }
+
+        async discardHistory() {
+            this.glJournalBytes = 0;
+            if (this.graphicsJournal.count) await this.resetJournal();
         }
 
         serializeCheckpoint() {
-            if (this.restoringState || this.replayingState)
+            if (this.restoringState)
                 throw new Error("graphics state is being restored");
             if (!this.preparedCheckpoint)
                 throw new Error("Graphics checkpoint is not prepared; await emulator.save_state()");
@@ -52489,74 +52925,7 @@ struct Params { value : vec4<f32>, }
         releaseCheckpoint() { this.preparedCheckpoint = null; }
 
         parseCheckpoint(checkpoint) {
-            const bytes = asBytes(checkpoint);
-            if (bytes.length >= 4 && u32(bytes, 0) === 0x31534C47) {
-                try {
-                    const resources = snapshotCodec.decode(bytes);
-                    if (resources.version !== 4 || !(resources.history instanceof Uint8Array) || !(resources.renderer instanceof Uint8Array))
-                        throw new Error("invalid resource checkpoint");
-                    rendererSnapshot.inspect(resources.renderer);
-                    return { ...this.parseCheckpoint(resources.history), resourceState: resources };
-                } catch (error) { throw new Error("invalid graphics resource checkpoint: " + error.message); }
-            }
-            if (bytes.byteLength < CHECKPOINT_HEADER_BYTES)
-                throw new Error("graphics checkpoint is truncated");
-            const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-            const version = view.getUint16(4, true);
-            if (version === 3 || version === 4) {
-                const parsed = GraphicsJournal.parse(bytes);
-                if (parsed.legacy.length && (parsed.legacy.length < CHECKPOINT_HEADER_BYTES ||
-                        new DataView(parsed.legacy.buffer).getUint16(4, true) !== 1))
-                    throw new Error("graphics checkpoint legacy data must be version 1");
-                if (parsed.legacy.length) this.parseCheckpoint(parsed.legacy);
-                return parsed;
-            }
-            if (view.getUint32(0, true) !== CHECKPOINT_MAGIC ||
-                    (version !== 1 && version !== CHECKPOINT_VERSION))
-                throw new Error("graphics checkpoint version is unsupported");
-            const header = view.getUint16(6, true);
-            const total = view.getUint32(8, true);
-            if (header !== CHECKPOINT_HEADER_BYTES || total !== bytes.byteLength)
-                throw new Error("graphics checkpoint lengths are invalid");
-            if (version === 1) {
-                const glBytes = view.getUint32(12, true);
-                const d3d8Bytes = view.getUint32(16, true);
-                if (header + glBytes + d3d8Bytes !== total)
-                    throw new Error("graphics checkpoint lengths are invalid");
-                if (d3d8Bytes)
-                    throw new Error("graphics checkpoint holds state of the retired D8WG (D3D8) renderer");
-                return { version, gl: bytes.slice(header, header + glBytes), records: [] };
-            }
-            const legacyBytes = view.getUint32(12, true);
-            if (legacyBytes > total - header)
-                throw new Error("graphics checkpoint legacy data is truncated");
-            const legacy = bytes.slice(header, header + legacyBytes);
-            if (legacyBytes && (legacyBytes < CHECKPOINT_HEADER_BYTES ||
-                    new DataView(legacy.buffer).getUint16(4, true) !== 1))
-                throw new Error("graphics checkpoint legacy data must be version 1");
-            if (legacyBytes) this.parseCheckpoint(legacy);
-            const count = view.getUint32(16, true);
-            const records = [];
-            let offset = header + legacyBytes;
-            for (let i = 0; i < count; ++i) {
-                if (offset + JOURNAL_ENTRY_BYTES > total)
-                    throw new Error("graphics checkpoint batch header is truncated");
-                const size = view.getUint32(offset, true);
-                const kind = view.getUint32(offset + 24, true);
-                if (size > total - offset - JOURNAL_ENTRY_BYTES || kind > 1 ||
-                        (kind === 1 && size) || view.getUint32(offset + 28, true))
-                    throw new Error("graphics checkpoint batch is invalid");
-                records.push({ flags: view.getUint32(offset + 4, true),
-                    frameId: view.getUint32(offset + 8, true),
-                    submitCount: view.getUint32(offset + 12, true),
-                    commandCount: view.getUint32(offset + 16, true),
-                    responseBase: view.getUint32(offset + 20, true), barrier: kind === 1,
-                    bytes: bytes.slice(offset + JOURNAL_ENTRY_BYTES,
-                        offset + JOURNAL_ENTRY_BYTES + size) });
-                offset += JOURNAL_ENTRY_BYTES + size;
-            }
-            if (offset !== total) throw new Error("graphics checkpoint has trailing data");
-            return { version, legacy, records };
+            return checkpointFormat.inspect(checkpoint);
         }
 
         async waitForIdle(flush, allowFailure = false) {
@@ -52602,21 +52971,28 @@ struct Params { value : vec4<f32>, }
         // The checkpoint travels in the snapshot as the device's host state
         // (graphics_proxy.js prepare_save/after_restore)
         async prepareSaveState() {
-            await this.waitForIdle(true);
-            // Flushes can split an unfinished frame/query. Replay that boundary
-            // too, including when this checkpoint later becomes a parent save.
-            this.recordGraphicsBatch({ barrier: true }, new Uint8Array(0));
-            if (this.glExecutor?.saveSnapshot) {
-                const renderer = await this.glExecutor.saveSnapshot();
-                // Version-one legacy checkpoints contain only GL history.
-                // Live resources now replace that ancestry as well.
-                this.legacyCheckpoint = new Uint8Array(0);
-                const history = await this.graphicsJournal.snapshot(this.legacyCheckpoint);
-                this.preparedCheckpoint = snapshotCodec.encode({ version: 4, renderer, history,
-                    activeOwner: this.activeOwner, glSurface: this.glSurface, d3d9Surface: this.d3d9Surface,
-                    d3d9OwnerSessionKey: this.d3d9OwnerSessionKey });
-            } else this.preparedCheckpoint = await this.graphicsJournal.snapshot(this.legacyCheckpoint);
-            return { entries: this.graphicsJournal.count, bytes: this.preparedCheckpoint.byteLength };
+            const emptyWithoutGPU = !!this.failed && !this.hasLiveGraphics();
+            await this.waitForIdle(!emptyWithoutGPU, emptyWithoutGPU);
+            if (!this.hasLiveGraphics()) {
+                await this.discardHistory();
+                this.preparedCheckpoint = new Uint8Array(0);
+                return { entries: 0, bytes: 0 };
+            }
+            if (this.failed) throw this.failed;
+            const gl = this.glExecutor?.hasCheckpointState?.() ? await rendererSnapshot.capture(this.glExecutor, true) : null;
+            const fronts = new Map();
+            const add = (key, canvas) => { if (canvas?.layer?.texture) fronts.set(key, canvas.layer.texture); };
+            add("gl", this.glCanvas);
+            add("d3d9", this.d3d9Canvas);
+            for (const [key, canvas] of this.d3d9SwapChainCanvases) add(key, canvas);
+            const d3d = this.d3d9Executor?.saveActiveSessionState ? await d3dSnapshot.capture(this.d3d9Executor, fronts) : null;
+            if (!gl && !d3d) throw new Error("Live graphics resources cannot be saved by this renderer");
+            const display = snapshotCodec.encodeParts({ activeOwner: this.activeOwner, glSurface: this.glSurface,
+                d3d9Surface: this.d3d9Surface, d3d9OwnerSessionKey: this.d3d9OwnerSessionKey });
+            this.preparedCheckpoint = [checkpointFormat.TAG, checkpointFormat.VERSION, gl, d3d, display];
+            const bytes = value => Array.isArray(value) ? value.reduce((sum, child) => sum + bytes(child), 0) :
+                value instanceof Uint8Array ? value.byteLength : 0;
+            return { entries: 0, bytes: bytes(this.preparedCheckpoint) };
         }
 
         beginStateRestore() {
@@ -52628,82 +53004,87 @@ struct Params { value : vec4<f32>, }
             this.placeLayers();
         }
 
-        onPCIStateRestored(checkpoint) {
+        onPCIStateRestored(checkpoint, prepared) {
             ++this.memoryGeneration;
             this.restoreSeen = true;
-            this.restoreHadCheckpoint = !!(checkpoint && checkpoint.byteLength);
+            this.restoreHadCheckpoint = !!checkpoint?.length;
             this.restoringState = true;
             this.pendingRestore = Promise.resolve().then(() =>
-                this.restoreCheckpoint(checkpoint));
+                this.restoreCheckpoint(checkpoint, prepared));
             this.pendingRestore.catch(error =>
                 console.error("[v86gl] graphics state restore failed", error));
         }
 
-        async restoreCheckpoint(checkpoint) {
-            // Validate before discarding live resources. Version 1 can restore
-            // only the GL data that old writers saved; their D3D8 data belonged
-            // to the retired D8WG renderer and is refused.
-            const parsed = checkpoint && checkpoint.byteLength ? this.parseCheckpoint(checkpoint) :
-                { version: 2, legacy: new Uint8Array(0), records: [] };
+        async prepareCheckpoint(checkpoint) {
+            const parsed = await this.parseCheckpoint(checkpoint);
+            if (!parsed) return null;
+            if (this.failed || parsed.d3d && !this.d3d9Executor || parsed.gl && !this.glExecutor)
+                throw new Error("The graphics resource checkpoint requires WebGPU");
+            if (parsed.gl) await this.glExecutor.initialize();
+            const gl = parsed.gl ? await rendererSnapshot.prepare(this.glExecutor, parsed.gl) : null;
+            try {
+                const d3d = parsed.d3d ? await d3dSnapshot.prepare(this.d3d9Executor, parsed.d3d) : null;
+                return { gl, d3d, display: parsed.bridge, discard() { gl?.discard(); d3d?.discard(); } };
+            } catch (error) { gl?.discard(); throw error; }
+        }
+
+        installFrontBuffers(fronts) {
+            for (const [key, texture] of fronts) {
+                const canvas = key === "gl" ? this.glCanvas : key === "d3d9" ? this.d3d9Canvas : this.d3d9SwapChainCanvases.get(key);
+                const layer = canvas?.layer;
+                if (!layer) { texture.destroy(); continue; }
+                layer.texture?.destroy();
+                canvas.width = texture.width;
+                canvas.height = texture.height;
+                layer.texture = texture;
+                layer.textureDevice = this.d3d9Executor.device;
+                layer.bindGroup = null;
+            }
+        }
+
+        async restoreCheckpoint(checkpoint, prepared) {
+            const next = prepared === undefined ? await this.prepareCheckpoint(checkpoint) : prepared;
             await this.waitForIdle(false, true);
-            this.replayingState = true;
-            this.placeLayers();
             let complete = false;
             try {
-                if (this.resetForStateRestore) await this.resetForStateRestore();
-                else {
-                    if (this.glExecutor) this.glExecutor.resetForReplay();
-                    if (this.d3d9Executor && this.d3d9Executor.resetForReplay)
-                        await this.d3d9Executor.resetForReplay();
-                }
-                await this.resetJournal();
-                this.glJournal = [];
-                this.glJournalBytes = 0;
-                this.glJournalOverflow = false;
-                this.legacyCheckpoint = parsed.version === 1 ? ownedBytes(checkpoint) : parsed.legacy;
-                const legacy = parsed.version === 1 ? parsed :
-                    (parsed.legacy.byteLength ? this.parseCheckpoint(parsed.legacy) : null);
-                if (legacy) {
-                    if (legacy.gl.byteLength) {
-                        this.glExecutor.submit(legacy.gl.slice(), { replay: true });
-                        this.glExecutor.onSwapBuffers();
-                        this.glJournalBytes = legacy.gl.byteLength;
+                if (!next) {
+                    this.restoreHadCheckpoint = false;
+                    if (this.glExecutor?.hasCheckpointState?.()) this.glExecutor.endOwnerSessions();
+                    if (this.d3d9Executor?.resetForReplay) await this.d3d9Executor.resetForReplay();
+                    this.hideLayers(true);
+                    for (const key of this.d3d9SwapChainCanvases.keys()) this.removeD3D9SwapChain(key);
+                    this.d3d9SwapChainSurfaces.clear();
+                    this.d3d9OwnerSessionKey = null;
+                    this.glSurface = this.emptySurface();
+                    this.d3d9Surface = this.emptySurface();
+                } else {
+                    this.hideLayers(true);
+                    if (next.gl) await rendererSnapshot.install(this.glExecutor, next.gl);
+                    else if (this.glExecutor?.hasCheckpointState?.()) this.glExecutor.endOwnerSessions();
+                    const fronts = next.d3d ? await d3dSnapshot.install(this.d3d9Executor, next.d3d) : new Map();
+                    if (!next.d3d) await this.d3d9Executor?.resetForReplay();
+                    this.installFrontBuffers(fronts);
+                    if (next.gl && !fronts.has("gl")) {
+                        this.glExecutor.restorePresentedFrame();
+                        this.glExecutor.flushFrame();
                     }
+                    const display = next.display;
+                    this.activeOwner = display.activeOwner;
+                    this.glSurface = display.glSurface;
+                    this.d3d9Surface = display.d3d9Surface;
+                    this.d3d9OwnerSessionKey = display.d3d9OwnerSessionKey;
                 }
-                const records = parsed.pages ? GraphicsJournal.records(parsed) : parsed.records;
-                for await (const record of records) {
-                    if (record.barrier) await this.waitForIdle(true);
-                    else {
-                        // Each replay owns its response buffer. Never let query
-                        // responses mutate the journal or restored guest RAM.
-                        const event = { ...record, replay: true, batchAddr: 0, descAddr: 0,
-                            writeGuestMemory() {}, isMemoryValid: () => true };
-                        await this.executePCIBatch(event, record.bytes.slice());
-                    }
-                    this.recordGraphicsBatch(record, record.bytes);
-                    // Do not accumulate an entire decompressed history during
-                    // restore. Compression and disk writes keep pace with replay.
-                    await this.graphicsJournal.work;
-                }
-                if (parsed.resourceState) {
-                    const saved = parsed.resourceState;
-                    await this.glExecutor.restoreSnapshot(saved.renderer);
-                    if (this.glExecutor.restorePresentedFrame) this.glExecutor.restorePresentedFrame();
-                    else this.glExecutor.presentToCanvas();
-                    this.glExecutor.flushFrame();
-                    this.activeOwner = saved.activeOwner;
-                    this.glSurface = saved.glSurface; this.d3d9Surface = saved.d3d9Surface;
-                    this.d3d9OwnerSessionKey = saved.d3d9OwnerSessionKey;
-                }
+                await this.discardHistory();
                 await this.waitForIdle(false);
                 complete = true;
             } finally {
-                this.replayingState = false;
                 this.restoringState = false;
                 if (complete) {
                     this.placeLayers();
+                    this.compositor.scheduleCompose();
                     this.drainPendingBatches();
                 } else {
+                    next?.discard();
                     this.hideLayers(true);
                     this.pendingBatches = [];
                 }
@@ -52721,9 +53102,9 @@ struct Params { value : vec4<f32>, }
             this.restorePrepared = false;
             this.restoreSeen = false;
             this.restoreHadCheckpoint = false;
-            this.replayingState = false;
             this.restoringState = false;
             this.pendingRestore = Promise.resolve();
+            this.placeLayers();
             this.drainPendingBatches();
         }
 
@@ -52747,7 +53128,7 @@ struct Params { value : vec4<f32>, }
          * state is being restored or the guest shows text. */
         placeLayer(canvas, left, top, width, height, visible) {
             if (!canvas || !canvas.layer) return;
-            if (this.destroyed || this.suspended || this.restoringState || this.replayingState ||
+            if (this.destroyed || this.suspended || this.restoringState ||
                     this.options.isGraphical && !this.options.isGraphical())
                 visible = false;
             canvas.layer.place(left, top, width, height, visible);
@@ -53431,6 +53812,7 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
 // Channel messages, device -> host:
 //   batch      { id, generation, ownerToken?, frameId, flags, commandCount, descAddr,
 //                descLen, batchAddr, responseBase, submitCount, bytes }
+//   owner_count { count }                     live logical owners, including after queue reset
 //   released   { ownerToken }                 the process that mapped the arena
 //                                             let it go (it exited or was killed)
 // host -> device:
@@ -53454,6 +53836,8 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
 (function(global) {
     "use strict";
 
+    const checkpointFormat = global.V86GraphicsCheckpointFormat ||
+        (typeof require === "function" ? require("./graphics_checkpoint_format.js") : null);
     const MAGIC = 0x324C4756;
     // v86gl_pci.js's snapshots (state[92] before virtio_devices)
     const LEGACY_STATE_MAGIC = 0x56514731;
@@ -53623,6 +54007,7 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
                 case "machine_reset":
                     releasePhysicalArenas();
                     logicalOwners.clear();
+                    channel.post({ type: "owner_count", count: 0 });
                     if (shadow) shadow.reset();
                     completeHeld(INVALID);
                     break;
@@ -53723,13 +54108,19 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
                     arenaAddress = address64;
                     arenaBytes = length;
                 }
-                logicalOwners.add(ownerToken);
+                if (!logicalOwners.has(ownerToken)) {
+                    logicalOwners.add(ownerToken);
+                    channel.post({ type: "owner_count", count: logicalOwners.size });
+                }
                 return OK;
             }
             if (address || high) return INVALID;
             if (op === UNREGISTER_ARENA) {
                 if (length || flags) return INVALID;
-                if (logicalOwners.delete(ownerToken)) channel.post({ type: "released", ownerToken });
+                if (logicalOwners.delete(ownerToken)) {
+                    channel.post({ type: "owner_count", count: logicalOwners.size });
+                    channel.post({ type: "released", ownerToken });
+                }
                 if (ownerToken) {
                     const arena = ownerArenas.get(ownerToken);
                     if (arena) writeArenas.delete(arena.generation);
@@ -53895,12 +54286,18 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
                 lastBytes = last;
                 submitCount = count;
                 forgetInflight();
+                channel.post({ type: "owner_count", count: logicalOwners.size });
             },
             // [magic, transport, arena address, arena bytes, frame id, bytes,
             //  submit count, 0, graphics checkpoint]
             upgrade_state(slot) {
                 if (!Array.isArray(slot) || slot[0] !== LEGACY_STATE_MAGIC) return null;
                 return [slot[1], [2, slot[2], slot[3], slot[4], slot[5], slot[6]], slot[8]];
+            },
+            validate_host_state(checkpoint) {
+                if (checkpoint === null || checkpoint === undefined || checkpoint instanceof Uint8Array && !checkpoint.length) return;
+                if (!checkpointFormat) throw new Error("The graphics checkpoint codec is unavailable");
+                return checkpointFormat.validate(checkpoint);
             },
         };
     }
@@ -54047,18 +54444,15 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
             global.V86GPUHost.reset(screen);
             compositor.useHost(global.V86GPUHost.acquire(screen, options.hostOptions));
         };
-        const resetExecutors = async (restoring) => {
+        const resetExecutors = async () => {
             ++bridge.memoryGeneration;
             bridge.suspended = true;
             bridge.restoringState = true;
             bridge.hideLayers(true);
             await disposeExecutors();
             await bridge.resetJournal();
-            bridge.legacyCheckpoint = new Uint8Array(0);
-            bridge.glJournal = [];
             bridge.glJournalBytes = 0;
-            bridge.glJournalOverflow = false;
-            if (!restoring) bridge.pendingBatches = [];
+            bridge.pendingBatches = [];
             bridge.d3d9OwnerSessionKey = null;
             bridge.glSurface = bridge.emptySurface();
             bridge.d3d9Surface = bridge.emptySurface();
@@ -54074,12 +54468,11 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
             }
             bridge.ready = bridge.failed ? Promise.resolve() : initializeExecutors();
             await bridge.ready;
-            bridge.restoringState = !!restoring;
+            bridge.restoringState = false;
             bridge.suspended = false;
             bridge.hideLayers(true);
         };
-        bridge.reset = () => resetExecutors(false);
-        bridge.resetForStateRestore = () => resetExecutors(true);
+        bridge.reset = resetExecutors;
         bridge.makeScreenshot = () => compositor.attached ? compositor.screenshotImage() : null;
         let cleanup;
         bridge.destroy = () => {
@@ -54091,11 +54484,9 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
                 await bridge.pendingRestore.catch(() => {});
                 await disposeExecutors();
                 bridge.pendingBatches = [];
-                bridge.glJournal = [];
                 await bridge.graphicsJournal.destroy();
                 bridge.preparedCheckpoint = null;
                 bridge.graphicsJournalBytes = 0;
-                bridge.legacyCheckpoint = new Uint8Array(0);
                 // The compositor keeps drawing the screen for as long as it exists
             })();
             return cleanup;
@@ -54119,6 +54510,7 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
         if (typeof createDevice !== "function")
             throw new Error("graphics_proxy: v86gl_device.js is missing; load the whole libv86-webgpu.js");
         let bridge = null;
+        let stagedCheckpoint;
         let channel = null;
         let available = false;
         // Bumped whenever the guest's timeline is replaced: readbacks of
@@ -54304,6 +54696,7 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
                 channel.listen(message => {
                     if (message.type === "batch") onBatch(message);
                     else if (message.type === "released") onReleased(message);
+                    else if (message.type === "owner_count") bridge.transportOwnerCount = message.count;
                 });
                 channel.post({ type: "initializing", value: true });
                 return Promise.all([bridge.ready.then(sendCapabilities), sendGlslang()])
@@ -54325,7 +54718,8 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
             async prepare_save() {
                 await plugin.idle();
                 await bridge.prepareSaveState();
-                return bridge.serializeCheckpoint();
+                const checkpoint = bridge.serializeCheckpoint();
+                return checkpoint.length ? checkpoint : undefined;
             },
             release_save() {
                 bridge.releaseCheckpoint();
@@ -54335,11 +54729,23 @@ fn fs_main(in: VSOut) -> @location(0) vec4<f32> {
                 bridge.beginStateRestore();
                 await bridge.waitForIdle(false, true);
             },
+            async preflight_restore(checkpoint) {
+                if (!bridge.prepareCheckpoint) return;
+                try { stagedCheckpoint = await bridge.prepareCheckpoint(checkpoint); }
+                catch (error) {
+                    error.name = "GraphicsCheckpointPreflightError";
+                    throw error;
+                }
+            },
             async after_restore(checkpoint) {
-                bridge.onPCIStateRestored(checkpoint);
+                const prepared = stagedCheckpoint;
+                stagedCheckpoint = undefined;
+                bridge.onPCIStateRestored(checkpoint, prepared);
                 await bridge.finishStateRestore();
             },
             cancel_restore() {
+                stagedCheckpoint?.discard();
+                stagedCheckpoint = undefined;
                 bridge.cancelStateRestore();
             },
             async reset() {
@@ -64738,7 +65144,7 @@ struct Out { @builtin(position) position: vec4<f32>, @location(0) uv: vec2<f32> 
       "GL_IMG_texture_compression_pvrtc"
     ],
     // (GLES 3.x: GLES 2.0's, those 3.0 has in its core too: the guest's EGL makes a GLES 2.0 context one of the
-    // highest version announced, and GLES 2.0 programs, dEQP-GLES2 among them, look for them; docs/gles3-plan.md)
+    // highest version announced, and GLES 2.0 programs, dEQP-GLES2 among them, look for them; docs/plan/gles3-plan.md)
     3: [
       "GL_OES_EGL_image",
       "GL_OES_EGL_image_external",
@@ -65126,7 +65532,7 @@ struct Out { @builtin(position) position: vec4<f32>, @location(0) uv: vec2<f32> 
     ["texture3DLod", "textureLod"],
     ["texture3DProjLod", "textureProjLod"]
   ]);
-  var ES300_NAMES = new Set("flat smooth centroid layout uint uvec2 uvec3 uvec4 switch case default mat2x2 mat2x3 mat2x4 mat3x2 mat3x3 mat3x4 mat4x2 mat4x3 mat4x4 sampler3D samplerCubeShadow sampler2DArray sampler2DArrayShadow isampler2D isampler3D isamplerCube isampler2DArray usampler2D usampler3D usamplerCube usampler2DArray sinh cosh tanh asinh acosh atanh trunc round roundEven isnan isinf floatBitsToInt floatBitsToUint intBitsToFloat uintBitsToFloat packSnorm2x16 unpackSnorm2x16 packUnorm2x16 unpackUnorm2x16 packHalf2x16 unpackHalf2x16 outerProduct transpose determinant inverse texture textureProj textureLod textureOffset texelFetch texelFetchOffset textureProjOffset textureLodOffset textureProjLod textureProjLodOffset textureGrad textureGradOffset textureProjGrad textureProjGradOffset textureSize".split(" "));
+  var ES300_NAMES = new Set("flat smooth centroid layout uint uvec2 uvec3 uvec4 switch case default mat2x2 mat2x3 mat2x4 mat3x2 mat3x3 mat3x4 mat4x2 mat4x3 mat4x4 samplerCubeShadow sampler2DArray sampler2DArrayShadow isampler2D isampler3D isamplerCube isampler2DArray usampler2D usampler3D usamplerCube usampler2DArray sinh cosh tanh asinh acosh atanh trunc round roundEven isnan isinf floatBitsToInt floatBitsToUint intBitsToFloat uintBitsToFloat packSnorm2x16 unpackSnorm2x16 packUnorm2x16 unpackUnorm2x16 packHalf2x16 unpackHalf2x16 outerProduct transpose determinant inverse texture textureProj textureLod textureOffset texelFetch texelFetchOffset textureProjOffset textureLodOffset textureProjLod textureProjLodOffset textureGrad textureGradOffset textureProjGrad textureProjGradOffset textureSize".split(" "));
   var VULKAN_NAMES = new Set("texture1D texture2D texture3D textureCube texture2DRect texture1DArray texture2DArray textureBuffer texture2DMS texture2DMSArray textureCubeArray itexture1D itexture2D itexture3D itextureCube itexture2DRect itexture1DArray itexture2DArray itextureBuffer itexture2DMS itexture2DMSArray itextureCubeArray utexture1D utexture2D utexture3D utextureCube utexture2DRect utexture1DArray utexture2DArray utextureBuffer utexture2DMS utexture2DMSArray utextureCubeArray sampler samplerShadow subpassInput subpassInputMS isubpassInput isubpassInputMS usubpassInput usubpassInputMS attachmentEXT iattachmentEXT uattachmentEXT".split(" "));
   var SUFFIX = "_v86";
   var SAMPLES_CONSTANT = 71;
@@ -65499,6 +65905,10 @@ highp vec2 _v86_sample_offset(int i) { int n = _v86_samples; return n == 1 ? vec
   function glsl_version(source) {
     const m = /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)\s*)*#\s*version\s+(\d+)/.exec(source);
     return m ? +m[1] : 100;
+  }
+  function glslang_source(source, version = glsl_version(source)) {
+    if (version !== 100) return source;
+    return source.replace(/^([ \t]*#[ \t]*endif[ \t]*);(?=[ \t]*(?:\/\/[^\r\n]*)?\r?$)/gm, "$1");
   }
   function rewrite_for_spirv(source, stage, limits) {
     const version = glsl_version(source);
@@ -66046,6 +66456,7 @@ highp vec2 _v86_sample_offset(int i) { int n = _v86_samples; return n == 1 ? vec
         packings.set(block, packing);
       }
     }
+    shaders = shaders.map((s) => ({ ...s, source: glslang_source(s.source) }));
     const check_sources = shaders.map((s) => std_blocks(s.source, false));
     shaders = shaders.map((s) => Object.assign({}, s, { source: std_blocks(s.source) }));
     let check;
@@ -66461,127 +66872,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     }
     return layout;
   }
-  var DEFAULT_PRECISIONS = {
-    vertex: { float: "highp", int: "highp", sampler2D: "lowp", samplerCube: "lowp" },
-    fragment: { int: "mediump", sampler2D: "lowp", samplerCube: "lowp" }
-  };
-  function uniform_precisions(source, stage) {
-    const text = source.replace(/\/\*[^]*?\*\//g, " ").replace(/\/\/[^\n]*/g, "").replace(/^\s*#[^\n]*/gm, "");
-    const tokens = text.match(/[A-Za-z_][A-Za-z0-9_]*|\d+|[^\s\w]/g) || [];
-    const defaults = Object.assign({}, DEFAULT_PRECISIONS[stage] || {});
-    const QUALIFIERS = /* @__PURE__ */ new Set(["lowp", "mediump", "highp"]);
-    const category = (type) => /^(float|vec\d|mat\d(x\d)?)$/.test(type) ? "float" : /^(int|uint|[iu]vec\d)$/.test(type) ? "int" : type;
-    const structs = /* @__PURE__ */ new Map();
-    const out = /* @__PURE__ */ new Map();
-    let i = 0;
-    const struct_body = () => {
-      const members = [];
-      i++;
-      while (i < tokens.length && tokens[i] !== "}") {
-        let precision = null;
-        if (QUALIFIERS.has(tokens[i])) precision = tokens[i++];
-        let type = tokens[i++];
-        if (type === "struct") {
-          const name = tokens[i] !== "{" ? tokens[i++] : null;
-          const nested = struct_body();
-          if (name) structs.set(name, nested);
-          type = { members: nested };
-        }
-        while (i < tokens.length && tokens[i] !== ";") {
-          const name = tokens[i++];
-          while (tokens[i] === "[") {
-            while (tokens[i] !== "]") i++;
-            i++;
-          }
-          members.push({ name, type, precision: precision || (typeof type === "string" ? defaults[category(type)] || null : null) });
-          if (tokens[i] === ",") i++;
-        }
-        i++;
-      }
-      i++;
-      return members;
-    };
-    const leaves = (path, type, precision) => {
-      const members = typeof type === "object" ? type.members : structs.get(type);
-      if (members) for (const m of members) leaves(path + "." + m.name, m.type, m.precision);
-      else if (type !== "bool" && !/^bvec/.test(type) && precision) out.set(path, precision);
-    };
-    let depth = 0;
-    while (i < tokens.length) {
-      const t = tokens[i];
-      if (t === "{") {
-        depth++;
-        i++;
-        continue;
-      }
-      if (t === "}") {
-        depth--;
-        i++;
-        continue;
-      }
-      if (depth > 0) {
-        i++;
-        continue;
-      }
-      if (t === "precision" && QUALIFIERS.has(tokens[i + 1])) {
-        defaults[category(tokens[i + 2])] = tokens[i + 1];
-        i += 3;
-        continue;
-      }
-      if (t === "struct" && tokens[i + 2] === "{") {
-        const name = tokens[i + 1];
-        i += 2;
-        structs.set(name, struct_body());
-        continue;
-      }
-      if (t !== "uniform") {
-        i++;
-        continue;
-      }
-      i++;
-      if (tokens[i] === ";") {
-        i++;
-        continue;
-      }
-      if (tokens[i] === "layout") {
-        while (tokens[i] !== ")") i++;
-        i++;
-      }
-      let precision = null;
-      if (QUALIFIERS.has(tokens[i])) precision = tokens[i++];
-      let type = tokens[i++];
-      if (type === "struct") {
-        const name = tokens[i] !== "{" ? tokens[i++] : null;
-        const members = struct_body();
-        if (name) structs.set(name, members);
-        type = { members };
-      } else if (tokens[i] === "{") {
-        depth++;
-        i++;
-        continue;
-      }
-      while (i < tokens.length && tokens[i] !== ";") {
-        const name = tokens[i++];
-        while (tokens[i] === "[") {
-          while (tokens[i] !== "]") i++;
-          i++;
-        }
-        leaves(name, type, precision || (typeof type === "string" ? defaults[category(type)] || null : null));
-        if (tokens[i] === ",") i++;
-        else if (tokens[i] !== ";") i++;
-      }
-      i++;
-    }
-    return out;
-  }
   function link_rules(modules, shaders, separable) {
-    const precisions = /* @__PURE__ */ new Map();
-    for (const shader of shaders) {
-      for (const [path, precision] of uniform_precisions(shader.source, shader.stage)) {
-        if (precisions.has(path) && precisions.get(path) !== precision) return "ERROR: Linking: precision of uniform " + path + " differs between shaders";
-        precisions.set(path, precision);
-      }
-    }
     if (separable) return null;
     const parsed = modules.map((module) => {
       const words = new Uint32Array(module.words);
@@ -67338,7 +67629,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     [36671, "draw_indirect"]
   ]);
   var TARGETS31 = /* @__PURE__ */ new Set([37074, 37568, 37102, 36671]);
-  var target_ok = (c, target) => BUFFER_TARGETS.has(target) && (c.version >= 31 || !TARGETS31.has(target));
+  var target_ok = (c, target) => c.version < 30 ? target === 34962 || target === 34963 : BUFFER_TARGETS.has(target) && (c.version >= 31 || !TARGETS31.has(target));
   var USAGES3 = /* @__PURE__ */ new Set([35040, 35041, 35042, 35044, 35045, 35046, 35048, 35049, 35050]);
   var COMPARE_FUNCS = /* @__PURE__ */ new Set([512, 513, 514, 515, 516, 517, 518, 519]);
   var WRAPS = /* @__PURE__ */ new Set([GL3.REPEAT, GL3.CLAMP_TO_EDGE, GL3.MIRRORED_REPEAT]);
@@ -68118,9 +68409,10 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
           return;
         }
         buffer.mapped = { offset, length, access };
+        const read_snapshot_buffer = c.version < 30 && !buffer.bytes;
         const bytes = bytes_of(shadow, buffer);
         if (bytes && mapped && mapped.size) mapped.data.set(bytes.subarray(offset, offset + Math.min(length, mapped.size)));
-        if (buffer.gpu_newer && bytes && !(access & (GL2.MAP_INVALIDATE_RANGE_BIT | GL2.MAP_INVALIDATE_BUFFER_BIT))) {
+        if ((buffer.gpu_newer || read_snapshot_buffer) && bytes && !(access & (GL2.MAP_INVALIDATE_RANGE_BIT | GL2.MAP_INVALIDATE_BUFFER_BIT))) {
           shadow.stale_map = { name: buffer_binding(c, target), offset, length, bytes };
         }
       },
@@ -72165,7 +72457,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     if (version >= 300 || es100) {
       if (!this.glslang) return { ok: true, log: "", glslang: true, stage };
       this.glslang.set_limits(glslang_limits(version, es2));
-      const checked = this.glslang.check_shader(STAGE_OF_GL_TYPE.get(type), source);
+      const checked = this.glslang.check_shader(STAGE_OF_GL_TYPE.get(type), glslang_source(source, version));
       const refused = checked.ok ? es3_rules(source) : null;
       if (refused) return { ok: false, log: refused, glslang: true, stage };
       return { ok: checked.ok, log: checked.log, glslang: true, stage };
@@ -72245,7 +72537,8 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     const context = this.contexts.get(handle);
     if (!context) return { ret: 0, keep: false };
     const name = command.name, base = name.replace(/OES$/, "");
-    const handler = context.api === 1 && (GLES1_HANDLERS[name] || GLES1_HANDLERS[base]) || context.version >= 31 && (GLES31_HANDLERS[name] || GLES31_HANDLERS[base]) || context.api === 3 && (GLES3_HANDLERS[name] || GLES3_HANDLERS[base]) || HANDLERS[name] || HANDLERS[base];
+    const native_map = this.native_buffers && (name === "glMapBufferRangeAEMU" || name === "glUnmapBufferAEMU");
+    const handler = context.api === 1 && (GLES1_HANDLERS[name] || GLES1_HANDLERS[base]) || context.version >= 31 && (GLES31_HANDLERS[name] || GLES31_HANDLERS[base]) || (context.api === 3 || native_map) && (GLES3_HANDLERS[name] || GLES3_HANDLERS[base]) || HANDLERS[name] || HANDLERS[base];
     this.keep = true;
     if (!handler) {
       return { ret: 0, keep: true };
@@ -72963,7 +73256,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       const buffer = bound_buffer(c, target);
       if (!buffer) return REFUSED;
       let bytes = null;
-      if (c.api === 1 && shadow.keep_bytes) {
+      if ((c.api === 1 || shadow.native_buffers) && shadow.keep_bytes) {
         try {
           bytes = new Uint8Array(size);
         } catch (e) {
@@ -72973,23 +73266,31 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       }
       buffer.size = size;
       buffer.usage = usage;
+      buffer.mapped = null;
       if (bytes) buffer.bytes = bytes;
     },
     "glBufferSubData": (shadow, c, [target, offset, size, data]) => {
       const buffer = bound_buffer(c, target);
       if (!buffer) return REFUSED;
       if (offset < 0 || size < 0 || offset + size > buffer.size) return fail(c, GL.INVALID_VALUE);
-      if (c.api === 1 && shadow.keep_bytes && buffer.bytes && data) buffer.bytes.set(data.subarray(0, size), offset);
+      if (buffer.mapped) return fail(c, GL.INVALID_OPERATION);
+      if (shadow.keep_bytes && buffer.bytes && data) buffer.bytes.set(data.subarray(0, size), offset);
     },
     "glGetBufferParameteriv": (shadow, c, [target, pname, params]) => {
       query(shadow);
-      if (pname !== 34660 && pname !== 34661) {
+      if (pname !== 34660 && pname !== 34661 && !(shadow.native_buffers && (pname === 35003 || pname === 35004))) {
         fail(c, GL.INVALID_ENUM);
         return;
       }
       const buffer = bound_buffer(c, target);
       if (!buffer) return;
-      put(params, [pname === 34660 ? buffer.size : buffer.usage], "i", "i");
+      const values = {
+        34660: buffer.size,
+        34661: buffer.usage,
+        35003: buffer.mapped?.access === 3 ? 35002 : 35001,
+        35004: buffer.mapped ? 1 : 0
+      };
+      put(params, [values[pname]], "i", "i");
     },
     // ---- renderbuffers and framebuffers
     "glGenRenderbuffers": gen("renderbuffer", (c) => c.group.renderbuffers),
@@ -73629,13 +73930,14 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     const c = this.contexts.get(handle);
     const cb = this.rc && this.rc.color_buffers.get(color_buffer);
     if (!c || !cb) return false;
-    const format = cb.format === GL.RGB ? GL.RGB : GL.RGBA;
+    const format = cb.format === GL.LUMINANCE_ALPHA ? GL.LUMINANCE_ALPHA : cb.format === GL.RGB ? GL.RGB : GL.RGBA;
     if (texture) {
       const t = bound_texture(c, GL.TEXTURE_2D);
       t.images.clear();
       t.images.set(0, { width: cb.width, height: cb.height, format, type: GL.UNSIGNED_BYTE, compressed: false, color_buffer });
       return true;
     }
+    if (format === GL.LUMINANCE_ALPHA) return false;
     const rb = c.group.renderbuffers.get(c.renderbuffer);
     if (!rb) return false;
     Object.assign(rb, { width: cb.width, height: cb.height, format: format === GL.RGB ? GL.RGB8_OES : GL.RGBA8_OES, image: 0, color_buffer, samples: 0 });
@@ -74604,7 +74906,8 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     ["v86IOSurfaceIsCurrent", [["handle", "u32"], ["seed", "u32"]]],
     ["v86UploadIOSurface", [["handle", "u32"], ["seed", "u32"], ["pixels", "ptr", "in"]]],
     ["v86ReadIOSurface", [["handle", "u32"], ["y", "u32"], ["rows", "u32"], ["flip", "u32"], ["pixels", "ptr", "out"]]],
-    ["v86ElementIndexMax", [["count", "u32"], ["type", "u32"], ["offset", "u32"], ["maximum", "ptr", "out"]]]
+    ["v86ElementIndexMax", [["count", "u32"], ["type", "u32"], ["offset", "u32"], ["maximum", "ptr", "out"]]],
+    ["v86Finish", []]
   ];
   IOSURFACE_COMMANDS.forEach(([name, params], i) => {
     const command = { api: "rc", opcode: IOSURFACE_ACQUIRE + i, name, ret: "u32", params, flags: [] };
@@ -74678,6 +74981,8 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
   }
 
   // src/gles/gles_batch.js
+  var IOSURFACE_READ_FLIP = 1;
+  var IOSURFACE_READ_RGBA = 2;
   var GLES_FIELDS = {
     COMMAND: ["conn", "ret", "length"],
     CONTEXT_CREATE: ["context", "config", "share", "api"],
@@ -74700,7 +75005,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     PROGRAM_LINK: ["conn", "program", "length"],
     BUFFER_READ: ["conn", "request", "buffer", "offset", "length"],
     QUERY_READ: ["conn", "request", "query"],
-    IOSURFACE_READ: ["color_buffer", "y", "height", "flip", "request"]
+    IOSURFACE_READ: ["color_buffer", "y", "height", "flags", "request"]
   };
   var GLES_RECORD_NAMES = Object.fromEntries(Object.entries(GLES).map(([name, op]) => [op, name]));
   function read_gles_batch(bytes, decode) {
@@ -78785,9 +79090,11 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
         return { view: t.texture.createView(), sample_type: "float", filtering: true };
       }
       const gpu = this.gpu_texture3(texture);
-      if (!gpu || target.textures.has(gpu.texture)) return fallback();
+      if (!gpu) return fallback();
+      const feedback = target.textures.has(gpu.texture);
       if (tex.multisampled !== gpu.samples > 1) return fallback();
       if (tex.multisampled) {
+        if (feedback) return fallback();
         const kind2 = format_kind(gpu.format);
         const sample_type2 = kind2 === "depth" ? tex.sample === "depth" ? "depth" : "unfilterable-float" : kind2 === "i" ? "sint" : kind2 === "u" ? "uint" : "unfilterable-float";
         if (tex.sample === "sint" !== (kind2 === "i") || tex.sample === "uint" !== (kind2 === "u")) return fallback();
@@ -78838,6 +79145,19 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       if (swizzle !== "rgba" && !this.device.features.has("texture-component-swizzle")) {
         this.note3("TEXTURE_SWIZZLE without WebGPU's texture-component-swizzle");
         swizzle = "rgba";
+      }
+      if (feedback) {
+        if (dimension !== "2d" || gpu.depth !== 1 || count !== 1 || gpu.format !== COLOR_FORMAT || sample_type !== "float" || !(gpu.texture.usage & U.COPY_SRC)) return fallback();
+        const copy = this.device.createTexture({
+          label: "GLES color feedback",
+          size: [first.width, first.height],
+          format: gpu.format,
+          usage: U.TEXTURE_BINDING | U.COPY_DST
+        });
+        this.end_pass();
+        this.encoder.copyTextureToTexture({ texture: gpu.texture, mipLevel: mip }, { texture: copy }, [first.width, first.height, 1]);
+        this.staging.push(copy);
+        return { view: copy.createView(swizzle === "rgba" ? void 0 : { swizzle }), sample_type, filtering: true };
       }
       const key = dimension + ":" + mip + ":" + count + ":" + aspect + ":" + swizzle;
       let view = gpu.views.get(key);
@@ -79083,7 +79403,10 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
           return true;
         case "glUnmapBufferAEMU": {
           const [target, offset, length, access, data] = args;
-          if (access & GL3.MAP_WRITE_BIT && !(access & GL3.MAP_FLUSH_EXPLICIT_BIT)) this.buffer_written(this.buffer_of3(c, target), offset, length, data);
+          if (access & GL3.MAP_WRITE_BIT && !(access & GL3.MAP_FLUSH_EXPLICIT_BIT)) {
+            if (c.api === 2) this.buffer_data(c, [target, offset, length, data], true);
+            this.buffer_written(this.buffer_of3(c, target), offset, length, data);
+          }
           return true;
         }
         case "glFlushMappedBufferRangeAEMU":
@@ -79250,6 +79573,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
   function GLESExecutor(options) {
     this.device = options.device;
     this.layer = options.layer || null;
+    this.measure = !!options.measure;
     this.reset();
   }
   GLESExecutor.prototype.reset = function() {
@@ -79275,7 +79599,10 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       posts: 0,
       readbacks: 0,
       readback_bytes: 0,
-      errors: []
+      errors: [],
+      "queue_submits": 0,
+      "submit_cpu_ms": 0,
+      "readback_wall_ms": 0
     };
     this.native_read = null;
     this.pass = null;
@@ -79292,6 +79619,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       }
     }
     this.encoder = this.device.createCommandEncoder({ label: "GLES batch" });
+    this.batch_fence = false;
     this.reads = [];
     this.staging = [];
     for (const record of records) {
@@ -79304,7 +79632,14 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
     }
     this.batch_end3();
     this.end_pass();
-    this.device.queue.submit([this.encoder.finish()]);
+    const commands = this.encoder.finish();
+    const submit_started = this.measure ? performance.now() : 0;
+    this.device.queue.submit([commands]);
+    if (this.measure) {
+      this.stats["queue_submits"]++;
+      this.stats["submit_cpu_ms"] += performance.now() - submit_started;
+    }
+    if (this.batch_fence) await this.device.queue.onSubmittedWorkDone();
     this.encoder = null;
     for (const object of this.staging) object.destroy();
     this.staging = [];
@@ -79315,6 +79650,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
         read.done(null, sink);
         continue;
       }
+      const read_started = this.measure ? performance.now() : 0;
       await read.buffer.mapAsync(globalThis.GPUMapMode ? globalThis.GPUMapMode.READ : 1);
       const mapped = new Uint8Array(read.buffer.getMappedRange());
       const row = read.bytes || read.width * (read.texel || 4);
@@ -79326,6 +79662,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       }
       read.buffer.unmap();
       read.buffer.destroy();
+      if (this.measure) this.stats["readback_wall_ms"] += performance.now() - read_started;
       read.done(rows, sink);
     }
   };
@@ -79413,7 +79750,7 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       }
       case "COLOR_BUFFER_READ": {
         const cb = this.rc.color_buffers.get(record.color_buffer);
-        if (!cb || record.type !== GL.UNSIGNED_BYTE || record.format !== GL.RGBA && record.format !== GL.BGRA_EXT)
+        if (!cb || record.type !== GL.UNSIGNED_BYTE || record.format !== GL.RGBA && record.format !== GL.BGRA_EXT && record.format !== GL.LUMINANCE_ALPHA)
           return this.answer_failed(record.request);
         const memory = this.color_buffer_texture(record.color_buffer, true);
         return this.read_texture(
@@ -79430,23 +79767,41 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
                 rgba[i] = rgba[i + 2];
                 rgba[i + 2] = r;
               }
+            if (record.format === GL.LUMINANCE_ALPHA) {
+              const la = new Uint8Array(rgba.length / 2);
+              for (let i = 0; i < la.length; i += 2) {
+                la[i] = rgba[i * 2];
+                la[i + 1] = rgba[i * 2 + 3];
+              }
+              rgba = la;
+            }
             this.answer(sink, record.request, rgba);
           }
         );
       }
       case "IOSURFACE_READ": {
         const cb = this.rc.color_buffers.get(record.color_buffer);
-        if (!cb || record.flip > 1 || !record.height || record.y > cb.height || record.height > cb.height - record.y) {
+        if (!cb || record.flags > (IOSURFACE_READ_FLIP | IOSURFACE_READ_RGBA) || !record.height || record.y > cb.height || record.height > cb.height - record.y) {
           this.native_read = null;
           return this.answer_failed(record.request);
         }
-        if (record.y + record.height === cb.height) cb.native_flip = !!record.flip;
+        const flip = !!(record.flags & IOSURFACE_READ_FLIP);
+        const native_pixels = (rgba) => {
+          if (!(record.flags & IOSURFACE_READ_RGBA))
+            for (let i = 0; i < rgba.length; i += 4) {
+              const r = rgba[i];
+              rgba[i] = rgba[i + 2];
+              rgba[i + 2] = r;
+            }
+          return rgba;
+        };
+        if (record.y + record.height === cb.height) cb.native_flip = flip;
         let cached = this.native_read;
         const answer = (sink) => {
-          const row = record.flip ? cb.height - record.y - record.height : record.y;
+          const row = flip ? cb.height - record.y - record.height : record.y;
           this.answer(sink, record.request, cached.bytes.subarray(row * cb.width * 4, (row + record.height) * cb.width * 4));
         };
-        if (cached && cached.texture === cb.texture && cached.handle === record.color_buffer && cached.flip === record.flip && record.y === cached.next_y) {
+        if (cached && cached.texture === cb.texture && cached.handle === record.color_buffer && cached.flags === record.flags && record.y === cached.next_y) {
           cached.next_y += record.height;
           if (cached.next_y === cb.height) this.native_read = null;
           this.reads.push({ buffer: null, done: (_, sink) => answer(sink) });
@@ -79457,17 +79812,12 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
           cached = this.native_read = {
             texture: cb.texture,
             handle: record.color_buffer,
-            flip: record.flip,
+            flags: record.flags,
             next_y: record.height,
             bytes: null
           };
-          return this.read_texture(cb.texture, 0, 0, cb.width, cb.height, !!record.flip, (rgba, sink) => {
-            for (let i = 0; i < rgba.length; i += 4) {
-              const r = rgba[i];
-              rgba[i] = rgba[i + 2];
-              rgba[i + 2] = r;
-            }
-            cached.bytes = rgba;
+          return this.read_texture(cb.texture, 0, 0, cb.width, cb.height, flip, (rgba, sink) => {
+            cached.bytes = native_pixels(rgba);
             answer(sink);
           });
         }
@@ -79477,15 +79827,8 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
           record.y,
           cb.width,
           record.height,
-          !!record.flip,
-          (rgba, sink) => {
-            for (let i = 0; i < rgba.length; i += 4) {
-              const r = rgba[i];
-              rgba[i] = rgba[i + 2];
-              rgba[i + 2] = r;
-            }
-            this.answer(sink, record.request, rgba);
-          }
+          flip,
+          (rgba, sink) => this.answer(sink, record.request, native_pixels(rgba))
         );
       }
       case "COLOR_BUFFER_BIND": {
@@ -79538,6 +79881,10 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
       return;
     }
     for (const object of gone) if (object.gpu && object.gpu.destroy && ![...objects.values()].includes(object)) this.staging.push(object.gpu);
+    if (name === "glFinish") {
+      this.batch_fence = true;
+      return void 0;
+    }
     if (c.glslang && this.command3(c, name, args)) return void 0;
     switch (name) {
       case "glTexImage2D":
@@ -79566,6 +79913,9 @@ ${explicit ? `layout(location = ${15 - i}) ` : ""}${type.integer ? "flat " : ""}
         return this.buffer_data(c, args, false);
       case "glBufferSubData":
         return this.buffer_data(c, args, true);
+      case "glUnmapBufferAEMU":
+        if (args[3] & 2 && !(args[3] & 16)) this.buffer_data(c, [args[0], args[1], args[2], args[4]], true);
+        return void 0;
       case "glRenderbufferStorage":
       case "glEGLImageTargetRenderbufferStorage":
         return this.renderbuffer_storage(c);
@@ -80884,9 +81234,9 @@ fn gles_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f3
 // With options.scanoutLayer (a layer of the page's compositor, whose device
 // it then shares, webgpu_compositor.js) GX's SURFACE_PRESENT copies a
 // scanout's picture into that layer on the GPU: no readback
-// (docs/gfxstream-plan.md G4).
+// (docs/plan/gfxstream-plan.md G4).
 //
-// The ranchu machine's GLES host (docs/gles-proxy-plan.md) sends stream
+// The ranchu machine's GLES host (docs/plan/gles-proxy-plan.md) sends stream
 // "gles": GLES batches for the GLES executor (V86GLESExecutor, E3), on the
 // same device.
 //
@@ -81019,7 +81369,11 @@ fn gles_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f3
             const GLES = global.V86GLESExecutor;
             if (!GLES) return null;
             if (!executor.device) await executor.initialize();
-            gles = new GLES.GLESExecutor({ device: executor.device, layer, features: executor.deviceFeatures || {} });
+            gles = new GLES.GLESExecutor({ device: executor.device, layer, features: executor.deviceFeatures || {},
+                measure: !!options.ownGlesDevice });
+            if (options.ownGlesDevice) executor.device.lost.then(info => {
+                if (!executor.destroyed) fail("WebGPU device lost: " + info.reason);
+            });
             return gles;
         };
         const glesUnanswered = bytes => {
@@ -81155,6 +81509,7 @@ fn gles_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f3
                 ++generation;
                 executor.destroyed = true;
                 if (executor.shaderWorker) executor.shaderWorker.terminate();
+                if (options.ownGlesDevice) executor.device?.destroy();
             },
         };
     }

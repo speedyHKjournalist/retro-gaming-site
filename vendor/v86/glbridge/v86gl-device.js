@@ -1,5 +1,5 @@
-globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
-// The OpenGL protocol, once (docs/opengl-webgpu-plan.md C1): the VGL2 records
+globalThis.V86GL_BUILD_REVISION = "4654a7d151dd5d403df8";
+// The OpenGL protocol, once (docs/plan/opengl-webgpu-plan.md C1): the VGL2 records
 // openglproxy's opengl32.dll writes and gl_executor.js reads -- every opcode,
 // the control records, the flat argument lists, the fixed headers of the
 // hand-written records and the constants both sides use. The guest's
@@ -623,7 +623,7 @@ globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
 // openglproxy/opengl32_proxy.c's #defines; the wire opcodes and control
 // records come from gl_protocol.js.
 //
-// See docs/opengl-webgpu-plan.md C1.
+// See docs/plan/opengl-webgpu-plan.md C1.
 
 (function(global) {
     "use strict";
@@ -1542,7 +1542,7 @@ globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// What the renderer can do, as OpenGL reports it (docs/opengl-webgpu-plan.md
+// What the renderer can do, as OpenGL reports it (docs/plan/opengl-webgpu-plan.md
 // C3: the capabilities come from one place). The page's executor and the CPU
 // side's shadow (gl_shadow.js) both answer from here. A capabilities object
 // is { limits, features } as the WebGPU adapter reports them -- plain data:
@@ -1807,7 +1807,7 @@ globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// glslang for the GL shadow (docs/opengl-webgpu-plan.md C4, the first step:
+// glslang for the GL shadow (docs/plan/opengl-webgpu-plan.md C4, the first step:
 // glslang checks and reflects desktop GLSL 1.10/1.20 on the CPU side). The
 // module is the GLES host's (bios/glslang.wasm, tools/glslang/build.sh); this
 // is a classic script for the v86gl device and its CPU worker, with the
@@ -2567,7 +2567,7 @@ globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// The CPU side's OpenGL state (docs/opengl-webgpu-plan.md C3). It lives in
+// The CPU side's OpenGL state (docs/plan/opengl-webgpu-plan.md C3). It lives in
 // the v86gl device (v86gl_device.js), on the thread the CPU runs on, and
 // reads every GL batch in guest memory before the renderer gets it: the
 // guest's synchronous queries are answered there, before the device
@@ -3180,7 +3180,7 @@ globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// The GL shadow's shaders and programs (docs/opengl-webgpu-plan.md C4, the
+// The GL shadow's shaders and programs (docs/plan/opengl-webgpu-plan.md C4, the
 // first step): GLSL 1.10/1.20 checked, linked and reflected by glslang on the
 // CPU side, so glGetShaderiv, glGetProgramiv, the info logs, the active
 // uniforms and attributes, the locations and glGetUniform* are answered in
@@ -4011,7 +4011,7 @@ globalThis.V86GL_BUILD_REVISION = "64378aa6ca60e754a869";
 
 ;
 // The GL shadow's textures, renderbuffers and framebuffer objects
-// (docs/opengl-webgpu-plan.md C3): their names, what each texture level and
+// (docs/plan/opengl-webgpu-plan.md C3): their names, what each texture level and
 // renderbuffer holds (size and internal format), what each framebuffer
 // object has attached, and the bindings -- so glCheckFramebufferStatus is
 // answered on the CPU side, by EXT_framebuffer_object's rules.
@@ -8645,7 +8645,7 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
 // exist, in which slots, packed how -- is only decidable once both stages are
 // known. That split matches GL's own semantics exactly.
 //
-// See docs/opengl-webgpu-plan.md E1/E3.
+// See docs/plan/opengl-webgpu-plan.md E1/E3.
 
 (function(global) {
     "use strict";
@@ -14355,7 +14355,7 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
 // built-ins use, so an ARB program and a fixed-function draw see one set of
 // matrices rather than two that can drift.
 //
-// See docs/opengl-webgpu-plan.md E2.
+// See docs/plan/opengl-webgpu-plan.md E2.
 
 (function(global) {
     "use strict";
@@ -16003,7 +16003,7 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
-// The GL shadow's ARB assembly programs (docs/opengl-webgpu-plan.md C5):
+// The GL shadow's ARB assembly programs (docs/plan/opengl-webgpu-plan.md C5):
 // ARB_vertex_program's and ARB_fragment_program's objects, parameters and
 // queries, on the CPU side and by the extensions' rules:
 // - a program string that does not assemble leaves the program as it was
@@ -16382,6 +16382,604 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 ;
+// Owned binary snapshots of renderer object graphs. References, sparse arrays,
+// typed views, Map/Set and exceptional numbers survive without command replay.
+(function(global) {
+    "use strict";
+    const MAGIC = 0x31534C47, HEADER = 24, MAX_NODES = 1000000, MAX_JSON = 64 * 1024 * 1024;
+    const PART_BYTES = 1024 * 1024;
+    const types = { Int8Array, Uint8Array, Uint8ClampedArray, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array, BigInt64Array, BigUint64Array, DataView };
+    const align = n => Math.ceil(n / 8) * 8;
+    function pack(root, options) {
+        const nodes = [], buffers = [], ids = new Map();
+        function value(v, path = "root") {
+            if (v === undefined) return { n: "undefined" };
+            if (typeof v === "number") return Number.isNaN(v) ? { n: "nan" } : v === Infinity ? { n: "+inf" } : v === -Infinity ? { n: "-inf" } : Object.is(v, -0) ? { n: "-0" } : v;
+            if (typeof v === "bigint") return { b: String(v) };
+            if (v === null || typeof v === "string" || typeof v === "boolean") return v;
+            if (typeof v !== "object") throw new Error("Unsupported GL snapshot value: " + typeof v + " at " + path);
+            if (ids.has(v)) return { r: ids.get(v) };
+            if (nodes.length >= MAX_NODES) throw new Error("GL snapshot object limit exceeded");
+            const id = nodes.length; ids.set(v, id); nodes.push(null);
+            const external = options.external?.(v);
+            let node;
+            if (external !== undefined) node = ["external", value(external)];
+            else if (v instanceof ArrayBuffer) { node = ["buffer", buffers.length]; buffers.push(new Uint8Array(v)); }
+            else if (ArrayBuffer.isView(v)) {
+                const name = v.constructor.name;
+                if (!Object.hasOwn(types, name)) throw new Error("Unsupported GL snapshot view " + name);
+                node = ["view", name, value(v.buffer), v.byteOffset, v.byteLength];
+            } else if (v instanceof Map) node = ["map", [...v].map(([k, item]) => [value(k, path + ".key"), value(item, path + ".get(" + String(k) + ")")])];
+            else if (v instanceof Set) node = ["set", [...v].map(item => value(item, path + ".member"))];
+            else if (Array.isArray(v)) node = ["array", v.length, Object.keys(v).map(k => [k, value(v[k], path + "[" + k + "]")])];
+            else {
+                const prototype = Object.getPrototypeOf(v);
+                if (prototype !== null && prototype !== Object.prototype) throw new Error("Unsupported graphics snapshot object " + v.constructor?.name + " at " + path);
+                const fields = options.project?.(v) || v;
+                node = ["object", prototype === null, Object.keys(fields).map(k => [k, value(fields[k], path + "." + k)])];
+            }
+            nodes[id] = node; return { r: id };
+        }
+        const graph = { root: value(root), nodes }, json = new TextEncoder().encode(JSON.stringify(graph));
+        if (json.length > MAX_JSON) throw new Error("GL snapshot metadata limit exceeded");
+        return { json, buffers };
+    }
+    function encode(root, options = {}) {
+        const { json, buffers } = pack(root, options);
+        const total = align(HEADER + json.length) + buffers.reduce((n, b) => n + 8 + align(b.length), 0);
+        if (total > 0xFFFFFFFF) throw new Error("GL snapshot byte limit exceeded");
+        const bytes = new Uint8Array(total), view = new DataView(bytes.buffer);
+        [MAGIC, 1, total, json.length, buffers.length, 0].forEach((n, i) => view.setUint32(i * 4, n, true));
+        bytes.set(json, HEADER); let at = align(HEADER + json.length);
+        for (const b of buffers) { view.setUint32(at, b.length, true); bytes.set(b, at + 8); at += 8 + align(b.length); }
+        return bytes;
+    }
+    function encodeParts(root, options = {}) {
+        const { json, buffers } = pack(root, options);
+        const parts = bytes => {
+            const chunks = [];
+            for (let at = 0; at < bytes.length; at += PART_BYTES) chunks.push(bytes.slice(at, at + PART_BYTES));
+            return chunks;
+        };
+        return [parts(json), buffers.map(parts)];
+    }
+    function readParts(parts, limit) {
+        if (!Array.isArray(parts)) throw new Error("Invalid graphics snapshot buffer parts");
+        let length = 0;
+        for (const [i, part] of parts.entries()) {
+            if (!(part instanceof Uint8Array) || !part.length || part.length > PART_BYTES || i + 1 < parts.length && part.length !== PART_BYTES)
+                throw new Error("Invalid graphics snapshot chunk size");
+            length += part.length;
+        }
+        if (length > limit) throw new Error("Graphics snapshot buffer limit exceeded");
+        if (parts.length === 1 && parts[0].byteOffset === 0 && parts[0].buffer.byteLength === length) return parts[0];
+        const bytes = new Uint8Array(length);
+        let at = 0;
+        for (const part of parts) { bytes.set(part, at); at += part.length; }
+        return bytes;
+    }
+    function decodeParts(parts, options = {}) {
+        if (!Array.isArray(parts) || parts.length !== 2 || !Array.isArray(parts[1]) || parts[1].length > MAX_NODES)
+            throw new Error("Invalid graphics snapshot graph parts");
+        const graph = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(readParts(parts[0], MAX_JSON)));
+        return unpack(graph, parts[1].map(buffer => readParts(buffer, 0xFFFFFFFF).buffer), options);
+    }
+    function readArchive(bytes) {
+        if (!(bytes instanceof Uint8Array) || bytes.length < HEADER) throw new Error("GL snapshot is truncated");
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), jsonSize = view.getUint32(12, true), count = view.getUint32(16, true);
+        if (view.getUint32(0, true) !== MAGIC || view.getUint32(4, true) !== 1 || view.getUint32(8, true) !== bytes.length || view.getUint32(20, true) ||
+            jsonSize > MAX_JSON || jsonSize > bytes.length - HEADER || count > MAX_NODES) throw new Error("GL snapshot header is invalid");
+        const graph = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(HEADER, HEADER + jsonSize))), buffers = [];
+        let at = align(HEADER + jsonSize);
+        for (let i = 0; i < count; ++i) {
+            if (at + 8 > bytes.length) throw new Error("GL snapshot buffer header is truncated");
+            const size = view.getUint32(at, true);
+            if (view.getUint32(at + 4, true) || size > bytes.length - at - 8) throw new Error("GL snapshot buffer is invalid");
+            buffers.push(bytes.subarray(at + 8, at + 8 + size)); at += 8 + align(size);
+        }
+        if (at !== bytes.length) throw new Error("GL snapshot has trailing data");
+        return { graph, buffers };
+    }
+    function decode(bytes, options = {}) {
+        const { graph, buffers } = readArchive(bytes);
+        return unpack(graph, buffers.map(buffer => new Uint8Array(buffer).buffer), options);
+    }
+    // Old mixed checkpoints used an outer GLS1 object with two byte views.
+    // Borrow the fields while deciding whether any command history is present.
+    function inspectLegacyWrapper(bytes) {
+        const { graph, buffers } = readArchive(bytes);
+        const invalid = () => { throw new Error("Invalid legacy graphics resource checkpoint"); };
+        if (!Array.isArray(graph?.nodes) || graph.nodes.length > MAX_NODES) invalid();
+        const root = graph.nodes[graph.root?.r];
+        if (root?.[0] !== "object" || !Array.isArray(root[2])) invalid();
+        const fields = new Map(root[2]);
+        if (fields.get("version") !== 4) invalid();
+        function byteView(key) {
+            const node = graph.nodes[fields.get(key)?.r];
+            if (node?.length !== 5 || node[0] !== "view" || node[1] !== "Uint8Array") invalid();
+            const parent = graph.nodes[node[2]?.r], offset = node[3], length = node[4];
+            const buffer = parent?.[0] === "buffer" && buffers[parent[1]];
+            if (!buffer || !Number.isInteger(offset) || !Number.isInteger(length) ||
+                    offset < 0 || length < 0 || offset + length > buffer.length) invalid();
+            return buffer.subarray(offset, offset + length);
+        }
+        return { history: byteView("history"), renderer: byteView("renderer") };
+    }
+    function unpack(graph, buffers, options) {
+        if (!graph || !Array.isArray(graph.nodes) || graph.nodes.length > MAX_NODES) throw new Error("GL snapshot graph is invalid");
+        const objects = new Array(graph.nodes.length), building = new Set();
+        function value(v) {
+            if (v === null || typeof v === "string" || typeof v === "boolean" || typeof v === "number" && Number.isFinite(v)) return v;
+            if (!v || typeof v !== "object" || Array.isArray(v) || Object.keys(v).length !== 1) throw new Error("Invalid GL snapshot value");
+            if (Object.hasOwn(v, "n")) {
+                switch (v.n) { case "undefined": return undefined; case "nan": return NaN; case "+inf": return Infinity; case "-inf": return -Infinity; case "-0": return -0; }
+                throw new Error("Invalid GL snapshot number");
+            }
+            if (Object.hasOwn(v, "b") && typeof v.b === "string" && /^-?\d{1,40}$/.test(v.b)) return BigInt(v.b);
+            if (!Object.hasOwn(v, "r") || !Number.isInteger(v.r) || v.r < 0 || v.r >= objects.length) throw new Error("Invalid GL snapshot reference");
+            return node(v.r);
+        }
+        function fields(object, entries) {
+            if (!Array.isArray(entries)) throw new Error("Invalid GL snapshot fields");
+            const keys = new Set();
+            for (const pair of entries) {
+                if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[0] !== "string" || keys.has(pair[0])) throw new Error("Invalid GL snapshot field");
+                keys.add(pair[0]); Object.defineProperty(object, pair[0], { value: value(pair[1]), writable: true, configurable: true, enumerable: true });
+            }
+        }
+        function node(id) {
+            if (Object.hasOwn(objects, id)) return objects[id];
+            if (building.has(id)) throw new Error("Invalid GL snapshot external/view cycle");
+            const n = graph.nodes[id]; if (!Array.isArray(n)) throw new Error("Invalid GL snapshot node");
+            building.add(id);
+            switch (n[0]) {
+            case "buffer":
+                if (n.length !== 2 || !Number.isInteger(n[1]) || n[1] < 0 || n[1] >= buffers.length) throw new Error("Invalid GL snapshot buffer reference");
+                objects[id] = buffers[n[1]]; break;
+            case "view": {
+                if (n.length !== 5 || !Object.hasOwn(types, n[1]) || !Number.isInteger(n[3]) || !Number.isInteger(n[4]) || n[3] < 0 || n[4] < 0) throw new Error("Invalid GL snapshot view");
+                const b = value(n[2]), type = types[n[1]], unit = type.BYTES_PER_ELEMENT || 1;
+                if (!(b instanceof ArrayBuffer) || n[3] % unit || n[4] % unit || n[3] + n[4] > b.byteLength) throw new Error("Invalid GL snapshot view bounds");
+                objects[id] = new type(b, n[3], n[4] / unit); break;
+            }
+            case "map":
+                if (!Array.isArray(n[1])) throw new Error("Invalid GL snapshot map");
+                objects[id] = new Map(); for (const p of n[1]) { if (!Array.isArray(p) || p.length !== 2) throw new Error("Invalid GL snapshot map entry"); objects[id].set(value(p[0]), value(p[1])); } break;
+            case "set":
+                if (!Array.isArray(n[1])) throw new Error("Invalid GL snapshot set");
+                objects[id] = new Set(); for (const item of n[1]) objects[id].add(value(item)); break;
+            case "array":
+                if (!Number.isInteger(n[1]) || n[1] < 0 || n[1] > MAX_NODES) throw new Error("Invalid GL snapshot array");
+                objects[id] = new Array(n[1]); fields(objects[id], n[2]); if (objects[id].length !== n[1]) throw new Error("Invalid GL snapshot array bounds"); break;
+            case "object": objects[id] = n[1] ? Object.create(null) : {}; fields(objects[id], n[2]); break;
+            case "external":
+                if (!options.external) throw new Error("GL snapshot requires external resources");
+                objects[id] = options.external(value(n[1])); break;
+            default: throw new Error("Invalid GL snapshot node kind");
+            }
+            building.delete(id); return objects[id];
+        }
+        const result = value(graph.root);
+        // Validate even unreachable nodes before a caller installs the state.
+        for (let i = 0; i < objects.length; ++i) node(i);
+        return result;
+    }
+    const api = { encode, decode, encodeParts, decodeParts, inspectLegacyWrapper };
+    global.GLSnapshotCodec = api;
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+;
+// Lossless, paged command history. The budget limits the compressed RAM cache,
+// not the amount of graphics work that can be included in a save state.
+(function(global) {
+    "use strict";
+    const MAGIC = 0x32534756;
+    const HEADER = 32, ENTRY = 32, PAGE_HEADER = 16;
+    const PAGE_BYTES = 4 * 1024 * 1024;
+    const MAX_PAGE_BYTES = 32 * 1024 * 1024;
+    let serial = 0;
+    const scriptURL = typeof document !== "undefined" && document.currentScript && document.currentScript.src;
+
+    class PageCompressor {
+        constructor(enabled) { this.enabled = enabled; }
+        initialize() {
+            if (this.ready) return this.ready;
+            this.ready = new Promise(resolve => {
+                if (!this.enabled || !scriptURL || typeof global.Worker !== "function") { resolve(); return; }
+                try {
+                    const url = new URL("graphics_journal_worker.js", scriptURL);
+                    if (global.V86GL_BUILD_REVISION) url.searchParams.set("v", global.V86GL_BUILD_REVISION);
+                    const worker = this.worker = new global.Worker(url);
+                    worker.onmessage = event => {
+                        if (event.data.ready) resolve();
+                        else if (this.pending) {
+                            const pending = this.pending;
+                            this.pending = null;
+                            pending.resolve(event.data);
+                        }
+                    };
+                    worker.onerror = event => {
+                        event.preventDefault();
+                        const error = new Error("Graphics journal compression worker failed: " + event.message);
+                        if (this.pending) { this.pending.reject(error); this.pending = null; }
+                        worker.terminate();
+                        this.worker = null;
+                        resolve(); // Startup failure can still use the local fallback.
+                    };
+                } catch (_) { resolve(); }
+            });
+            return this.ready;
+        }
+        async compress(buffer, length, measure = false) {
+            await this.initialize();
+            if (this.worker) {
+                const result = await new Promise((resolve, reject) => {
+                    this.pending = { resolve, reject };
+                    try { this.worker.postMessage({ buffer: buffer.buffer, length, measure }, [buffer.buffer]); }
+                    catch (error) { this.pending = null; reject(error); }
+                });
+                return { data: new Uint8Array(result.buffer, 0, result.length), codec: result.codec,
+                    compression_backend: "worker", compression_ms: result.compression_ms };
+            }
+            const start = measure ? global.performance.now() : 0;
+            const raw = buffer.subarray(0, length);
+            if (typeof global.CompressionStream === "function") {
+                const blob = new Blob([raw]);
+                const compressed = await new Response(blob.stream().pipeThrough(new global.CompressionStream("gzip"))).arrayBuffer();
+                if (compressed.byteLength < length) return { data: new Uint8Array(compressed), codec: 1,
+                    compression_backend: "local-stream", compression_ms: measure ? global.performance.now() - start : null };
+            }
+            return { data: length === buffer.length ? raw : raw.slice(), codec: 0,
+                compression_backend: "local-raw", compression_ms: measure ? global.performance.now() - start : null };
+        }
+        destroy() { if (this.worker) this.worker.terminate(); this.worker = null; }
+    }
+
+    class PageStore {
+        constructor() {
+            this.prefix = Date.now() + "-" + (++serial) + "-" + Math.random() + ":";
+            this.keys = [];
+            this.database = null;
+        }
+        open() {
+            if (!this.database) this.database = new Promise((resolve, reject) => {
+                const request = global.indexedDB.open("v86-graphics-journal", 1);
+                request.onupgradeneeded = () => request.result.createObjectStore("pages");
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+            return this.database;
+        }
+        async transaction(mode, action) {
+            const db = await this.open();
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction("pages", mode);
+                const request = action(transaction.objectStore("pages"));
+                transaction.oncomplete = () => resolve(request && request.result);
+                transaction.onabort = transaction.onerror = () => reject(transaction.error || new Error("Graphics journal cache failed"));
+            });
+        }
+        async put(data) {
+            const key = this.prefix + this.keys.length;
+            await this.transaction("readwrite", store => store.put(data, key));
+            this.keys.push(key);
+            return key;
+        }
+        async get(key) {
+            const data = await this.transaction("readonly", store => store.get(key));
+            if (!(data instanceof Uint8Array)) throw new Error("Graphics journal cache page is missing");
+            return data;
+        }
+        async destroy() {
+            if (!this.database) return;
+            try {
+                await this.transaction("readwrite", store => {
+                    for (const key of this.keys) store.delete(key);
+                });
+            } finally {
+                (await this.database).close();
+            }
+        }
+    }
+
+    async function collect(stream, expected) {
+        const reader = stream.getReader(), parts = [];
+        let size = 0;
+        try {
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                size += value.byteLength;
+                if (size > expected) throw new Error("Graphics journal decompression exceeds page size");
+                parts.push(value);
+            }
+        } catch (error) {
+            await reader.cancel().catch(() => {});
+            throw error;
+        } finally { reader.releaseLock(); }
+        const result = new Uint8Array(size);
+        let offset = 0;
+        for (const part of parts) { result.set(part, offset); offset += part.byteLength; }
+        return result;
+    }
+
+    class GraphicsJournal {
+        constructor(options = {}) {
+            this["performanceTimingVersion"] = 1;
+            this.budget = options.budget ?? 64 * 1024 * 1024;
+            this.pageBytes = options.pageBytes || PAGE_BYTES;
+            this.store = options.store === undefined ?
+                (global.indexedDB ? new PageStore() : null) : options.store;
+            this.compressor = new PageCompressor(options.worker !== false);
+            this.buffer = null;
+            this.view = null;
+            this.partBytes = this.partCount = this.rawBytes = this.count = this.residentBytes = 0;
+            this.pendingBytes = 0;
+            this.pages = [];
+            this.trimCursor = 0;
+            this.work = Promise.resolve();
+            this.error = null;
+            this.cacheError = null;
+        }
+        append(record, bytes = record.bytes) {
+            if (this.destroyed) throw new Error("Graphics journal has been destroyed");
+            const ownerToken = record.ownerToken === undefined ? 0 : record.ownerToken;
+            if (!Number.isInteger(ownerToken) || ownerToken < 0 || ownerToken > 0xffffffff || record.barrier && ownerToken)
+                throw new Error("Invalid graphics owner token");
+            const size = ENTRY + bytes.length;
+            if (size > MAX_PAGE_BYTES)
+                throw new Error("Graphics batch exceeds the supported page size");
+            if (this.partBytes && this.partBytes + size > this.buffer.length) this.seal();
+            if (!this.buffer) {
+                this.buffer = new Uint8Array(Math.max(this.pageBytes, size));
+                this.view = new DataView(this.buffer.buffer);
+            }
+            // One owned copy into a contiguous page: no per-batch header,
+            // payload allocation, temporary word array, or Blob fragment.
+            const offset = this.partBytes, view = this.view;
+            view.setUint32(offset, bytes.length, true);
+            view.setUint32(offset + 4, record.flags >>> 0, true);
+            view.setUint32(offset + 8, record.frameId >>> 0, true);
+            view.setUint32(offset + 12, record.submitCount >>> 0, true);
+            view.setUint32(offset + 16, record.commandCount >>> 0, true);
+            view.setUint32(offset + 20, record.responseBase >>> 0, true);
+            view.setUint32(offset + 24, record.barrier ? 1 : 0, true);
+            view.setUint32(offset + 28, ownerToken, true);
+            this.buffer.set(bytes, offset + ENTRY);
+            this.partBytes += size;
+            this.rawBytes += size;
+            this.partCount++;
+            this.count++;
+            if (this.partBytes >= this.pageBytes) this.seal();
+        }
+        seal() {
+            if (!this.partCount) return;
+            const buffer = this.buffer, rawBytes = this.partBytes, count = this.partCount;
+            const allocatedBytes = buffer.byteLength;
+            this.pendingBytes += allocatedBytes;
+            const timing = this["performanceTiming"]?.["page"](rawBytes);
+            this.buffer = this.view = null;
+            this.partBytes = this.partCount = 0;
+            this.work = this.work.then(async () => {
+                if (timing) timing["start"]();
+                let result;
+                try { result = await this.compressor.compress(buffer, rawBytes, !!timing); }
+                catch (error) { if (timing) timing["finish"](null); throw error; }
+                if (timing) timing["finish"](result);
+                const { data, codec } = result;
+                const page = { data, bytes: data.length, rawBytes, count, codec };
+                this.pages.push(page);
+                this.residentBytes += page.bytes;
+                await this.trim();
+            }).catch(error => { this.error = error; })
+                .finally(() => { this.pendingBytes -= allocatedBytes; });
+        }
+        waitForSpace() {
+            // The compressed cache budget alone does not bound raw pages
+            // queued behind a slower compressor. Hold the transport ACK at
+            // this watermark; preserve every accepted record in order.
+            if (this.pendingBytes < Math.max(this.pageBytes, this.budget) && !this.error) return null;
+            return this.work.then(() => { if (this.error) throw this.error; });
+        }
+        async trim() {
+            if (!this.store || this.cacheError) return;
+            while (this.trimCursor < this.pages.length && this.residentBytes > this.budget) {
+                const page = this.pages[this.trimCursor];
+                try {
+                    page.key = await this.store.put(page.data);
+                    page.data = null;
+                    this.residentBytes -= page.bytes;
+                    ++this.trimCursor;
+                } catch (error) {
+                    // Quota/private-mode failures must not discard commands.
+                    // Keep this and subsequent compressed pages in RAM.
+                    this.cacheError = error;
+                    console.warn("[v86gl] journal disk cache unavailable; retaining compressed history in memory", error);
+                    break;
+                }
+            }
+        }
+        async data(page) { return page.data || this.store.get(page.key); }
+        async snapshot(legacy = new Uint8Array(0)) {
+            this.seal();
+            await this.work;
+            if (this.error) throw this.error;
+            const size = HEADER + legacy.length + this.pages.reduce((n, page) => n + PAGE_HEADER + page.bytes, 0);
+            if (size > 0x7fffffff) throw new Error("Compressed graphics state exceeds the emulator's 2 GiB state format");
+            const bytes = new Uint8Array(size), view = new DataView(bytes.buffer);
+            view.setUint32(0, MAGIC, true); view.setUint16(4, 4, true);
+            view.setUint16(6, HEADER, true); view.setUint32(8, size, true);
+            view.setUint32(12, legacy.length, true); view.setUint32(16, this.pages.length, true);
+            bytes.set(legacy, HEADER);
+            let offset = HEADER + legacy.length;
+            for (const page of this.pages) {
+                [page.bytes, page.rawBytes, page.count, page.codec].forEach((word, i) => view.setUint32(offset + i * 4, word, true));
+                const data = await this.data(page);
+                if (data.length !== page.bytes) throw new Error("Graphics journal cache page has the wrong size");
+                bytes.set(data, offset + PAGE_HEADER);
+                offset += PAGE_HEADER + page.bytes;
+            }
+            return bytes;
+        }
+        static parse(bytes) {
+            const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+            if (bytes.length < HEADER || view.getUint32(0, true) !== MAGIC ||
+                    (view.getUint16(4, true) !== 3 && view.getUint16(4, true) !== 4) ||
+                    view.getUint16(6, true) !== HEADER || view.getUint32(8, true) !== bytes.length)
+                throw new Error("Invalid compressed graphics checkpoint header");
+            const legacyBytes = view.getUint32(12, true);
+            if (legacyBytes > bytes.length - HEADER) throw new Error("Invalid legacy checkpoint size");
+            const legacy = bytes.slice(HEADER, HEADER + legacyBytes), pages = [];
+            let offset = HEADER + legacyBytes;
+            for (let i = 0, count = view.getUint32(16, true); i < count; ++i) {
+                if (offset + PAGE_HEADER > bytes.length) throw new Error("Invalid graphics page header");
+                const size = view.getUint32(offset, true), rawBytes = view.getUint32(offset + 4, true);
+                const entries = view.getUint32(offset + 8, true), codec = view.getUint32(offset + 12, true);
+                if (size > bytes.length - offset - PAGE_HEADER || !rawBytes || rawBytes > MAX_PAGE_BYTES ||
+                        !entries || entries > rawBytes / ENTRY || codec > 1 || (codec === 0 && size !== rawBytes))
+                    throw new Error("Invalid graphics checkpoint page");
+                pages.push({ data: bytes.subarray(offset + PAGE_HEADER, offset + PAGE_HEADER + size), rawBytes, count: entries, codec });
+                offset += PAGE_HEADER + size;
+            }
+            if (offset !== bytes.length) throw new Error("Invalid graphics checkpoint trailing data");
+            return { version: view.getUint16(4, true), legacy, pages };
+        }
+        static async *records(parsed) {
+            for (const page of parsed.pages) {
+                let bytes = page.data;
+                if (page.codec === 1) {
+                    if (typeof global.DecompressionStream !== "function") throw new Error("This browser cannot decompress graphics checkpoints");
+                    bytes = await collect(new Blob([bytes]).stream().pipeThrough(new global.DecompressionStream("gzip")), page.rawBytes);
+                }
+                if (bytes.length !== page.rawBytes) throw new Error("Graphics journal decompressed size mismatch");
+                const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+                let offset = 0;
+                for (let i = 0; i < page.count; ++i) {
+                    if (offset + ENTRY > bytes.length) throw new Error("Invalid graphics batch header");
+                    const size = view.getUint32(offset, true), kind = view.getUint32(offset + 24, true);
+                    const ownerToken = view.getUint32(offset + 28, true);
+                    if (size > bytes.length - offset - ENTRY || kind > 1 || (kind === 1 && size) ||
+                            ownerToken && (parsed.version < 4 || kind === 1))
+                        throw new Error("Invalid graphics batch");
+                    yield { ...(ownerToken ? { ownerToken } : {}), flags: view.getUint32(offset + 4, true), frameId: view.getUint32(offset + 8, true),
+                        submitCount: view.getUint32(offset + 12, true), commandCount: view.getUint32(offset + 16, true),
+                        responseBase: view.getUint32(offset + 20, true), barrier: kind === 1,
+                        bytes: bytes.subarray(offset + ENTRY, offset + ENTRY + size) };
+                    offset += ENTRY + size;
+                }
+                if (offset !== bytes.length) throw new Error("Invalid graphics batch count");
+            }
+        }
+        async destroy() {
+            this.destroyed = true;
+            await this.work;
+            this.compressor.destroy();
+            if (this.store) await this.store.destroy().catch(error => console.warn("[v86gl] journal cache cleanup failed", error));
+            this.buffer = this.view = null;
+            this.pages = [];
+            this.residentBytes = 0;
+        }
+    }
+    global.V86GraphicsJournal = GraphicsJournal;
+    if (typeof module !== "undefined" && module.exports) module.exports = { GraphicsJournal };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+;
+// Shared by the CPU-side virtio device and the page. An old journal must
+// be refused before guest RAM or the destination renderer changes.
+(function(global) {
+    "use strict";
+    const codec = global.GLSnapshotCodec || require("./gl-webgpu/gl_snapshot_codec.js");
+    const Journal = global.V86GraphicsJournal || require("./graphics_journal.js").GraphicsJournal;
+    const TAG = "v86gl-resources", VERSION = 1;
+    const VGS2 = 0x32534756, GLS1 = 0x31534C47;
+
+    function legacyError() {
+        const error = new Error("This snapshot depends on an old graphics command journal. Boot the game from its original disks and save it again.");
+        error.name = "GraphicsCheckpointPreflightError";
+        return error;
+    }
+
+    async function verifyEmptyHistory(bytes) {
+        if (!bytes.length) return;
+        if (bytes.length < 32) throw new Error("Graphics checkpoint is truncated");
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        if (view.getUint32(0, true) !== VGS2 || view.getUint16(6, true) !== 32 || view.getUint32(8, true) !== bytes.length)
+            throw new Error("Invalid graphics checkpoint header");
+        switch (view.getUint16(4, true)) {
+        case 1: {
+            const gl = view.getUint32(12, true), d3d8 = view.getUint32(16, true);
+            if (32 + gl + d3d8 !== bytes.length) throw new Error("Invalid graphics checkpoint length");
+            if (gl || d3d8) throw legacyError();
+            return;
+        }
+        case 2: {
+            const legacy = view.getUint32(12, true), count = view.getUint32(16, true);
+            if (legacy > bytes.length - 32) throw new Error("Invalid graphics checkpoint legacy length");
+            if (legacy) {
+                if (legacy < 32 || view.getUint16(36, true) !== 1) throw new Error("Invalid nested graphics checkpoint version");
+                await verifyEmptyHistory(bytes.subarray(32, 32 + legacy));
+            }
+            let at = 32 + legacy;
+            for (let i = 0; i < count; ++i) {
+                if (at + 32 > bytes.length) throw new Error("Graphics checkpoint record is truncated");
+                if (view.getUint32(at, true) || view.getUint32(at + 24, true) !== 1) throw legacyError();
+                at += 32;
+            }
+            if (at !== bytes.length) throw new Error("Trailing bytes in graphics checkpoint");
+            return;
+        }
+        case 3: case 4: {
+            const parsed = Journal.parse(bytes);
+            if (parsed.legacy.length) {
+                if (parsed.legacy[4] !== 1 || parsed.legacy[5]) throw new Error("Invalid nested graphics checkpoint version");
+                await verifyEmptyHistory(parsed.legacy);
+            }
+            for await (const record of Journal.records(parsed)) if (!record.barrier) throw legacyError();
+            return;
+        }
+        default: throw new Error("Unsupported graphics checkpoint version");
+        }
+    }
+
+    async function inspect(saved) {
+        if (saved === null || saved === undefined || saved instanceof Uint8Array && !saved.length) return null;
+        if (Array.isArray(saved)) {
+            if (saved.length !== 5 || saved[0] !== TAG || saved[1] !== VERSION ||
+                    saved[2] !== null && !Array.isArray(saved[2]) || saved[3] !== null && !Array.isArray(saved[3]) ||
+                    saved[2] === null && saved[3] === null)
+                throw new Error("Unsupported graphics resource checkpoint");
+            const bridge = codec.decodeParts(saved[4]);
+            if (!bridge || ![null, "gl", "d3d9"].includes(bridge.activeOwner) || !bridge.glSurface || !bridge.d3d9Surface)
+                throw new Error("Invalid graphics display checkpoint");
+            return { gl: saved[2], d3d: saved[3], bridge };
+        }
+        if (!(saved instanceof Uint8Array)) throw new Error("Invalid graphics checkpoint type");
+        if (saved.length >= 4 && new DataView(saved.buffer, saved.byteOffset, 4).getUint32(0, true) === GLS1) {
+            const wrapper = codec.inspectLegacyWrapper(saved);
+            await verifyEmptyHistory(wrapper.history);
+            const legacy = codec.decode(saved);
+            return { gl: legacy.renderer, d3d: null, bridge: legacy };
+        }
+        await verifyEmptyHistory(saved);
+        return null;
+    }
+
+    async function validate(saved) {
+        try { await inspect(saved); }
+        catch (error) {
+            error.name = "GraphicsCheckpointPreflightError";
+            throw error;
+        }
+    }
+
+    const api = { TAG, VERSION, inspect, validate };
+    global.V86GraphicsCheckpointFormat = api;
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+;
 // The v86gl virtio device: the CPU side of the graphics proxy, a descriptor
 // for v86's virtio_devices. It runs where the CPU runs (the page, or the CPU
 // worker), knows nothing of WebGPU, and talks to the renderer
@@ -16394,6 +16992,7 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
 // Channel messages, device -> host:
 //   batch      { id, generation, ownerToken?, frameId, flags, commandCount, descAddr,
 //                descLen, batchAddr, responseBase, submitCount, bytes }
+//   owner_count { count }                     live logical owners, including after queue reset
 //   released   { ownerToken }                 the process that mapped the arena
 //                                             let it go (it exited or was killed)
 // host -> device:
@@ -16417,6 +17016,8 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
 (function(global) {
     "use strict";
 
+    const checkpointFormat = global.V86GraphicsCheckpointFormat ||
+        (typeof require === "function" ? require("./graphics_checkpoint_format.js") : null);
     const MAGIC = 0x324C4756;
     // v86gl_pci.js's snapshots (state[92] before virtio_devices)
     const LEGACY_STATE_MAGIC = 0x56514731;
@@ -16586,6 +17187,7 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
                 case "machine_reset":
                     releasePhysicalArenas();
                     logicalOwners.clear();
+                    channel.post({ type: "owner_count", count: 0 });
                     if (shadow) shadow.reset();
                     completeHeld(INVALID);
                     break;
@@ -16686,13 +17288,19 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
                     arenaAddress = address64;
                     arenaBytes = length;
                 }
-                logicalOwners.add(ownerToken);
+                if (!logicalOwners.has(ownerToken)) {
+                    logicalOwners.add(ownerToken);
+                    channel.post({ type: "owner_count", count: logicalOwners.size });
+                }
                 return OK;
             }
             if (address || high) return INVALID;
             if (op === UNREGISTER_ARENA) {
                 if (length || flags) return INVALID;
-                if (logicalOwners.delete(ownerToken)) channel.post({ type: "released", ownerToken });
+                if (logicalOwners.delete(ownerToken)) {
+                    channel.post({ type: "owner_count", count: logicalOwners.size });
+                    channel.post({ type: "released", ownerToken });
+                }
                 if (ownerToken) {
                     const arena = ownerArenas.get(ownerToken);
                     if (arena) writeArenas.delete(arena.generation);
@@ -16858,12 +17466,18 @@ fn gl_point_position(clip:vec4<f32>,size:f32,corner:vec2<f32>,viewport:vec4<f32>
                 lastBytes = last;
                 submitCount = count;
                 forgetInflight();
+                channel.post({ type: "owner_count", count: logicalOwners.size });
             },
             // [magic, transport, arena address, arena bytes, frame id, bytes,
             //  submit count, 0, graphics checkpoint]
             upgrade_state(slot) {
                 if (!Array.isArray(slot) || slot[0] !== LEGACY_STATE_MAGIC) return null;
                 return [slot[1], [2, slot[2], slot[3], slot[4], slot[5], slot[6]], slot[8]];
+            },
+            validate_host_state(checkpoint) {
+                if (checkpoint === null || checkpoint === undefined || checkpoint instanceof Uint8Array && !checkpoint.length) return;
+                if (!checkpointFormat) throw new Error("The graphics checkpoint codec is unavailable");
+                return checkpointFormat.validate(checkpoint);
             },
         };
     }
