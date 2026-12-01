@@ -17,7 +17,6 @@ const GAMES_LIBRARY = {
     fallout_2: ["Fallout 2", "1998", "RPG", "Windows 98"],
     age_of_empires_2: ["Age of Empires 2", "1999", "Strategy", "Windows 98"],
     civilization_2: ["Civilization 2", "1996", "Strategy", "Windows XP"],
-    planescape_torment: ["Planescape: Torment", "1999", "RPG", "Windows XP"],
     simcity_3000: ["SimCity 3000", "1999", "Simulation", "Windows 98"],
     need_for_speed_3: ["Need for Speed 3", "1998", "Racing", "Windows 98"],
     dino_crisis: ["Dino Crisis", "2000", "Survival", "Windows 98"],

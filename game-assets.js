@@ -16,7 +16,6 @@ window.RETRO_GAME_COVERS = Object.freeze({
     fallout_2: "images/fallout2.jpeg",
     age_of_empires_2: "images/ageofempire2.jpeg",
     civilization_2: "images/civilization2.jpg",
-    planescape_torment: "images/planescapetorment.jpeg",
     simcity_3000: "images/simcity3000.jpeg",
     need_for_speed_3: "images/nfs3.jpeg",
     dino_crisis: "images/dinocrisis.jpeg",
