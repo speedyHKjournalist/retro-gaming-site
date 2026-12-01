@@ -255,70 +255,10 @@ input:focus-visible {
 }
 
 .library-shell {
-  display: grid;
-  width: min(calc(100% - 24px), 1510px);
-  margin: 0 auto;
-  padding: 64px 0 90px;
-  grid-template-columns: 120px minmax(0, var(--page-width)) 120px;
-  grid-template-areas: "left main right";
-  justify-content: center;
-  gap: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.library-content {
-  grid-area: main;
-  min-width: 0;
-}
-
-.ad-rail-left {
-  grid-area: left;
-}
-
-.ad-rail-right {
-  grid-area: right;
-}
-
-.ad-rail {
-    display: flex;
-    height: 470px;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 5px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.012);
-    color: var(--muted-2);
-    font-family: "DM Mono", monospace;
-    text-transform: uppercase;
-}
-
-.ad-rail span {
-    font-size: 0.55rem;
-    letter-spacing: 0.15em;
-}
-
-.ad-rail strong {
-    font-size: 0.62rem;
-    font-weight: 400;
-    opacity: 0.5;
-}
-
-/* A rail with its AdSense unit (ads.js): the label above a 120 x 600 ad */
-.ad-rail.has-ad {
-    height: auto;
-    align-self: start;
-    justify-content: flex-start;
-    gap: 8px;
-    border: 0;
-    background: none;
-}
-
-.ad-rail ins.adsbygoogle {
-    display: block;
-    width: 120px;
-    height: 600px;
+    width: min(calc(100% - 48px), var(--page-width));
+    margin: 0 auto;
+    padding: 64px 0 90px;
+    border-top: 1px solid var(--line);
 }
 
 .section-heading {
@@ -566,23 +506,9 @@ input:focus-visible {
 
 /* Game detail */
 .game-layout {
-  display: grid;
-  width: min(calc(100% - 24px), 1510px);
-  margin: 0 auto;
-  padding: 36px 0 80px;
-  grid-template-columns: 120px minmax(0, 1190px) 120px;
-  grid-template-areas: "left main right";
-  justify-content: center;
-  gap: 24px;
-}
-
-.game-ad-rail {
-  margin-top: 144px;
-}
-
-.game-content {
-  grid-area: main;
-  min-width: 0;
+    width: min(calc(100% - 48px), var(--page-width));
+    margin: 0 auto;
+    padding: 36px 0 80px;
 }
 
 .back-link {
@@ -1500,19 +1426,6 @@ input:focus-visible {
 
 .registration-status.is-success {
     color: var(--acid);
-}
-
-@media (max-width: 1460px) {
-  .library-shell,
-  .game-layout {
-    width: min(calc(100% - 48px), var(--page-width));
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "main";
-  }
-
-  .ad-rail {
-    display: none;
-  }
 }
 
 @media (max-width: 980px) {
