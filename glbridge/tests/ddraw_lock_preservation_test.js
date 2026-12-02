@@ -9,15 +9,17 @@ const code = `#include <stdint.h>
 #include <string.h>
 typedef uint32_t DWORD,UINT;typedef int32_t LONG,HRESULT;typedef int BOOL;typedef unsigned char BYTE;typedef void *HANDLE;
 typedef struct {LONG left,top,right,bottom;} RECT;typedef RECT *LPRECT;
+typedef struct {DWORD dwCaps,dwCaps2,dwCaps3,dwCaps4;} DDSCAPS2;
 typedef struct {DWORD dwSize,dwFlags,dwWidth,dwHeight;LONG lPitch;void *lpSurface;struct{DWORD dwCaps;}ddsCaps;} DDSURFACEDESC;
-typedef struct {DWORD dwSize,dwFlags,dwWidth,dwHeight;LONG lPitch;void *lpSurface;struct{DWORD dwCaps,dwCaps2,dwCaps3,dwCaps4;}ddsCaps;DWORD dwTextureStage;} DDSURFACEDESC2,*LPDDSURFACEDESC2;
-typedef struct {BOOL gpu_dirty;DWORD content_version;BYTE bits[64];} Memory;
+typedef struct {DWORD dwSize,dwFlags,dwWidth,dwHeight;LONG lPitch;void *lpSurface;DDSCAPS2 ddsCaps;DWORD dwTextureStage;} DDSURFACEDESC2,*LPDDSURFACEDESC2;
+typedef struct {BOOL gpu_dirty,texture_bound;DWORD content_version;BYTE bits[64];} Memory;
 typedef Memory DDSurfaceMemory;
 #define InterlockedIncrement(p) (++*(p))
 ${fs.readFileSync(root+"/ddrawproxy/ddraw_proxy.c","utf8").match(/static void surface_memory_changed\([^)]*\)\s*\{[\s\S]*?\n}/)[0]}
 
-typedef struct{BOOL extended_factory;}DDrawObject;static DDrawObject ex_owner={1},legacy_owner={0};
-typedef struct DDSurface {Memory *memory;BYTE *shadow;void *dc,*flip_next;DDrawObject *owner;UINT width,height,pitch,format,bytes_per_pixel,handle;DWORD lock_depth,lock_flags;RECT locked_rect;BOOL primary;DDSURFACEDESC2 desc;} DDSurface;
+typedef struct{BOOL extended_factory;struct DDSurface *surfaces;}DDrawObject;
+static DDrawObject ex_owner={.extended_factory=1},legacy_owner={0};
+typedef struct DDSurface {Memory *memory;BYTE *shadow;void *dc,*flip_next;DDrawObject *owner;UINT width,height,pitch,format,bytes_per_pixel,handle;DWORD lock_depth,lock_flags;RECT locked_rect;BOOL primary,upload_pending;DDSURFACEDESC2 desc;struct DDSurface *next;} DDSurface;
 typedef DDSurface IDirectDrawSurface7;
 #define WINAPI
 #define TRUE 1
@@ -33,6 +35,12 @@ typedef DDSurface IDirectDrawSurface7;
 #define DDLOCK_WAIT 1u
 #define DDSCAPS_TEXTURE 0x1000u
 #define DDSCAPS_SYSTEMMEMORY 0x800u
+#define DDSCAPS_COMPLEX 0x00000008u
+#define DDSCAPS_3DDEVICE 0x00002000u
+#define DDSCAPS_MIPMAP 0x00400000u
+#define DDSCAPS2_TEXTUREMANAGE 0x00000010u
+#define DDSCAPS2_D3DTEXTUREMANAGE 0x00020000u
+#define DDSCAPS2_CUBEMAP 0x00000200u
 #define DDSD_LPSURFACE 0x800u
 #define DDSD_PITCH 8u
 #define FAILED(h) ((HRESULT)(h)<0)
@@ -47,7 +55,25 @@ static DDSurface *surface_from_iface(IDirectDrawSurface7*p){return p;}
 static BOOL format_is_compressed(UINT f){return f==0x31545844u;}
 static UINT format_compressed_block_bytes(UINT f){(void)f;return 8;}
 static BOOL surface_readback(DDSurface*s){reads++;if(fail_read){fail_read=0;return FALSE;}memcpy(s->shadow,gpu,64);s->memory->gpu_dirty=FALSE;return TRUE;}
-static void emit_surface_upload(DDSurface*s,RECT*r){uploads++;uploaded=*r;for(LONG y=r->top;y<r->bottom;y++)for(LONG x=r->left;x<r->right;x++)memcpy(gpu+y*s->pitch+x*4,s->shadow+y*s->pitch+x*4,4);}
+static BOOL fail_upload;
+static int g_object_lock;
+static void EnterCriticalSection(int *lock){(void)lock;}
+static void LeaveCriticalSection(int *lock){(void)lock;}
+${extract("surface_memory_upload_aliases")}
+static BOOL emit_surface_upload(DDSurface *surface,const RECT *dirty){
+    ++uploads;
+    if (fail_upload) {surface_memory_upload_aliases(surface,TRUE);return FALSE;}
+    const RECT full={0,0,(LONG)surface->width,(LONG)surface->height};
+    const RECT *rect=dirty && !surface->upload_pending ? dirty : &full;
+    uploaded=*rect;
+    for (LONG y=rect->top;y<rect->bottom;y++)
+        for (LONG x=rect->left;x<rect->right;x++)
+            memcpy(gpu+y*surface->pitch+x*4,surface->shadow+y*surface->pitch+x*4,4);
+    if (rect==&full) surface_memory_upload_aliases(surface,FALSE);
+    return TRUE;
+}
+static BOOL ensure_surface_storage(DDSurface *surface){return surface->handle!=0;}
+${extract("prepare_surface_for_host")}
 static BOOL emit_blt_to_screen(DDSurface*s,const RECT*r){(void)s;(void)r;presents++;return TRUE;}
 static BOOL emit_present_and_flush(void*p){(void)p;presents++;return TRUE;}
 ${source.includes("static BOOL present_changed_primary(") ? extract("present_changed_primary") : ""}
@@ -98,6 +124,41 @@ static int system_texture_contracts(void){
  }
  return 0;
 }
-int main(void){CHECK(!cycles());CHECK(!failures());CHECK(!contracts());CHECK(!system_texture_contracts());printf("PASS actual DDraw Lock/Unlock: %u checks, 768 full/partial GPU-dirty locks, all write modes, shared aliases, untouched pixels, compressed offsets, native zero-area/duplicate-lock/old-descriptor contracts, invalid-call isolation and readback failure/retry\\n",checks);return 0;}
+static int managed_first_upload(void){
+    const DWORD managed_flags[]={DDSCAPS2_TEXTUREMANAGE,DDSCAPS2_D3DTEXTUREMANAGE};
+    for (unsigned i=0;i<sizeof(managed_flags)/sizeof(*managed_flags);i++) {
+        Memory memory={0};
+        DDrawObject owner={.extended_factory=TRUE};
+        DDSurface surface=make(&memory);
+        surface.owner=&owner;
+        surface.desc.ddsCaps.dwCaps=DDSCAPS_TEXTURE|DDSCAPS_SYSTEMMEMORY;
+        surface.desc.ddsCaps.dwCaps2=managed_flags[i];
+        DDSurface alias=surface;
+        owner.surfaces=&surface;
+        surface.next=&alias;
+        DDSURFACEDESC2 locked={.dwSize=sizeof(locked)};
+        const unsigned old_uploads=uploads;
+        memset(gpu,0,sizeof(gpu));
+        CHECK(!surface_Lock(&surface,NULL,&locked,0,NULL));
+        CHECK(!surface_Unlock(&surface,NULL)&&uploads==old_uploads);
+        CHECK(surface.upload_pending&&alias.upload_pending);
+        memset(locked.lpSurface,0x5a,sizeof(memory.bits));
+        fail_upload=TRUE;
+        CHECK(!prepare_surface_for_host(&alias)&&surface.upload_pending&&alias.upload_pending);
+        fail_upload=FALSE;
+        CHECK(prepare_surface_for_host(&alias)&&!surface.upload_pending&&!alias.upload_pending);
+        CHECK(uploads==old_uploads+2&&!memcmp(gpu,memory.bits,sizeof(gpu)));
+        CHECK(prepare_surface_for_host(&surface)&&uploads==old_uploads+2);
+        memory.texture_bound=TRUE;
+        RECT area={1,1,3,3};
+        CHECK(!surface_Lock(&alias,&area,&locked,0,NULL));
+        memset(locked.lpSurface,0x37,4);
+        CHECK(!surface_Unlock(&alias,NULL)&&uploads==old_uploads+3);
+        CHECK(uploaded.left==1&&uploaded.top==1&&uploaded.right==3&&uploaded.bottom==3);
+        CHECK(!memcmp(gpu,memory.bits,sizeof(gpu)));
+    }
+    return 0;
+}
+int main(void){CHECK(!cycles());CHECK(!failures());CHECK(!contracts());CHECK(!system_texture_contracts());CHECK(!managed_first_upload());printf("PASS actual DDraw Lock/Unlock: %u checks, 768 full/partial GPU-dirty locks, managed first-use upload, shared aliases, native descriptor contracts and readback failure/retry\\n",checks);return 0;}
 `;
 try {const file = dir + "/lock.c", binary = dir + "/lock"; fs.writeFileSync(file, code); const built = spawnSync(process.env.HOST_CC || "cc", ["-std=c11", "-O1", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-Wall", "-Wextra", "-Werror", file, "-o", binary], {encoding: "utf8"}); assert.equal(built.status, 0, built.stderr); const run = spawnSync(binary, [], {encoding: "utf8"}); assert.equal(run.status, 0, run.stderr); process.stdout.write(run.stdout);} finally {fs.rmSync(dir, {recursive: true, force: true});}

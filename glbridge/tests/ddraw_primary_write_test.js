@@ -14,12 +14,13 @@ typedef uint32_t UINT,DWORD;typedef int32_t LONG,HRESULT;typedef int BOOL;typede
 typedef struct {LONG left,top,right,bottom;} RECT,*LPRECT;
 typedef struct {BOOL client_succeeded,origin_succeeded;struct{LONG window_x,window_y;UINT client_width,client_height;}state;} D9WGWindowProbe;
 typedef struct{HWND window;} DDClipper;typedef struct{HWND window;UINT cooperative_flags;uint32_t device_handle;} DDrawObject;
-typedef struct{BOOL gpu_dirty;DWORD content_version;} Memory;
+typedef struct{DWORD dwCaps,dwCaps2;} DDSCAPS2;
+typedef struct{BOOL gpu_dirty,texture_bound;DWORD content_version;} Memory;
 typedef Memory DDSurfaceMemory;
 #define InterlockedIncrement(p) (++*(p))
 ${fs.readFileSync(root+"/ddrawproxy/ddraw_proxy.c","utf8").match(/static void surface_memory_changed\([^)]*\)\s*\{[\s\S]*?\n}/)[0]}
 
-typedef struct DDSurface{DDrawObject*owner;DDClipper*clipper;UINT width,height,pitch,bytes_per_pixel,handle,mip_level,cube_face;BOOL primary;void*flip_next;Memory*memory;BYTE*shadow,*dib_bits;void*dc,*dib,*old_bitmap,*gdi_dc;DWORD lock_flags,lock_depth;RECT locked_rect;} DDSurface;
+typedef struct DDSurface{DDrawObject*owner;DDClipper*clipper;UINT width,height,pitch,bytes_per_pixel,handle,mip_level,cube_face;BOOL primary;void*flip_next;Memory*memory;BYTE*shadow,*dib_bits;void*dc,*dib,*old_bitmap,*gdi_dc;DWORD lock_flags,lock_depth;RECT locked_rect;struct{DDSCAPS2 ddsCaps;}desc;} DDSurface;
 typedef DDSurface IDirectDrawSurface7;
 #define WINAPI
 #define TRUE 1
@@ -28,6 +29,12 @@ typedef DDSurface IDirectDrawSurface7;
 #define DDERR_GENERIC (-1)
 #define DDERR_NOTLOCKED (-2)
 #define DDLOCK_READONLY 0x10u
+#define DDSCAPS_COMPLEX 0x00000008u
+#define DDSCAPS_3DDEVICE 0x00002000u
+#define DDSCAPS_MIPMAP 0x00400000u
+#define DDSCAPS2_TEXTUREMANAGE 0x00000010u
+#define DDSCAPS2_D3DTEXTUREMANAGE 0x00020000u
+#define DDSCAPS2_CUBEMAP 0x00000200u
 #define DDSCL_NORMAL 8u
 #define D9WG_WINDOW_PROBE_STATE 1u
 #define DDWG_TRACE_CHECKPOINT(...)
@@ -44,6 +51,7 @@ static BOOL prepare_surface_for_host(DDSurface*s){(void)s;return !fail_prepare;}
 static BOOL emit_command(UINT op,const void*p,UINT size){if(op!=D9WG_OP_DD_BLT||size!=sizeof(last_blit))return FALSE;memcpy(&last_blit,p,size);blits++;if(fail_blit){fail_blit=0;return FALSE;}return TRUE;}
 static BOOL emit_present_and_flush(DDrawObject*o){(void)o;presents++;if(fail_present){fail_present=0;return FALSE;}return TRUE;}
 static DDSurface *surface_from_iface(IDirectDrawSurface7*p){return p;}
+static void surface_memory_upload_aliases(DDSurface*s,BOOL pending){(void)s;(void)pending;}
 static void emit_surface_upload(DDSurface*s,RECT*r){(void)s;uploads++;last_upload=r?*r:(RECT){0,0,(LONG)s->width,(LONG)s->height};}
 static void GdiFlush(void){}
 static void ddraw_gdi_dc_destroy(void*p){(void)p;native_releases++;}

@@ -554,6 +554,7 @@ struct DDSurfaceMemory {
     SIZE_T bytes;
     BOOL owned;                 /* FALSE for SetSurfaceDesc client memory */
     BOOL gpu_dirty;             /* shared by DuplicateSurface aliases */
+    BOOL texture_bound;         /* the allocation may already be sampled by a device */
     DWORD content_version;      /* shared content identity for volatile private data */
 };
 
@@ -607,7 +608,7 @@ struct DDSurface {
     DDSurfacePrivateData *private_data;
     BYTE *shadow;               /* system-memory bits Lock hands out */
     BOOL external_memory;       /* upload before every use as a source */
-    BOOL upload_pending;        /* host texture is blank; owes a full upload */
+    BOOL upload_pending;        /* host texture owes a full upload from the shadow */
     BOOL implicit;              /* complex child; cannot be duplicated */
     DWORD lock_depth;
     RECT locked_rect;
@@ -4297,7 +4298,18 @@ static HRESULT WINAPI surface_Unlock(IDirectDrawSurface7 *iface, LPRECT rect)
     /* A read-only lock changed nothing, so there is nothing to send. */
     if (!(surface->lock_flags & DDLOCK_READONLY)) {
         surface_memory_changed(surface->memory);
-        emit_surface_upload(surface, &uploaded);
+        const DDSCAPS2 *caps = &surface->desc.ddsCaps;
+        /* Beach Head 2002 fills managed textures through the saved Lock
+         * pointer after Unlock. Keep the first upload pending until a host
+         * operation consumes the shadow. Once bound, a draw can sample the
+         * same texture without another SetTexture, so updates are immediate. */
+        if (!surface->memory->texture_bound &&
+                (caps->dwCaps2 & (DDSCAPS2_TEXTUREMANAGE | DDSCAPS2_D3DTEXTUREMANAGE)) &&
+                !(caps->dwCaps & (DDSCAPS_3DDEVICE | DDSCAPS_COMPLEX | DDSCAPS_MIPMAP)) &&
+                !(caps->dwCaps2 & DDSCAPS2_CUBEMAP))
+            surface_memory_upload_aliases(surface, TRUE);
+        else
+            emit_surface_upload(surface, &uploaded);
         surface->memory->gpu_dirty = FALSE;
         if (!present_changed_primary(surface, &uploaded))
             return DDWG_TRACE_ERROR(DDERR_GENERIC);
@@ -6366,6 +6378,7 @@ static HRESULT ddraw_DuplicateSurfaceForVersion(IDirectDraw7 *iface,
     surface_memory_addref(duplicate->memory);
     duplicate->shadow = duplicate->memory->bits;
     duplicate->external_memory = original->external_memory;
+    duplicate->upload_pending = original->upload_pending;
     duplicate->implicit = FALSE;
     duplicate->desc.lpSurface = original->desc.lpSurface;
     duplicate->color_key_present = original->color_key_present;

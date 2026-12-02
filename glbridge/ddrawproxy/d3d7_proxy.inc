@@ -2836,6 +2836,7 @@ static HRESULT WINAPI d3d7_device_SetTexture(IDirect3DDevice7 *iface,
         if (surface) surface_Release((IDirectDrawSurface7 *)&surface->vtbl7);
         return DDWG_TRACE_ERROR(D3DERR_INITFAILED);
     }
+    if (sampled) sampled->memory->texture_bound = TRUE;
     BOOL alpha_ready = stage != 0u || d3d7_fixup_legacy_texture_alpha(device);
     if (old) surface_Release((IDirectDrawSurface7 *)&old->vtbl7);
     return alpha_ready ? D3D_OK : DDWG_TRACE_ERROR(D3DERR_INITFAILED);
