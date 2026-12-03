@@ -1,4 +1,4 @@
-globalThis.V86GL_BUILD_REVISION = "4654a7d151dd5d403df8";
+globalThis.V86GL_BUILD_REVISION = "9096ba350a20127d1ec0";
 // Optional D3D9 diagnostics. Loaded only after an explicit debug request.
 // Snapshot and texture-preview capture starts at that request; rendering and
 // cheap error/stat counters do not depend on this module.

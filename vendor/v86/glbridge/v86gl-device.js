@@ -1,4 +1,4 @@
-globalThis.V86GL_BUILD_REVISION = "4654a7d151dd5d403df8";
+globalThis.V86GL_BUILD_REVISION = "9096ba350a20127d1ec0";
 // The OpenGL protocol, once (docs/plan/opengl-webgpu-plan.md C1): the VGL2 records
 // openglproxy's opengl32.dll writes and gl_executor.js reads -- every opcode,
 // the control records, the flat argument lists, the fixed headers of the

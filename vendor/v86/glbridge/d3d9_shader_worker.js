@@ -1,4 +1,4 @@
-globalThis.V86GL_BUILD_REVISION = "4654a7d151dd5d403df8";
+globalThis.V86GL_BUILD_REVISION = "9096ba350a20127d1ec0";
 // M6 shader-bytecode translation worker. GPUShaderModule creation remains on
 // the executor thread (WebGPU objects are device-owned), while parsing and
 // WGSL generation happen here so a large effect set does not block input or

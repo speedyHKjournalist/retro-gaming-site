@@ -1,4 +1,4 @@
-globalThis.V86GL_BUILD_REVISION = "4654a7d151dd5d403df8";
+globalThis.V86GL_BUILD_REVISION = "9096ba350a20127d1ec0";
 // Dedicated compression thread. Pages arrive by ownership transfer, so neither
 // structured clone nor compression scans command bytes on the emulation thread.
 (function() {

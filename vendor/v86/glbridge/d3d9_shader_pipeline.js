@@ -1,4 +1,4 @@
-globalThis.V86GL_BUILD_REVISION = "4654a7d151dd5d403df8";
+globalThis.V86GL_BUILD_REVISION = "9096ba350a20127d1ec0";
 // D3D9 shader-model 1.x/2.0/3.0 bytecode -> WGSL translation pipeline (M2).
 //
 // Plan section 9 proposed vkd3d-shader(wasm) -> SPIR-V -> Tint(wasm) -> WGSL
