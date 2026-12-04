@@ -78,6 +78,8 @@ struct D3D7Device {
     UINT creation_version;
     UINT draw_input_kind;
     DWORD draw_input_fvf;
+    /* A draw can grow only while it is the last command in the open batch. */
+    DWORD list_sequence, list_generation, list_offset, list_fvf, list_stride;
     BOOL legacy_texture_blending;
     BOOL in_scene;
     D3DVIEWPORT7 viewport;
@@ -366,6 +368,12 @@ static int d3d7_prepare_wrapped_primitives(D3D7Device *device,
 
     *prepared_vertices = NULL;
     *prepared_vertex_count = 0;
+    /* The raw emitter validates the FVF. Avoid building two declarations per
+     * call when none of the supplied texture coordinates use wrap state. */
+    UINT sets = (fvf & D3DFVF_TEXCOUNT_MASK) >> D3DFVF_TEXCOUNT_SHIFT;
+    for (coordinate_set = 0; coordinate_set < sets; ++coordinate_set)
+        if (d3d7_wrap_mask(device, coordinate_set)) break;
+    if (coordinate_set == sets) return D3D7_WRAP_PREPARE_NONE;
     if (!vertices || !d3d7_decode_fvf(fvf, &layout, elements,
             &declaration_count))
         return D3D7_WRAP_PREPARE_ERROR;
@@ -501,6 +509,67 @@ static BOOL d3d7_emit_fvf(D3D7Device *device, DWORD fvf, UINT *stride_out)
     return result;
 }
 
+/* Only extend the unsubmitted tail. The shared command sequence changes on
+ * any intervening reservation, including state changes from another frontend.
+ * Flushes empty the batch and remaps change the transport generation. */
+static BOOL d3d7_append_triangle_list(D3D7Device *device, DWORD fvf,
+        const void *vertices, UINT vertex_count, UINT primitive_count)
+{
+    if (!g_dma_buffer || !g_command_count || !device->list_stride ||
+            device->list_sequence != g_sequence || device->list_fvf != fvf ||
+            device->list_generation != g_transport_generation ||
+            device->list_offset >= g_batch_bytes) return FALSE;
+    uint8_t *base = batch_base();
+    D9WGCommandHeader *header = (D9WGCommandHeader *)(base + device->list_offset);
+    D9WGDrawPrimitiveUP *draw = (D9WGDrawPrimitiveUP *)(header + 1);
+    UINT extra;
+    if (header->opcode != D9WG_OP_DRAW_PRIMITIVE_UP ||
+            header->size != g_batch_bytes - device->list_offset ||
+            draw->device_handle != device->wire_handle ||
+            draw->vertex_count > 65535u || vertex_count > 65535u - draw->vertex_count ||
+            !d3d7_multiply_u32(vertex_count, device->list_stride, &extra) ||
+            D9WG_ALIGN8(extra) > batch_capacity() - g_batch_bytes) return FALSE;
+    /* Replace the old end padding with vertices, then align the new tail. */
+    uint8_t *end = base + draw->vertex_data_offset + draw->vertex_bytes;
+    CopyMemory(end, vertices, extra);
+    draw->vertex_count += vertex_count;
+    draw->primitive_count += primitive_count;
+    draw->vertex_bytes += extra;
+    header->size = D9WG_ALIGN8(sizeof(*header) + sizeof(*draw) + draw->vertex_bytes);
+    g_batch_bytes = device->list_offset + header->size;
+    ZeroMemory(end + extra, base + g_batch_bytes - (end + extra));
+    return TRUE;
+}
+
+/* For a previously validated XYZRHW layout, points in a zero-origin viewport
+ * with depth in [0,1] and bounded positive reciprocal W are inside all six
+ * planes. Unsigned IEEE-754 word comparisons also reject negative and NaN
+ * components. Other inputs retain the full screen-to-clip conversion. */
+static BOOL d3d7_list_inside_viewport(const D3D7Device *device, DWORD fvf,
+        const BYTE *vertices, UINT count, D9WGClipLegacyStatus *status)
+{
+    if (!device->list_stride || device->list_fvf != fvf ||
+            (fvf & D3DFVF_POSITION_MASK) != D3DFVF_XYZRHW ||
+            count > UINT32_MAX / device->list_stride) return FALSE;
+    if (!device->render_states[D3DRENDERSTATE_CLIPPING]) return TRUE;
+    const D3DVIEWPORT7 *vp = &device->viewport;
+    if (vp->dwX || vp->dwY || !vp->dwWidth || !vp->dwHeight ||
+            vp->dwWidth > 65535u || vp->dwHeight > 65535u) return FALSE;
+    float width = (float)vp->dwWidth, height = (float)vp->dwHeight;
+    DWORD xmax, ymax;
+    CopyMemory(&xmax, &width, sizeof(xmax));
+    CopyMemory(&ymax, &height, sizeof(ymax));
+    for (UINT i = 0; i < count; ++i, vertices += device->list_stride) {
+        DWORD w = d9wg_screen_clip_word(vertices, 12);
+        if (d9wg_screen_clip_word(vertices, 0) > xmax ||
+                d9wg_screen_clip_word(vertices, 4) > ymax ||
+                d9wg_screen_clip_word(vertices, 8) > 0x3f800000u ||
+                w < 0x1f800000u || w > 0x5f800000u) return FALSE;
+    }
+    status->status &= 0xff000fffu;
+    return TRUE;
+}
+
 /* A submitted draw may update either attachment. Invalidate the shared
  * memory so a later legacy Lock sees actual depth/stencil as well as color. */
 static void d3d7_mark_draw_surfaces_dirty(D3D7Device *device)
@@ -600,29 +669,51 @@ static BOOL d3d7_emit_draw_up_raw(D3D7Device *device,
     BOOL result;
 
     if (!vertices || !d3d7_primitive_counts(primitive_type, vertex_count,
-            &primitive_count) || !d3d7_emit_fvf(device, fvf, &stride))
+            &primitive_count)) return FALSE;
+    D9WGClipLegacyStatus next_status;
+    EnterCriticalSection(&g_transport_lock);
+    next_status = device->clip_status;
+    if (!d3d7_list_inside_viewport(device, fvf, vertices, vertex_count, &next_status) &&
+            !d3d7_draw_clip_status_locked(device, fvf, vertices, vertex_count,
+                    NULL, 0, TRUE, &next_status)) {
+        LeaveCriticalSection(&g_transport_lock);
         return FALSE;
+    }
+    BOOL complete_list = primitive_type == D3DPT_TRIANGLELIST &&
+            vertex_count == 3u * primitive_count;
+    if (complete_list && d3d7_append_triangle_list(device, fvf, vertices,
+            vertex_count, primitive_count)) {
+        result = TRUE;
+        goto done;
+    }
+    result = d3d7_emit_fvf(device, fvf, &stride);
+    if (!result) goto done;
     ZeroMemory(&command, sizeof(command));
-    if (!d3d7_multiply_u32(vertex_count, stride, &command.vertex_bytes))
-        return FALSE;
+    result = d3d7_multiply_u32(vertex_count, stride, &command.vertex_bytes);
+    if (!result) goto done;
     command.device_handle = device->wire_handle;
     command.primitive_type = primitive_type;
     command.primitive_count = primitive_count;
     command.stride = stride;
     command.vertex_count = vertex_count;
-    D9WGClipLegacyStatus next_status = device->clip_status;
-    if (!d3d7_draw_clip_status(device, fvf, vertices, vertex_count, NULL, 0, TRUE, &next_status)) return FALSE;
-    EnterCriticalSection(&g_transport_lock);
     result = reserve_command_locked(D9WG_OP_DRAW_PRIMITIVE_UP,
             sizeof(command), command.vertex_bytes, &payload, &blob);
     if (result) {
         command.vertex_data_offset = (uint32_t)(blob - batch_base());
         CopyMemory(payload, &command, sizeof(command));
         CopyMemory(blob, vertices, command.vertex_bytes);
+        device->list_stride = complete_list ? stride : 0;
+        device->list_offset = (uint32_t)(payload - batch_base() - sizeof(D9WGCommandHeader));
+        device->list_sequence = g_sequence;
+        device->list_generation = g_transport_generation;
+        device->list_fvf = fvf;
+    }
+done:
+    if (result) {
+        device->clip_status = next_status;
+        d3d7_mark_draw_surfaces_dirty(device);
     }
     LeaveCriticalSection(&g_transport_lock);
-    if (result) device->clip_status = next_status;
-    if (result) d3d7_mark_draw_surfaces_dirty(device);
     return result;
 }
 

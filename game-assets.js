@@ -19,6 +19,7 @@ window.RETRO_GAME_COVERS = Object.freeze({
     simcity_3000: "images/simcity3000.jpeg",
     need_for_speed_3: "images/nfs3.jpeg",
     roadrash: "images/roadrash.jpeg",
+    beachhead2002: "images/beachhead2002.jpg",
     dino_crisis: "images/dinocrisis.jpeg",
     resident_evil_2: "images/residentevil2.jpeg",
     maplestory: "images/maplestory.jpeg",

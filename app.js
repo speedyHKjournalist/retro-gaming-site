@@ -193,6 +193,15 @@ const GAMES = {
         size: 94371840,
         stateurl: R2_URL_2 + '/windowsxp/states/windowsxp_audio_vga_2d_multidisk_roadrash.bin.zst',
     },
+    'beachhead2002': {
+        name: 'Beachhead 2002',
+        memorySize: 256 * 1024 * 1024,
+        systemDisk: '/windowsxp/windowsxpmultidisk/windowsxp_multidisk_C_2G.img.zst',
+        systemDiskSize: 2147483648,
+        disk: R2_URL_2 + '/game/beachhead2002/beachhead2002.img.zst',
+        size: 94371840,
+        stateurl: R2_URL_2 + '/windowsxp/states/windowsxp_audio_vga_2d_multidisk_beachhead2002.bin.zst',
+    },
     'dino_crisis': {
         name: 'Dino Crisis',
         memorySize: 256 * 1024 * 1024,
@@ -251,7 +260,7 @@ const GAME_PAGE_META = {
     starcraft: ["1998", "Strategy"], commandos_1: ["1998", "Tactics"], Diablo_1: ["1997", "Action RPG"],
     richman_4: ["1998", "Board game"], rollercoaster_tycoon_2: ["2002", "Simulation"], fallout_2: ["1998", "RPG"],
     age_of_empires_2: ["1999", "Strategy"], civilization_2: ["1996", "Strategy"], simcity_3000: ["1999", "Simulation"],
-    need_for_speed_3: ["1998", "Racing"], roadrash: ["1996", "Racing"],
+    need_for_speed_3: ["1998", "Racing"], roadrash: ["1996", "Racing"], beachhead2002: ["2002", "Shooter"],
     dino_crisis: ["2000", "Survival"], resident_evil_2: ["1999", "Survival"],
     maplestory: ["2003", "MMORPG"], warcraft3: ["2002", "Strategy"], kartrider: ["2004", "Racing"]
 };
