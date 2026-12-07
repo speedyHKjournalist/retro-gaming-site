@@ -20,6 +20,7 @@ const GAMES_LIBRARY = {
     simcity_3000: ["SimCity 3000", "1999", "Simulation", "Windows 98"],
     need_for_speed_3: ["Need for Speed 3", "1998", "Racing", "Windows 98"],
     roadrash: ["Road Rash", "1996", "Racing", "Windows XP"],
+    ballance: ["Ballance", "2004", "Puzzle", "Windows XP"],
     beachhead2002: ["Beachhead 2002", "2002", "Shooter", "Windows XP"],
     dino_crisis: ["Dino Crisis", "2000", "Survival", "Windows 98"],
     resident_evil_2: ["Resident Evil 2", "1999", "Survival", "Windows 98"],
@@ -65,7 +66,7 @@ function createGameCard(gameId, data, count) {
     link.className = "game-card-link";
     const query = new URLSearchParams({ id: gameId });
     if (gameId === "diablo_2" || gameId === "kartrider" ||
-        gameId === "roadrash" || gameId === "beachhead2002") {
+        gameId === "roadrash" || gameId === "ballance" || gameId === "beachhead2002") {
         query.set("v8ft", "1");
     }
     link.href = `game.html?${query.toString()}`;
