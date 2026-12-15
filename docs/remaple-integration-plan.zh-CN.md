@@ -175,16 +175,24 @@ OPFS/remaple/
 - 最终包热启动零大文件下载，6 秒通过四端口握手。注入一次客户端启动失败后，单次服务端启动、两次客户端启动，14.824 秒显示非黑帧。两次保存后均确认键盘事件已解绑。另一次未注入故障的热启动同样在 14.824 秒显示非黑帧，第 30 秒确认登录框可接受输入，仅测输入，不提交登录。
 
 - 新版本地验收使用独立 Chrome 配置。磁盘和快照分别为 256,100,555 和 229,811,458 字节，资源合计 2,203,759,733 字节。首次下载计数到 20/20，20 秒四端口就绪，39 秒首个非黑帧。使用预置账号登录，未要求 PIN 或 PIC，已进入 1 频道新手地图。首次登录请求等待约 40 秒。保存后重启未重新下载资源，6 秒四端口通过，13 秒首个非黑帧。用新账号点击 Log in 可进入条款页，未代用户接受条款。
-- [ ] 在真实 R2 验证跨域下载、冷缓存耗时、热缓存命中、网络中断和存储峰值，见 S11.6。
+- [x] 在真实 R2 验证跨域下载、冷缓存耗时、热缓存命中，见 S11.6。
+- [ ] 在真实 R2 验证网络中断和从首次下载到保存结束的完整存储峰值。
 
 ### S11.6 · 网站部署与性能
 
-- [ ] 使用 HTTPS。为游戏页面和相关 Worker 配置 COOP `same-origin`、COEP `require-corp`。R2 为站点来源配置 CORS，验证跨域资源、Range 和缓存命中。检查页面及 Worker 的 `crossOriginIsolated`。
-- [ ] 在 [library.js](../library.js) 将现有 MapleStory 卡片直接指向 `ReMaple.html`，平台标签改为 WebAssembly。沿用 `maplestory` 标识、封面和游玩次数，每次进入只计数一次。
-- [ ] 在加载 XP 运行时前将旧链接 `game.html?id=maplestory` 重定向到 `ReMaple.html`。移除 [app.js](../app.js) 中 MapleStory 专用的磁盘、快照、网络刷新逻辑及详情页的在线注册提示。同步更新站点 README。
-- [ ] 验证游戏库只显示一个 MapleStory 入口，卡片和旧书签均进入 ReMaple，网络请求中不再出现 XP 系统盘、游戏盘或快照。回归其他 XP 游戏。
+- [x] 使用 HTTPS。为游戏页面和相关 Worker 配置 COOP `same-origin`、COEP `require-corp`。R2 为站点来源配置 CORS，验证跨域资源、Range 和缓存命中。检查页面及 Worker 的 `crossOriginIsolated`。
+- [x] 在 [library.js](../library.js) 将现有 MapleStory 卡片直接指向 `ReMaple.html`，平台标签改为 ReMaple Wasm。沿用 `maplestory` 标识、封面和游玩次数，每次进入只计数一次。
+- [x] 在加载 XP 运行时前将旧链接 `game.html?id=maplestory` 重定向到 `ReMaple.html`。移除 [app.js](../app.js) 中 MapleStory 专用的磁盘、快照、网络刷新逻辑及详情页的在线注册提示。同步更新站点 README。
+- [x] 验证游戏库只显示一个 MapleStory 入口，卡片和旧书签均进入 ReMaple，网络请求中不再出现 XP 系统盘、游戏盘或快照。
+- [ ] 回归其他 XP 游戏的完整启动与游玩。
 - [ ] 上线后确认旧资源无其他引用，再清理 R2 中的 `game/maplestory/maplestory.img.zst` 和 `windowsxp/states/windowsxp_audio_vga_2d_multidisk_maplestory.bin.zst`。仅按完整对象键删除，禁止整目录清理 `/game/maplestory`。清理范围不包括共享系统盘、其他游戏资源和玩家数据。
 - [ ] 对比客户端单独运行和同页运行服务端时的 FPS、帧时间、输入延迟、内存和服务端响应。连续运行 60 分钟，覆盖玩具城、双首领、切图和存档恢复。
 - [ ] 后续在 Android Chrome、iOS Safari 真机验证 Wasm 编译、WebGPU、可用内存、存储、后台恢复和触摸输入。单独记录移动端可用性。
 
-每阶段保留构建版本、测试环境、步骤、日志摘要及通过或失败结论。先完成 S11.1，再决定是否进入客户端联调和线上部署。
+#### 2026-12-15 · 桌面 Chrome 上线记录
+
+- [x] 在 macOS 的全新 Chrome 配置中通过真实 R2 下载、登录、选角、进图并保存。首次下载 20 个文件，共 2,101.5 MiB。首次非黑画面耗时 323 秒。传送至射手村后保存并刷新，恢复时无大文件下载，第 8 秒四端口就绪，第 16 秒显示游戏画面，登录后仍在射手村。
+- [x] 采用站点公共样式。全屏保持 4:3，退出后恢复原尺寸。默认隐藏性能面板和资源选择器，开发者可用 `?debug=1` 查看。
+- [x] 部署 `e9670a4` 到 [正式站点](https://retrogaming.dpdns.org/ReMaple.html)。Caddy 仅为 ReMaple 页面及其资源设置隔离响应头。旧书签返回 302。使用 `python3 tests/remaple/deployment.py` 核对 37 个资源、旧入口、Warcraft III 页面、清单、CORS 及 Range。按页面引用的版本地址验证，裸路径可能仍有旧缓存。
+- 另一个全新 Chrome 配置从正式游戏库进入，公共快照第 79 秒校验通过，四端口第 86 秒就绪，第 325 秒完成 WZ 和 Wasm，第 339 秒出现非黑画面。耗时包括公网下载，仅代表本次环境。
+- [x] 正式域名端到端通过。新世界登录并进入新手地图，验证全屏及退出，传送到射手村后保存 239.4 MiB 本地快照。刷新再启动，第 2 秒校验本地快照，第 6 秒恢复，第 8 秒四端口就绪，第 16 秒出现非黑画面。无大文件下载，重新登录选角后仍在射手村。两次启动均使用普通模式。
