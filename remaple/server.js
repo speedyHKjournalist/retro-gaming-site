@@ -4,7 +4,7 @@ const log=line=>postMessage({line})
 const fail=error=>postMessage({error:String(error?.message||error)})
 self.onunhandledrejection=e=>fail(e.reason)
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))
-let vm,detach,disk,closing=false,halted=false,online=false,adminOnly=false,synced=false
+let vm,idle,detach,disk,closing=false,halted=false,online=false,adminOnly=false,synced=false
 
 async function boot({image,baseId,seed}){
     let state
@@ -106,6 +106,8 @@ async function start(image,baseId,state){
         if(pending.size)await delay(Math.min(10000,attempt*2000))
     }
     if(!closing){
+        const {idleScheduler}=await import('./idle.js')
+        idle=idleScheduler(vm.v86)
         online=true
         postMessage({ready:true})
     }
@@ -116,17 +118,18 @@ self.onmessage=async({data})=>{
     if(data.disconnect){detach?.();detach=null}
     if(data.port&&!closing){
         detach?.()
-        detach=(await import('./network.js')).broker(vm.network_adapter,data.port,log)
+        detach=(await import('./nic.js')).attachNIC(vm.network_adapter,data.port,idle.wake,log)
     }
     if(data.stop){
         closing=true
+        idle?.dispose()
         detach?.()
         if(disk&&online&&!data.cold){
             if(data.seed){
                 if(!['localhost','127.0.0.1'].includes(location.hostname))throw Error('Local seed builder only')
-                vm.serial0_send(`mariadb -BN cosmic -e "select 'SEED_ADMIN_OK' from accounts a where a.name='admin' and a.loggedin=0 and (select count(*) from accounts)=1 and (select count(*) from characters)=1 and exists(select 1 from characters c where c.accountid=a.id and c.gm=6 and c.level=1 and c.job=0)"\n`)
+                vm.serial0_send(`mariadb -BN cosmic -e "select 'SEED_ADMIN_OK' from accounts a where a.name='admin' and a.password=sha1('admin') and a.loggedin=0 and (select count(*) from accounts)=1 and (select count(*) from characters)=1 and exists(select 1 from characters c where c.accountid=a.id and c.gm=6 and c.level=1 and c.job=0)"\n`)
                 for(let n=0;!adminOnly&&n<60;n++)await delay(500)
-                if(!adminOnly)throw Error('Expected only offline admin and one level 1 GM beginner')
+                if(!adminOnly)throw Error('Expected the offline public admin account and one level 1 GM beginner')
             }
             // Wait for the disconnect to be reflected by Cosmic before
             // freezing MariaDB and the JVM together.

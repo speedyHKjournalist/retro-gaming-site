@@ -1,0 +1,608 @@
+{
+  "environment": "macOS arm64, Chrome 158 headless, WebGPU, 800x600, local staged assets",
+  "measurement": "Intervals between page GPU submission completions after map load. Each sample covers approximately one second. wait, p95 and max in milliseconds. polls counts shared status checks including empty reads.",
+  "map": 20000,
+  "scenario": "Snail Garden, alternating left and right every 980 ms",
+  "samples": [
+    {
+      "seconds": 1.00135,
+      "n": 174,
+      "p95": 6.315,
+      "wait": 0,
+      "calls": 0,
+      "polls": 212,
+      "refreshes": 60,
+      "max": 14.495
+    },
+    {
+      "seconds": 0.99837,
+      "n": 173,
+      "p95": 6.475,
+      "wait": 0.12,
+      "calls": 1,
+      "polls": 214,
+      "refreshes": 60,
+      "max": 14.61
+    },
+    {
+      "seconds": 0.99979,
+      "n": 187,
+      "p95": 6.06,
+      "wait": 0.365,
+      "calls": 2,
+      "polls": 229,
+      "refreshes": 60,
+      "max": 14.23
+    },
+    {
+      "seconds": 1.002155,
+      "n": 173,
+      "p95": 7.115,
+      "wait": 0.435,
+      "calls": 4,
+      "polls": 220,
+      "refreshes": 60,
+      "max": 23.495
+    },
+    {
+      "seconds": 0.998995,
+      "n": 179,
+      "p95": 6.235,
+      "wait": 0.2,
+      "calls": 2,
+      "polls": 225,
+      "refreshes": 60,
+      "max": 14.275
+    },
+    {
+      "seconds": 1.000805,
+      "n": 175,
+      "p95": 6.175,
+      "wait": 0.25,
+      "calls": 2,
+      "polls": 217,
+      "refreshes": 60,
+      "max": 15.41
+    },
+    {
+      "seconds": 0.998925,
+      "n": 183,
+      "p95": 6.725,
+      "wait": 0.44,
+      "calls": 4,
+      "polls": 231,
+      "refreshes": 60,
+      "max": 13.895
+    },
+    {
+      "seconds": 1.001595,
+      "n": 183,
+      "p95": 6.21,
+      "wait": 0.285,
+      "calls": 2,
+      "polls": 227,
+      "refreshes": 60,
+      "max": 15.39
+    },
+    {
+      "seconds": 0.997705,
+      "n": 177,
+      "p95": 6.225,
+      "wait": 0.21,
+      "calls": 2,
+      "polls": 219,
+      "refreshes": 60,
+      "max": 15.23
+    },
+    {
+      "seconds": 1.002335,
+      "n": 171,
+      "p95": 7.955,
+      "wait": 0.24,
+      "calls": 2,
+      "polls": 213,
+      "refreshes": 60,
+      "max": 24.48
+    },
+    {
+      "seconds": 0.99813,
+      "n": 177,
+      "p95": 7.06,
+      "wait": 0.225,
+      "calls": 2,
+      "polls": 216,
+      "refreshes": 60,
+      "max": 15.225
+    },
+    {
+      "seconds": 1.00071,
+      "n": 175,
+      "p95": 6.475,
+      "wait": 0.32,
+      "calls": 2,
+      "polls": 218,
+      "refreshes": 60,
+      "max": 15.765
+    },
+    {
+      "seconds": 1.00025,
+      "n": 176,
+      "p95": 6.075,
+      "wait": 0.27,
+      "calls": 2,
+      "polls": 220,
+      "refreshes": 60,
+      "max": 14.485
+    },
+    {
+      "seconds": 0.99918,
+      "n": 176,
+      "p95": 6.15,
+      "wait": 0.365,
+      "calls": 3,
+      "polls": 215,
+      "refreshes": 60,
+      "max": 23.395
+    },
+    {
+      "seconds": 0.99998,
+      "n": 176,
+      "p95": 6.05,
+      "wait": 0.29,
+      "calls": 3,
+      "polls": 223,
+      "refreshes": 60,
+      "max": 14.715
+    },
+    {
+      "seconds": 1.00165,
+      "n": 174,
+      "p95": 6.07,
+      "wait": 0.195,
+      "calls": 2,
+      "polls": 222,
+      "refreshes": 60,
+      "max": 15.205
+    },
+    {
+      "seconds": 0.998445,
+      "n": 180,
+      "p95": 7.275,
+      "wait": 0.255,
+      "calls": 2,
+      "polls": 221,
+      "refreshes": 60,
+      "max": 15.22
+    },
+    {
+      "seconds": 1.007145,
+      "n": 175,
+      "p95": 6.63,
+      "wait": 0.22,
+      "calls": 2,
+      "polls": 216,
+      "refreshes": 61,
+      "max": 15.035
+    },
+    {
+      "seconds": 0.993445,
+      "n": 169,
+      "p95": 6.37,
+      "wait": 0.22,
+      "calls": 2,
+      "polls": 209,
+      "refreshes": 59,
+      "max": 17.555
+    },
+    {
+      "seconds": 1.00114,
+      "n": 177,
+      "p95": 6.755,
+      "wait": 0.49,
+      "calls": 4,
+      "polls": 228,
+      "refreshes": 60,
+      "max": 15.705
+    },
+    {
+      "seconds": 0.998405,
+      "n": 174,
+      "p95": 6.08,
+      "wait": 0.195,
+      "calls": 2,
+      "polls": 215,
+      "refreshes": 60,
+      "max": 15.465
+    },
+    {
+      "seconds": 1.00171,
+      "n": 170,
+      "p95": 6.89,
+      "wait": 0.435,
+      "calls": 2,
+      "polls": 213,
+      "refreshes": 60,
+      "max": 15.455
+    },
+    {
+      "seconds": 0.99755,
+      "n": 175,
+      "p95": 6.235,
+      "wait": 0.215,
+      "calls": 2,
+      "polls": 218,
+      "refreshes": 60,
+      "max": 15.18
+    },
+    {
+      "seconds": 1.002365,
+      "n": 173,
+      "p95": 6.23,
+      "wait": 0.37,
+      "calls": 2,
+      "polls": 217,
+      "refreshes": 60,
+      "max": 27.995
+    },
+    {
+      "seconds": 0.997815,
+      "n": 178,
+      "p95": 7.675,
+      "wait": 0.545,
+      "calls": 4,
+      "polls": 224,
+      "refreshes": 60,
+      "max": 15.785
+    },
+    {
+      "seconds": 1.00023,
+      "n": 178,
+      "p95": 6.18,
+      "wait": 0.13,
+      "calls": 1,
+      "polls": 223,
+      "refreshes": 60,
+      "max": 15.475
+    },
+    {
+      "seconds": 0.999435,
+      "n": 175,
+      "p95": 6.085,
+      "wait": 0.26,
+      "calls": 2,
+      "polls": 218,
+      "refreshes": 60,
+      "max": 15.605
+    },
+    {
+      "seconds": 1.00176,
+      "n": 174,
+      "p95": 6.915,
+      "wait": 0.215,
+      "calls": 2,
+      "polls": 218,
+      "refreshes": 60,
+      "max": 15.815
+    },
+    {
+      "seconds": 1.000545,
+      "n": 175,
+      "p95": 6.225,
+      "wait": 0.235,
+      "calls": 2,
+      "polls": 217,
+      "refreshes": 60,
+      "max": 15.555
+    },
+    {
+      "seconds": 0.99841,
+      "n": 177,
+      "p95": 6.11,
+      "wait": 0.235,
+      "calls": 2,
+      "polls": 220,
+      "refreshes": 60,
+      "max": 14.075
+    },
+    {
+      "seconds": 1.005215,
+      "n": 178,
+      "p95": 6.43,
+      "wait": 0.255,
+      "calls": 2,
+      "polls": 220,
+      "refreshes": 61,
+      "max": 15.7
+    },
+    {
+      "seconds": 0.99506,
+      "n": 173,
+      "p95": 6.295,
+      "wait": 0.395,
+      "calls": 4,
+      "polls": 225,
+      "refreshes": 59,
+      "max": 15.735
+    },
+    {
+      "seconds": 0.999585,
+      "n": 177,
+      "p95": 6.13,
+      "wait": 0.215,
+      "calls": 2,
+      "polls": 220,
+      "refreshes": 60,
+      "max": 15.165
+    },
+    {
+      "seconds": 0.999445,
+      "n": 170,
+      "p95": 6.635,
+      "wait": 0.25,
+      "calls": 2,
+      "polls": 208,
+      "refreshes": 60,
+      "max": 23.875
+    },
+    {
+      "seconds": 1.00116,
+      "n": 176,
+      "p95": 6.095,
+      "wait": 0.22,
+      "calls": 2,
+      "polls": 219,
+      "refreshes": 60,
+      "max": 14.94
+    },
+    {
+      "seconds": 0.99928,
+      "n": 174,
+      "p95": 6.33,
+      "wait": 0.245,
+      "calls": 2,
+      "polls": 215,
+      "refreshes": 60,
+      "max": 15.655
+    },
+    {
+      "seconds": 1.000075,
+      "n": 166,
+      "p95": 9.615,
+      "wait": 0.25,
+      "calls": 2,
+      "polls": 208,
+      "refreshes": 60,
+      "max": 24.59
+    },
+    {
+      "seconds": 1.00085,
+      "n": 171,
+      "p95": 7.99,
+      "wait": 0.33,
+      "calls": 2,
+      "polls": 214,
+      "refreshes": 60,
+      "max": 20.135
+    },
+    {
+      "seconds": 0.99989,
+      "n": 170,
+      "p95": 6.935,
+      "wait": 0.265,
+      "calls": 2,
+      "polls": 211,
+      "refreshes": 60,
+      "max": 17.95
+    },
+    {
+      "seconds": 0.99877,
+      "n": 176,
+      "p95": 6.13,
+      "wait": 0.395,
+      "calls": 4,
+      "polls": 221,
+      "refreshes": 60,
+      "max": 16.095
+    },
+    {
+      "seconds": 1.00028,
+      "n": 174,
+      "p95": 6.085,
+      "wait": 0.205,
+      "calls": 2,
+      "polls": 219,
+      "refreshes": 60,
+      "max": 15.97
+    },
+    {
+      "seconds": 1.001655,
+      "n": 174,
+      "p95": 7.34,
+      "wait": 0.235,
+      "calls": 2,
+      "polls": 215,
+      "refreshes": 60,
+      "max": 16.42
+    },
+    {
+      "seconds": 1.000175,
+      "n": 174,
+      "p95": 7.35,
+      "wait": 0.23,
+      "calls": 2,
+      "polls": 214,
+      "refreshes": 60,
+      "max": 15.87
+    },
+    {
+      "seconds": 0.998245,
+      "n": 174,
+      "p95": 6.47,
+      "wait": 0.275,
+      "calls": 2,
+      "polls": 213,
+      "refreshes": 60,
+      "max": 27.995
+    },
+    {
+      "seconds": 1.000335,
+      "n": 176,
+      "p95": 6.25,
+      "wait": 0.25,
+      "calls": 2,
+      "polls": 219,
+      "refreshes": 60,
+      "max": 16.905
+    },
+    {
+      "seconds": 0.99932,
+      "n": 172,
+      "p95": 6.37,
+      "wait": 0.305,
+      "calls": 2,
+      "polls": 215,
+      "refreshes": 60,
+      "max": 14.475
+    },
+    {
+      "seconds": 1.000935,
+      "n": 172,
+      "p95": 6.35,
+      "wait": 0.385,
+      "calls": 4,
+      "polls": 219,
+      "refreshes": 60,
+      "max": 16.685
+    },
+    {
+      "seconds": 1.000285,
+      "n": 175,
+      "p95": 6.21,
+      "wait": 0.245,
+      "calls": 2,
+      "polls": 217,
+      "refreshes": 60,
+      "max": 14.7
+    },
+    {
+      "seconds": 0.999335,
+      "n": 172,
+      "p95": 7.025,
+      "wait": 0.25,
+      "calls": 2,
+      "polls": 212,
+      "refreshes": 60,
+      "max": 14.545
+    },
+    {
+      "seconds": 1.00025,
+      "n": 177,
+      "p95": 6.225,
+      "wait": 0.2,
+      "calls": 2,
+      "polls": 218,
+      "refreshes": 60,
+      "max": 15.395
+    },
+    {
+      "seconds": 0.999975,
+      "n": 174,
+      "p95": 6.19,
+      "wait": 0.265,
+      "calls": 2,
+      "polls": 218,
+      "refreshes": 60,
+      "max": 14.835
+    },
+    {
+      "seconds": 1.000455,
+      "n": 170,
+      "p95": 6.805,
+      "wait": 0.43,
+      "calls": 3,
+      "polls": 220,
+      "refreshes": 60,
+      "max": 17.71
+    },
+    {
+      "seconds": 1.000635,
+      "n": 172,
+      "p95": 6.72,
+      "wait": 0.415,
+      "calls": 2,
+      "polls": 212,
+      "refreshes": 60,
+      "max": 16.515
+    },
+    {
+      "seconds": 0.999845,
+      "n": 175,
+      "p95": 6.19,
+      "wait": 0.23,
+      "calls": 2,
+      "polls": 215,
+      "refreshes": 60,
+      "max": 15.21
+    },
+    {
+      "seconds": 0.99853,
+      "n": 171,
+      "p95": 6.73,
+      "wait": 0.455,
+      "calls": 2,
+      "polls": 217,
+      "refreshes": 60,
+      "max": 26.17
+    },
+    {
+      "seconds": 0.999985,
+      "n": 176,
+      "p95": 6.13,
+      "wait": 0.245,
+      "calls": 2,
+      "polls": 217,
+      "refreshes": 60,
+      "max": 15.4
+    },
+    {
+      "seconds": 1.000145,
+      "n": 175,
+      "p95": 6.325,
+      "wait": 0.25,
+      "calls": 2,
+      "polls": 218,
+      "refreshes": 60,
+      "max": 15.805
+    },
+    {
+      "seconds": 0.999685,
+      "n": 171,
+      "p95": 6.355,
+      "wait": 0.25,
+      "calls": 2,
+      "polls": 216,
+      "refreshes": 60,
+      "max": 16.985
+    },
+    {
+      "seconds": 1.00016,
+      "n": 175,
+      "p95": 6.205,
+      "wait": 0.235,
+      "calls": 2,
+      "polls": 214,
+      "refreshes": 60,
+      "max": 15.88
+    },
+    {
+      "seconds": 1.000655,
+      "n": 175,
+      "p95": 6.07,
+      "wait": 0.41,
+      "calls": 4,
+      "polls": 220,
+      "refreshes": 60,
+      "max": 14
+    }
+  ]
+}

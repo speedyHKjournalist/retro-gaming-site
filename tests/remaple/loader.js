@@ -7,14 +7,23 @@ async function load(){
     try{
         return await new Promise((resolve,reject)=>{
             const downloaded=new Set()
-            let confirmed=0,base
+            let confirmed=0,base,total=0
             w.onerror=e=>reject(Error(e.message))
             w.onmessage=({data})=>{
                 if(data.error)reject(Error(data.error))
                 if(data.baseId)base=data.baseId
                 if(data.confirm){confirmed=data.confirm;w.postMessage({accept:true})}
-                if(data.progress?.packed)downloaded.add(data.progress.name)
-                if(data.compiled)resolve({base,confirmed,downloaded:[...downloaded]})
+                if(data.progress)try{
+                    const {name,index,count}=data.progress
+                    downloaded.add(name)
+                    check(index===downloaded.size&&index<=count,'Invalid file number or retry')
+                    total ||= count
+                    check(count===total,'Download total changed')
+                }catch(e){return reject(e)}
+                if(data.compiled){
+                    if(total!==downloaded.size)return reject(Error('Incorrect download total'))
+                    resolve({base,confirmed,downloaded:[...downloaded]})
+                }
             }
             w.postMessage({root:location.origin+'/remaple/local/'})
         })
@@ -27,6 +36,7 @@ export async function run(){
         throw Error('Use a fresh test profile. Existing world file: '+name)
     }
     const first=await load()
+    check(first.downloaded.length===20,'Expected disk, seed, Wasm and 17 WZ')
     log('Cold load after 503 and truncated frame: '+first.downloaded.length)
     const cache=await directory('v083')
     const handle=await cache.getFileHandle('Base.wz')

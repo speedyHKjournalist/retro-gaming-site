@@ -24,7 +24,7 @@ const GAMES_LIBRARY = {
     beachhead2002: ["Beachhead 2002", "2002", "Shooter", "Windows XP"],
     dino_crisis: ["Dino Crisis", "2000", "Survival", "Windows 98"],
     resident_evil_2: ["Resident Evil 2", "1999", "Survival", "Windows 98"],
-    maplestory: ["MapleStory v83", "2003", "MMORPG", "Windows XP"],
+    maplestory: ["MapleStory v83", "2003", "MMORPG", "ReMaple Wasm"],
     warcraft3: ["Warcraft III", "2002", "Strategy", "Windows XP"],
     kartrider: ["KartRider", "2004", "Racing", "Windows XP"]
 };
@@ -69,7 +69,7 @@ function createGameCard(gameId, data, count) {
         gameId === "roadrash" || gameId === "ballance" || gameId === "beachhead2002") {
         query.set("v8ft", "1");
     }
-    link.href = `game.html?${query.toString()}`;
+    link.href = gameId === "maplestory" ? "ReMaple.html" : `game.html?${query.toString()}`;
     link.setAttribute("aria-label", `Play ${name}`);
     link.innerHTML = `
         <div class="game-cover${coverPath ? " has-image" : ""}" style="${coverStyle(gameId)}">

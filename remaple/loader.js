@@ -1,12 +1,13 @@
-import {world,directory,identity,chunkId,sha,saveFile} from './storage.js'
+import {savedBase} from './disk.js'
+import {directory,identity,chunkId,sha,saveFile} from './storage.js'
 import {checkWz,prepare} from './client/resources.mjs'
 import decoder from './client/zstd.mjs'
 
-const report=(name,done,total,packed)=>postMessage({progress:{name,done,total,packed}})
+const report=(name,done,total,packed,index,count)=>postMessage({progress:{name,done,total,packed,index,count}})
 const block=4<<20
 const client=name=>new URL('./client/'+name,import.meta.url)
 async function response(url,options={}){
-    const r=await fetch(url,{signal:AbortSignal.timeout(120000),...options})
+    const r=await fetch(url,{signal:AbortSignal.timeout(900000),...options})
     if(!r.ok)throw Error(url+' HTTP '+r.status)
     return r
 }
@@ -23,7 +24,7 @@ function validate(meta,path){
     if(packed!==meta.packed)throw Error('Invalid size: '+path)
 }
 async function remote(root){
-    const manifest=await (await response(new URL('manifest.json',root),{cache:'no-cache'})).json()
+    const manifest=await (await response(new URL('manifest.json?release=s116',root),{cache:'no-cache'})).json()
     const build=await (await response(client('build.json'))).json()
     const {image,wasm,glue,wz}=manifest
     if(manifest.version!==1||wasm.sha256!==build.wasm||glue.sha256!==build.glue)
@@ -39,7 +40,9 @@ async function remote(root){
     // JS executes only from the matched same-origin deployment.
     if(await sha(await (await response(client('v083-startup.js'))).arrayBuffer())!==build.glue)
         throw Error('Local JS mismatch')
+    const saved=await savedBase()
     const baseId=await chunkId(image.chunks.map(c=>c[2]))
+    if(saved&&saved!==baseId)throw Error('This world needs its original base image. Open developer mode with ?debug=1 to select it.')
     const base=await directory('remaple','bases',baseId)
     const assets=await directory('remaple','assets',build.wasm)
     const cache=await directory('v083')
@@ -54,18 +57,13 @@ async function remote(root){
         jobs.push({name,meta,marker,handle,hit})
     }
     let seedJob
-    if(manifest.seed){
-        const dir=await world()
-        let fresh=false
-        try{await dir.getFileHandle('overlay')}catch(e){if(e.name!=='NotFoundError')throw e;fresh=true}
-        if(fresh){
-            validate(manifest.seed,'server/v1/state.bin.zst')
-            const handle=await base.getFileHandle('state.bin',{create:true})
-            const marker=await base.getFileHandle('state.json',{create:true})
-            const file=await handle.getFile()
-            const hit=file.size===manifest.seed.bytes&&(await (await marker.getFile()).text())===manifest.seed.sha256+':'+file.lastModified
-            seedJob={name:'state.bin',meta:manifest.seed,handle,marker,hit}
-        }
+    if(!saved&&manifest.seed){
+        validate(manifest.seed,'server/v1/state.bin.zst')
+        const handle=await base.getFileHandle('state.bin',{create:true})
+        const marker=await base.getFileHandle('state.json',{create:true})
+        const file=await handle.getFile()
+        const hit=file.size===manifest.seed.bytes&&(await (await marker.getFile()).text())===manifest.seed.sha256+':'+file.lastModified
+        seedJob={name:'state.bin',meta:manifest.seed,handle,marker,hit}
     }
     const missing=[...jobs,seedJob].filter(j=>j&&!j.hit)
     const {quota,usage}=await navigator.storage.estimate()
@@ -77,12 +75,18 @@ async function remote(root){
     }
     const z=needed?await decoder():null
     const src=z?z._malloc(block+65536):0,dst=z?z._malloc(block):0
+    let index=0
     async function download({name,meta,handle,marker,hit}){
-        if(hit){report(name,meta.bytes,meta.bytes,0);return handle.getFile()}
+        if(hit)return handle.getFile()
+        index++
+        report(name,0,meta.bytes,0,index,missing.length)
         for(let attempt=0;;attempt++){
             const writer=await handle.createWritable()
             try{
-                const res=await response(new URL(meta.path,root),{cache:'no-store'})
+                // R2 may still serve the previous object for a reused path.
+                const url=new URL(meta.path,root)
+                if(url.origin!==location.origin)url.searchParams.set('v',meta.sha256)
+                const res=await response(url,{cache:'no-store'})
                 const reader=res.body.getReader()
                 let pending=new Uint8Array(),offset=0,done=0,packed=0
                 try{
@@ -103,7 +107,7 @@ async function remote(root){
                         if(await sha(data)!==hash)throw Error('SHA-256 mismatch')
                         await writer.write(data)
                         done+=raw;packed+=length
-                        report(name,done,meta.bytes,packed)
+                        report(name,done,meta.bytes,packed,index,missing.length)
                     }
                     if(offset!==pending.length||!(await reader.read()).done)throw Error('Excess download data')
                 }finally{await reader.cancel().catch(()=>{})}

@@ -10,11 +10,13 @@ Build and sync the runtime before serving a fresh checkout; see [graphics runtim
 - `game.html?id=<game-id>` + `app.js`: shared game detail/emulator page. Every game has its own stable URL without duplicating the v86 UI.
 - Common emulator controls: save state, load state, insert CD, eject CD, and full screen.
 - Diablo II, KartRider, Road Rash, and Ballance links from the game library enable the COM file-transfer UI automatically with `v8ft=1`.
-- MapleStory uses `game/maplestory.img` as its secondary disk and exposes an account-registration link below the emulator.
+- MapleStory opens [ReMaple](ReMaple.html). The Wasm client and a private Cosmic world run in the browser. Use **Start Game**, sign in with `admin` / `admin` for a new world, then **Save and Stop** before leaving. See [setup and deployment](docs/remaple-local.md).
 
 For site-wide popularity across all visitors, replace the local play-count storage with a backend analytics endpoint while keeping the same sorting interface.
 
-## MapleStory account registration service
+## Legacy remote account registration service
+
+This optional service is independent of ReMaple. Local worlds have their own accounts.
 
 The browser never connects directly to MariaDB. `register.html` posts to the same-origin Node endpoint, which validates the input, applies Cosmic-compatible password hashing, and inserts the account with a parameterized query.
 

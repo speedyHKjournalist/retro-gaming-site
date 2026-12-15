@@ -7,8 +7,11 @@ from pathlib import Path
 root=Path('remaple/local')
 manifest=json.loads((root/'manifest.json').read_text())
 assert len(manifest['wz'])==17
+assert manifest['image']['path']=='server/v1/alpine-x86-64-Cosmic.img.zst'
+assert 'previousImage' not in manifest
 total=0
 if 'seed' in manifest:
+    assert manifest['seed']['path']=='server/v1/state.bin.zst'
     vm = ['libv86.js','v86.wasm','v86-e1000.js','v86-bochs-vga.js','bios/seabios.bin','bios/vgabios.bin']
     hardware = 'remaple/1:x86_64:q35:2047:bochs_vga:e1000:ahci0'
     components = [hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in vm]

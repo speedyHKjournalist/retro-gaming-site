@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <script>
+        if (new URLSearchParams(location.search).get("id") === "maplestory") {
+            location.replace("ReMaple.html");
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Play a preserved classic PC game in your browser with v86.">
     <title>Play — Retro Gaming Site</title>
@@ -183,15 +188,6 @@
                 </section>
             </div>
 
-            <section class="game-account-panel" id="game_account_panel" hidden aria-labelledby="game_account_title">
-                <div>
-                    <p class="section-kicker">Online account</p>
-                    <h2 id="game_account_title">New to MapleStory?</h2>
-                    <p>Create a game account before signing in from the client.</p>
-                </div>
-                <a class="button button-small button-warm" href="register.html">Register account</a>
-            </section>
-
             <section class="game-about">
                 <div>
                     <p class="section-kicker">About this game</p>
@@ -216,6 +212,6 @@
     <script src="file-transfer/v8ft-manager.js?v=v8ft-v1-phase4-20260812"></script>
     <script src="file-transfer/v8ft-ui.js?v=v8ft-v1-phase5-20260813"></script>
     <script src="game-assets.js?v=c7091933fc3314d5400e"></script>
-    <script src="app.js?v=e8b9be549cab61fab6ee"></script>
+    <script src="app.js?v=b0aa7ce490051df70ce4"></script>
 </body>
 </html>

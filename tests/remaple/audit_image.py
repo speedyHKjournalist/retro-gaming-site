@@ -35,6 +35,8 @@ def audit(image):
         config = read('cat /opt/cosmic/config.yaml')
         require('DB_HOST:' in config, 'Cosmic configuration')
         active = '\n'.join(line.split('#')[0] for line in config.splitlines())
+        for key, expected in [('ENABLE_PIN','false'), ('ENABLE_PIC','false'), ('AUTOMATIC_REGISTER','true')]:
+            require(re.findall(rf'(?m)^[ \t]*{key}:[ \t]*(\w+)[ \t]*$', active) == [expected], key)
         for value in re.findall(r'(?<![.\d])(?:\d{1,3}\.){3}\d{1,3}(?![.\d])', active):
             ip = ipaddress.ip_address(value)
             require(ip.is_loopback or ip.is_unspecified or ip in ipaddress.ip_network('192.168.86.0/24'),

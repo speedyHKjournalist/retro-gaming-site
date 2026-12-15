@@ -17,6 +17,17 @@ function header(baseId,size){
     bytes.set(new TextEncoder().encode('ReMaple-1 '+baseId+' '+size))
     return bytes
 }
+// An existing journal must stay on its exact base, even after a release.
+export async function savedBase(){
+    const dir=await world()
+    let file
+    try{file=await (await dir.getFileHandle('overlay')).getFile()}
+    catch(e){if(e.name==='NotFoundError')return null;throw e}
+    const text=await file.slice(0,headerSize).text()
+    const match=/^ReMaple-1 ([a-f0-9]{64}) [0-9]+\0+$/.exec(text)
+    if(text.length!==headerSize||!match)throw Error('Invalid world header. Export a backup before recovery.')
+    return match[1]
+}
 function bounds(offset,len,size){
     if(!len||offset%sector||len%sector||offset<0||offset+len>size)throw Error('Invalid disk range')
 }

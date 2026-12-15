@@ -118,3 +118,48 @@ test('silent login times out, slow login survives and reconnect clears deadline'
     dispose()
     assert.ok(slow.closed)
 })
+
+test('shared status handles empty reads and polling without RPC across the NIC bridge',async()=>{
+    const {remoteNIC,attachNIC}=await import('../../remaple/nic.js')
+    const {adapter,calls}=fixture()
+    const control=new MessageChannel(),client=new MessageChannel()
+    const dispose=attachNIC(adapter,control.port1,()=>{},assert.fail)
+    const close=broker(remoteNIC(control.port2),client.port1)
+    const src=`import {workerData,parentPort} from 'node:worker_threads'
+    import {transport} from '${new URL('../../remaple/network.js',import.meta.url)}'
+    const stats=new Int32Array(new SharedArrayBuffer(16))
+    const rpc=transport(workerData,stats),view=new Uint8Array(4)
+    const call=op=>rpc(op,1,'192.168.86.100',8484,view)
+    call('open')
+    for(let i=0;i<1000;i++){
+        if(call('poll')!==0||call('write')!==0||call('recv')!==-10035)throw Error('initial state')
+    }
+    parentPort.postMessage([...stats])
+    const until=performance.now()+3000
+    while(call('poll')!==5&&performance.now()<until){}
+    const result=[call('peek'),call('recv'),...view,call('write'),call('send'),call('close')]
+    parentPort.postMessage(result)`
+    const worker=new Worker(new URL('data:text/javascript,'+encodeURIComponent(src)),{workerData:client.port2,transferList:[client.port2]})
+    try{
+        await new Promise((resolve,reject)=>{
+            worker.on('error',reject)
+            worker.on('message',async msg=>{
+                try{
+                    if(msg.length===4){
+                        assert.equal(msg[1],1)
+                        assert.equal(msg[2],3000)
+                        for(let i=0;!calls.length&&i<100;i++)await new Promise(r=>setTimeout(r,2))
+                        calls[0].c.emit('connect')
+                        calls[0].c.emit('data',Uint8Array.of(1,2,3,4))
+                    }else{
+                        assert.deepEqual(msg,[4,4,1,2,3,4,1,4,0])
+                        resolve()
+                    }
+                }catch(e){reject(e)}
+            })
+        })
+        for(let i=0;!calls[0].c.closed&&i<100;i++)await new Promise(r=>setTimeout(r,2))
+        assert.deepEqual([...calls[0].c.sent],[1,2,3,4])
+        assert.ok(calls[0].c.closed)
+    }finally{close();dispose();control.port2.close();await worker.terminate()}
+})

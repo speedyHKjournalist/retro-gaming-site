@@ -5,7 +5,7 @@ from pathlib import Path
 parser=argparse.ArgumentParser()
 parser.add_argument('--web',type=Path,default=Path.home()/'Downloads/ReMaple-web/web')
 parser.add_argument('--wz',type=Path,default=Path.home()/'Downloads/wz_files')
-parser.add_argument('--image',type=Path,default=Path('linux/alpine-x86-64-Cosmic-q35.img'))
+parser.add_argument('--image',type=Path,default=Path('linux/alpine-x86-64-Cosmic-public-v2.img'))
 parser.add_argument('--pack',action='store_true')
 parser.add_argument('--seed',type=Path,help='Local admin-only state.bin from an isolated seed builder')
 args=parser.parse_args()
@@ -17,8 +17,12 @@ def replace(s,a,b):
     if s.count(a)!=1: raise ValueError('Unsupported release at '+a)
     return s.replace(a,b)
 
-for name in ('gpu.mjs','tiles.mjs','input.mjs','audio.js','startup.mjs','index.json','v083-startup.js'):
+for name in ('gpu.mjs','input.mjs','audio.js','startup.mjs','index.json','v083-startup.js'):
     shutil.copyfile(web/name,out/name)
+tiles=replace((web/'tiles.mjs').read_text(),
+    'fn edge(a:vec2f,b:vec2f)->f32 {return a.x*b.y-b.x*a.y;}',
+    Path('remaple/edge.wgsl').read_text().rstrip())
+(out/'tiles.mjs').write_text(tiles)
 glue=hashlib.sha256((out/'v083-startup.js').read_bytes()).hexdigest()
 def digest(path):
     with path.open('rb') as src:
@@ -30,18 +34,19 @@ with wasm.open('rb') as src:
 build=dict(glue=glue,wasm=digest(wasm),wasmFrames=hashlib.sha256(frames.encode()).hexdigest())
 (out/'build.json').write_text(json.dumps(build))
 page=(web/'page.js').read_text().split('async function start(){')[0]
-page=replace(page,'async function run() {','export async function run({port,compiled,context,signal}) {')
+page=replace(page,'async function run() {','export async function run({port,compiled,context,signal,metrics,frame}) {')
 page=replace(page,'new URLSearchParams(location.search)','new URLSearchParams("online")')
 page=replace(page,'new AudioContext({sampleRate:48000})','context')
 page=replace(page,"'/audio.js'","new URL('./audio.js',import.meta.url)")
 page=replace(page,"new Worker('/worker.js')","new Worker(new URL('./worker.js',import.meta.url))")
 page=replace(page,'worker.onerror=e=>','signal.addEventListener("abort",()=>reject(Error("Stopped")),{once:true})\n                worker.onerror=e=>')
-page=replace(page,"files:[...document.querySelector('#files').files],auto,online})","files:[],auto,online,port,compiled},[port])")
+page=replace(page,"files:[...document.querySelector('#files').files],auto,online})","files:[],auto,online,port,compiled,metrics},[port])")
 page=replace(page,'if(!auto) await audio.resume()',"""if(!auto){
             audio.resume()
             const wake=()=>audio.resume()
             if(audio.state!=='running')document.addEventListener('pointerdown',wake,{once:true,signal})
         }""")
+page=replace(page,'frames++','frames++;frame()')
 page=replace(page,'button.disabled=false','button.disabled=true')
 page=page.replace('WSS endpoint','TCP endpoint')
 page=replace(page,"document.querySelector('#diagnose').checked","false")
@@ -50,7 +55,7 @@ page=replace(page,"status.textContent+=line+'\\n'","status.textContent=(status.t
 (out/'page.js').write_text(page)
 worker=(web/'worker.js').read_text()
 worker=replace(worker,"await (await fetch('/endpoints.json')).json()", """[8484,7575,7576,7577].map((port,i)=>({host:'192.168.86.100',port,route:i?'channel/'+i:'login'}))""")
-worker=replace(worker,"(await import('/network.mjs')).transport(endpoints)","(await import('../network.js')).transport(data.port)")
+worker=replace(worker,"(await import('/network.mjs')).transport(endpoints)","(await import('../network.js')).transport(data.port,data.metrics)")
 worker=replace(worker,'({transport,inputs:',"""({transport,instantiateWasm(imports,receive){
                 const instance=new WebAssembly.Instance(data.compiled,imports)
                 receive(instance,data.compiled)

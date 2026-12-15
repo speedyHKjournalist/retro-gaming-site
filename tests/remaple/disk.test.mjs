@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {openDisk,restore} from '../../remaple/disk.js'
+import {openDisk,restore,savedBase} from '../../remaple/disk.js'
 import {exclusive} from '../../remaple/storage.js'
 
 const files=new Map()
@@ -144,4 +144,15 @@ test('failed snapshot does not commit a marker or discard the journal',async()=>
         assert.equal(await resume(base,null,()=>{}),null)
         assert.equal(read(disk)[1],4)
     }finally{disk.close()}
+})
+
+test('identify the base of an existing world before downloading',async()=>{
+    files.clear()
+    assert.equal(await savedBase(),null)
+    const id='a'.repeat(64)
+    const disk=await openDisk(image,id)
+    disk.close()
+    assert.equal(await savedBase(),id)
+    files.get('overlay').bytes[0]=0
+    await assert.rejects(savedBase(),/Invalid world header/)
 })

@@ -1,6 +1,5 @@
 """Prepare a separate local-only Cosmic distribution image. Never edit the input."""
 import os
-import secrets
 import shutil
 import subprocess
 import tempfile
@@ -9,21 +8,15 @@ from pathlib import Path
 from migrate import guest
 
 src = Path('linux/alpine-x86-64-Cosmic-q35.img')
-dest = Path('linux/alpine-x86-64-Cosmic-public.img')
-credentials = Path('linux/public-admin.private')
-if dest.exists() or credentials.exists():
-    raise FileExistsError('Move the prior candidate and local login record before rebuilding')
+dest = Path('linux/alpine-x86-64-Cosmic-public-v2.img')
+if dest.exists():
+    raise FileExistsError('Move the prior candidate before rebuilding')
 
 
 def tool(name):
     return shutil.which(name) or '/opt/homebrew/opt/e2fsprogs/sbin/' + name
 
 
-# All three values are disposable. A downloadable, locally controlled VM can
-# never protect privileged access. Do not reuse these values for other services.
-password = secrets.token_hex(6)
-pin = str(secrets.randbelow(9000) + 1000)
-pic = str(secrets.randbelow(900000) + 100000)
 with tempfile.TemporaryDirectory(dir=src.parent) as tmp:
     work = Path(tmp)
     disk = work / 'guest.img'
@@ -37,7 +30,12 @@ with tempfile.TemporaryDirectory(dir=src.parent) as tmp:
         """test "$(mariadb -BN cosmic -e 'select count(*) from accounts')" = 1""",
         """test "$(mariadb -BN cosmic -e 'select count(*) from characters')" = 1""",
         """test "$(mariadb -BN cosmic -e "select count(*) from characters c join accounts a on c.accountid=a.id where c.level=1 and c.gm=6 and c.job=0 and a.ip is null and a.email is null and a.macs is null and coalesce(a.hwid,'')=''")" = 1""",
-        f"""mariadb cosmic -e "update accounts set password=sha1('{password}'),pin='{pin}',pic='{pic}'" """,
+        # Disposable account for an isolated, per-browser VM only.
+        "sed -i -E 's/^( +ENABLE_PI[NC]: *)true/\\1false/' /opt/cosmic/config.yaml",
+        "grep -Eq '^ +ENABLE_PIN: *false' /opt/cosmic/config.yaml",
+        "grep -Eq '^ +ENABLE_PIC: *false' /opt/cosmic/config.yaml",
+        "grep -Eq '^ +AUTOMATIC_REGISTER: *true' /opt/cosmic/config.yaml",
+        """mariadb cosmic -e "update accounts set password=sha1('admin'),pin='',pic=''" """,
         'mariadb-dump --hex-blob cosmic >/tmp/initial.sql',
         'rc-service mariadb stop',
         'mv /var/lib/mysql /var/lib/old-mysql',
@@ -68,5 +66,3 @@ with tempfile.TemporaryDirectory(dir=src.parent) as tmp:
         f.truncate(src.stat().st_size)
     os.link(result, dest)
     print(dest)
-    with os.fdopen(os.open(credentials, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w') as f:
-        f.write(f'{password}\n{pin}\n{pic}\n')

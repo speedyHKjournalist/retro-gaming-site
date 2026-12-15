@@ -4,7 +4,10 @@ const $=id=>document.getElementById(id)
 const phase=text=>{$('phase').textContent=text}
 const mb=n=>(n/1048576).toFixed(1)+' MiB'
 const localTest=['localhost','127.0.0.1'].includes(location.hostname)
-if(localTest)$('source').add(new Option('Local R2 rehearsal','fixture'))
+const builder=localTest&&location.search==='?seed'
+const debug=builder||new URLSearchParams(location.search).get('debug')==='1'
+$('source').hidden=!debug
+if(debug&&localTest)$('source').add(new Option('Local R2 rehearsal','fixture'))
 $('source').onchange=()=>{
     $('local').hidden=!['local','server'].includes($('source').value)
     $('wz').hidden=$('source').value==='server'
@@ -13,6 +16,24 @@ $('source').onchange=()=>{
 function busy(value){
     for(const id of ['source','start','disk','seed','files','backup','restore','remove','clearCache','exportSeed'])$(id).disabled=value
 }
+const canvas=document.querySelector('canvas')
+const display=$('display')
+$('fullscreen').hidden=!document.fullscreenEnabled
+$('fullscreen').onclick=async()=>{
+    try{await display.requestFullscreen();canvas.focus()}
+    catch(e){phase('Fullscreen unavailable. '+e.message)}
+}
+document.addEventListener('fullscreenchange',()=>canvas.focus())
+function playCount(increment=0){
+    try{
+        const key='retro-gaming-site:play-counts:v1'
+        const counts=JSON.parse(localStorage.getItem(key)||'{}')
+        counts.maplestory=(Number(counts.maplestory)||0)+increment
+        $('play_count').textContent=counts.maplestory
+        if(increment)localStorage.setItem(key,JSON.stringify(counts))
+    }catch{}
+}
+playCount()
 const worker=()=>new Worker(new URL('./loader.js',import.meta.url),{type:'module'})
 async function session(context){
     const start=performance.now(),mode=$('source').value
@@ -23,10 +44,13 @@ async function session(context){
         box.scrollTop=box.scrollHeight
     }
     $('log').textContent=$('status').textContent=$('transfer').textContent=''
-    $('progress').removeAttribute('value')
+    $('progress').value=0
     const loader=worker(),server=new Worker(new URL('./server.js',import.meta.url))
     const controller=new AbortController()
-    document.querySelector('canvas').addEventListener('playing',()=>{
+    let counted=false
+    canvas.addEventListener('playing',()=>{
+        if(!counted){playCount(1);counted=true}
+        $('fullscreen').disabled=false
         phase('Local world online · '+elapsed())
     },{signal:controller.signal})
     const {promise,resolve,reject}=Promise.withResolvers()
@@ -37,10 +61,12 @@ async function session(context){
         $('run').hidden=true
         phase('Starting ReMaple · '+elapsed())
         try{
-            await play(server,compiled,context,controller.signal)
+            await play(server,compiled,context,controller.signal,log)
             if(!stopping)phase('Game closed. The server is still running.')
         }catch(e){if(!stopping){phase(e.message);log(e.message)}}
         finally{
+            $('fullscreen').disabled=true
+            if(document.fullscreenElement===display)document.exitFullscreen().catch(()=>{})
             server.postMessage({disconnect:true})
             playing=false
             $('run').hidden=stopping
@@ -59,7 +85,7 @@ async function session(context){
         $('stop').disabled=true
         phase(ready?'Saving local snapshot…':'Shutting down the local world…')
         if(!booted)return resolve('Stopped.')
-        server.postMessage({stop:true,seed:localTest&&mode==='server'&&location.search==='?seed',cold:!!loadFailure})
+        server.postMessage({stop:true,seed:builder&&mode==='server',cold:!!loadFailure})
         timeout=setTimeout(()=>reject(Error('Shutdown timed out. Check the save before continuing.')),240000)
     }
     $('stop').disabled=false
@@ -84,9 +110,10 @@ async function session(context){
             loader.postMessage({accept:confirm('Download '+mb(data.confirm)+' and store '+mb(data.needed)+' locally?')})
         }
         if(data.progress){
-            const {name,done,total,packed}=data.progress
+            const {name,done,total,packed,index,count}=data.progress
             totals.set(name,packed||0)
-            $('transfer').textContent=name+' · '+mb(done)+' / '+mb(total)+' · downloaded '+mb([...totals.values()].reduce((a,b)=>a+b,0))
+            const prefix=count?index+'/'+count+' · ':''
+            $('transfer').textContent=prefix+name+' · '+mb(done)+' / '+mb(total)+' · downloaded '+mb([...totals.values()].reduce((a,b)=>a+b,0))
             $('progress').value=done/total
         }
         if(data.image){
@@ -97,6 +124,7 @@ async function session(context){
             if(mode==='server')loader.terminate()
         }
         if(data.compiled){
+            $('progress').value=1
             compiled=data.compiled
             loader.terminate()
             log('WZ ready · Wasm compiled')
@@ -119,7 +147,7 @@ async function session(context){
         }
         if(data.ready){
             ready=true
-            $('progress').value=1
+            if(mode==='server')$('progress').value=1
             phase('All four ports ready · '+elapsed())
             log('All four ports ready in '+Math.round((performance.now()-vmStart)/1000)+'s from VM launch')
             launch()
@@ -225,7 +253,6 @@ $('copy').onclick=async()=>{
     }catch{$('copy').textContent='Clipboard unavailable'}
 }
 
-const builder=localTest&&location.search==='?seed'
 if(builder){
     $('source').value='server'
     $('source').onchange()

@@ -1,0 +1,42 @@
+.game-layout { max-width: 920px; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.control-bar { padding: 14px; }
+button, select, input { color: inherit; max-width: 100%; font: inherit; }
+button, select {
+    padding: 10px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface-3);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: default; }
+button:enabled:hover, select:hover { border-color: var(--acid); }
+#fullscreen { margin-left: auto; }
+#start, #run { background: var(--acid); color: var(--acid-ink); }
+#start:hover, #run:hover { background: var(--ink); }
+#remove { color: var(--warm); }
+.info, details, dialog {
+    padding: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+}
+details, dialog { margin-top: 14px; border-radius: 6px; border: 1px solid var(--line); }
+dialog { max-width: min(480px,90%); margin: auto; }
+summary { cursor: pointer; font-weight: 700; }
+summary:hover, #metrics { color: var(--acid); }
+details[open] summary { margin-bottom: 12px; }
+.hint, details p, label, pre { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.hint strong { color: var(--ink); }
+label, label input { display: block; margin: 8px 0; }
+pre, .info { overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; max-height: 16rem; overflow: auto; }
+#phase { margin: 0; }
+#transfer, #metrics { font: 13px/1.6 monospace; }
+progress { width: 100%; accent-color: var(--acid); }
+#display { display: grid; place-items: center; background: black; }
+canvas { display: none; width: min(100%,800px); height: auto; outline: 0; }
+#display:fullscreen canvas { width: min(100vw, 133.3333vh); aspect-ratio: 4/3; }

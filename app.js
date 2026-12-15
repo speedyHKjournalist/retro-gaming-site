@@ -229,15 +229,6 @@ const GAMES = {
         size: 4294967296,
         stateurl: R2_URL_2 + '/windows98/states/windows98_audio_vga_2d_multidisk_residentevil2.bin.zst',
     },
-    'maplestory': {
-        name: 'MapleStory v83',
-        memorySize: 1024 * 1024 * 1024,
-        systemDisk: '/windowsxp/windowsxpmultidisk/windowsxp_multidisk_C_2G.img.zst',
-        systemDiskSize: 2147483648,
-        disk: R2_URL_2 + '/game/maplestory/maplestory.img.zst',
-        size: 2202009600,
-        stateurl: R2_URL_2 + '/windowsxp/states/windowsxp_audio_vga_2d_multidisk_maplestory.bin.zst',
-    },
     'warcraft3': {
         name: 'Warcraft III',
         memorySize: 1024 * 1024 * 1024,
@@ -271,7 +262,7 @@ const GAME_PAGE_META = {
     age_of_empires_2: ["1999", "Strategy"], civilization_2: ["1996", "Strategy"], simcity_3000: ["1999", "Simulation"],
     need_for_speed_3: ["1998", "Racing"], roadrash: ["1996", "Racing"], ballance: ["2004", "Puzzle"],
     beachhead2002: ["2002", "Shooter"], dino_crisis: ["2000", "Survival"], resident_evil_2: ["1999", "Survival"],
-    maplestory: ["2003", "MMORPG"], warcraft3: ["2002", "Strategy"], kartrider: ["2004", "Racing"]
+    warcraft3: ["2002", "Strategy"], kartrider: ["2004", "Racing"]
 };
 const COVER_PALETTES = [
     ["#2c351b", "#a4cf54"], ["#321c1b", "#d3614f"], ["#172f35", "#55abc2"], ["#312541", "#9c70d2"],
@@ -309,8 +300,6 @@ function populateGamePage(gameId, game) {
     document.getElementById("play_count").textContent = count;
     document.getElementById("about_title").textContent = `${game.name}, preserved.`;
     document.getElementById("game_description").textContent = `${game.name} is preserved in a ready-to-play ${platform} environment. The complete system runs locally in your browser through v86 and WebAssembly, with downloadable emulator states so you can return to your session later.`;
-    const accountPanel = document.getElementById("game_account_panel");
-    if (accountPanel) accountPanel.hidden = gameId !== "maplestory";
     const cover = document.getElementById("mini_cover");
     cover.setAttribute("style", gameCoverStyle(gameId));
     const coverPath = GAME_COVERS[gameId];
@@ -379,43 +368,6 @@ function v86RuntimeUrl(file) {
     const script = document.querySelector('script[src^="libv86.js"]');
     const revision = script ? new URL(script.src, window.location.href).searchParams.get("v") : null;
     return revision ? file + "?v=" + revision : file;
-}
-
-function waitForGuest(milliseconds) {
-    return new Promise(function(resolve) {
-        setTimeout(resolve, milliseconds);
-    });
-}
-
-async function refreshMapleStoryNetwork(activeEmulator) {
-    try {
-        await waitForGuest(4000);
-        if (emulator !== activeEmulator) return;
-
-        await activeEmulator.keyboard_send_scancodes([
-            0xE0, 0x5B,
-            0x13, 0x93,
-            0xE0, 0xDB,
-        ], 50);
-        await waitForGuest(800);
-        if (emulator !== activeEmulator) return;
-
-        await activeEmulator.keyboard_send_text("cmd", 50);
-        await activeEmulator.keyboard_send_keys([13]);
-        await waitForGuest(1500);
-        if (emulator !== activeEmulator) return;
-
-        await activeEmulator.keyboard_send_text("ipconfig /release", 35);
-        await activeEmulator.keyboard_send_keys([13]);
-        await waitForGuest(2500);
-        if (emulator !== activeEmulator) return;
-
-        await activeEmulator.keyboard_send_text("ipconfig /renew", 35);
-        await activeEmulator.keyboard_send_keys([13]);
-        console.info("MapleStory guest network refresh commands sent");
-    } catch (error) {
-        console.error("Failed to refresh MapleStory guest network:", error);
-    }
 }
 
 async function startEmulator9xMultiDisk(gameId) {
@@ -503,9 +455,6 @@ function attachEmulatorListeners(emulator, gameId) {
         // (the graphics proxy, for diagnostics)
         v86gl = emulator.graphics_proxy;
         window.v86gl = v86gl;
-        if (gameId === "maplestory") {
-            refreshMapleStoryNetwork(emulator);
-        }
     });
 
     emulator.add_listener("download-progress", function(e) {
@@ -564,6 +513,7 @@ function launchGameMultiDisk(gameId) {
 // Initialize on page load
 window.onload = function() {
     const gameId = new URLSearchParams(window.location.search).get("id");
+    if (gameId === "maplestory") return location.replace("ReMaple.html");
     const selectedGame = GAMES[gameId];
     if (!selectedGame) {
         document.getElementById("game_title").textContent = "Game not found";
