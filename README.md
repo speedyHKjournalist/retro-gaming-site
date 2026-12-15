@@ -14,33 +14,12 @@ Build and sync the runtime before serving a fresh checkout; see [graphics runtim
 
 For site-wide popularity across all visitors, replace the local play-count storage with a backend analytics endpoint while keeping the same sorting interface.
 
-## Legacy remote account registration service
+## Tests
 
-This optional service is independent of ReMaple. Local worlds have their own accounts.
-
-The optional Node endpoint `POST /api/maplestory/accounts` validates input, hashes passwords and inserts accounts into MariaDB. The site no longer includes a registration form.
-
-1. Create a dedicated MariaDB user restricted to the web server host. It only needs `INSERT` on `cosmic.accounts`; do not use the MariaDB root account.
-2. Copy `.env.example` to `.env` and set `COSMIC_DB_USER`, `COSMIC_DB_PASSWORD`, and the public HTTPS origin.
-3. Install dependencies with `npm install`.
-4. Start the site and registration endpoint together with `npm start`.
-
-Example least-privilege database setup, replacing both placeholders:
-
-```sql
-CREATE USER 'retro_registration'@'<web-server-ip>' IDENTIFIED BY '<long-random-password>';
-GRANT INSERT ON cosmic.accounts TO 'retro_registration'@'<web-server-ip>';
-FLUSH PRIVILEGES;
-```
-
-Cosmic currently defaults to bcrypt password migration. The service therefore uses bcrypt cost 12 by default, matching Cosmic's registration code. If the deployed server has `BCRYPT_MIGRATION: false`, set `COSMIC_PASSWORD_ALGORITHM=sha512` before registering accounts.
-
-MariaDB must not be exposed to arbitrary internet clients. Firewall port 3306 so only the web server can reach it, and serve the registration form over HTTPS.
-
-Run the Node regression suite with:
+Run the site and ReMaple tests from the repository root.
 
 ```sh
-npm test
+node --test tests/*.test.js tests/remaple/*.test.mjs
 ```
 
 Games:

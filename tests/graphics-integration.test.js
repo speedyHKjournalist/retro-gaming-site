@@ -41,11 +41,11 @@ test("rapid launches wait for the previous canvas/device teardown", async () => 
         return new Promise(resolve => { release = resolve; });
     };
     context.launchGameMultiDisk("warcraft3");
-    context.launchGameMultiDisk("maplestory");
+    context.launchGameMultiDisk("kartrider");
     await new Promise(setImmediate);
     assert.deepEqual(started, ["warcraft3"]);
     release();
     await new Promise(setImmediate);
-    assert.deepEqual(started, ["warcraft3", "maplestory"]);
+    assert.deepEqual(started, ["warcraft3", "kartrider"]);
     release();
 });
