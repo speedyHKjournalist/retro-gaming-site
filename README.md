@@ -18,7 +18,7 @@ For site-wide popularity across all visitors, replace the local play-count stora
 
 This optional service is independent of ReMaple. Local worlds have their own accounts.
 
-The browser never connects directly to MariaDB. `register.html` posts to the same-origin Node endpoint, which validates the input, applies Cosmic-compatible password hashing, and inserts the account with a parameterized query.
+The optional Node endpoint `POST /api/maplestory/accounts` validates input, hashes passwords and inserts accounts into MariaDB. The site no longer includes a registration form.
 
 1. Create a dedicated MariaDB user restricted to the web server host. It only needs `INSERT` on `cosmic.accounts`; do not use the MariaDB root account.
 2. Copy `.env.example` to `.env` and set `COSMIC_DB_USER`, `COSMIC_DB_PASSWORD`, and the public HTTPS origin.
