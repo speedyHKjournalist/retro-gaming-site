@@ -12,3 +12,11 @@ game/
 windows98/
 windows2000/
 windowsxp/
+
+/remaple/client/
+/remaple/local/
+/tests/remaple/__pycache__/
+
+/linux/*.private
+*.rmsave
+/remaple/__pycache__/

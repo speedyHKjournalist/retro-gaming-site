@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReMaple · Local world</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1822;color:#edf6ff;font:16px/1.55 system-ui,sans-serif}
+main{width:min(848px,100%);margin:5vh auto;padding:0 24px}
+header,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+h1{font-size:2.2rem;margin:0;letter-spacing:-1px}header span,summary{color:#8bd8c1}
+section,details{margin:16px 0;padding:18px;background:#162736;border:1px solid #31475a;border-radius:12px}
+select,input,button{font:inherit;max-width:100%;color:inherit}select,button{padding:8px 15px;background:#253e52;border:0;border-radius:7px}
+button,summary,select{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#start,#run{background:#81e0be;color:#102d26;font-weight:650}
+p,label{display:block;color:#bdd0dd;margin:.7em 0}label input{display:block;margin-top:5px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#aecadd;max-height:16rem;overflow:auto;font-size:13px}
+progress{width:100%;accent-color:#81e0be}canvas{display:none;width:100%;outline:0}
+#remove{color:#ffb6aa}dialog{max-width:min(480px,90%);border:none;border-radius:12px}
+</style>
+<main>
+<header><h1>ReMaple</h1><span>GMS v083 · Local world</span></header>
+<section>
+<div class="row">
+<select id="source" aria-label="Resource source">
+<option value="local">Local files</option>
+<option value="server">Server check only</option>
+<option value="r2">Download from R2</option>
+</select>
+<button id="start">Start</button><button id="run" hidden>Retry game</button><button id="stop" disabled>Save and stop</button><button hidden id="exportSeed">Export starter snapshot</button>
+</div>
+<div id="local">
+<label>Alpine + Cosmic disk image<input id="disk" type="file" accept=".img"></label>
+<label>Optional starter snapshot · new worlds only<input id="seed" type="file" accept=".bin"></label>
+<label id="wz">17 WZ files · leave empty to reuse cached files<input id="files" type="file" accept=".wz" multiple></label>
+</div>
+<p id="phase" role="status">Choose an image to start your local server.</p>
+<progress id="progress" value="0"></progress>
+<div id="transfer"></div>
+</section>
+<canvas width="800" height="600" tabindex="0"></canvas>
+<details><summary>World saves</summary>
+<p>Progress lives in this browser. Stop the server and export a backup before clearing site data or changing the base image.</p>
+<div class="row"><button id="backup">Export</button><button id="restore">Import</button><button id="clearCache">Clear cached downloads</button><button id="remove">Delete world</button></div>
+<input id="save" type="file" hidden accept=".rmsave">
+</details>
+<details><summary>Startup logs</summary><button id="copy">Copy diagnostics</button><pre id="log"></pre><pre id="status"></pre></details>
+<dialog><h2></h2><p></p><form method="dialog"><button value="6">Retry</button> <button value="7">Close</button></form></dialog>
+</main>
+<script type="module" src="./remaple/main.js"></script>
+</html>
