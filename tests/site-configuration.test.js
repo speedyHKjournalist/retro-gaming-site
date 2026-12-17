@@ -88,9 +88,28 @@ function launch(id) {
 }
 
 test("BF2 opens the same static client from the card and legacy link", function() {
-    const url = "https://retrogamingsiteresource2.dpdns.org/game/bf2/index.html";
+    const url = "ReBF2.html";
     assert.deepEqual(launch("bf2"), {card:url, legacy:url, count:1, total:2});
     assert.ok(fs.statSync(path.join(ROOT,"images/bf2.png")).size);
     assert.equal(launch("diablo_2").card, "game.html?id=diablo_2&v8ft=1");
     assert.equal(launch("diablo_2").legacy, undefined);
+});
+
+test("BF2 runs from a scoped local entry and loads its large binaries from R2", function() {
+    const html = read("ReBF2.html");
+    assert.match(html, /data-library/);
+    assert.match(html, /<progress id="engine"/);
+    assert.match(html, /<progress id="assets"/);
+    assert.doesNotMatch(html, /<iframe|http-equiv="refresh"/);
+    const loader = "ReBF2/client/loader.mjs";
+    assert.ok(html.includes('src="./' + loader + '"'));
+    for (const [,file] of html.matchAll(/(?:href|src)="\.\/([^"]+)"/g)) {
+        if (file !== loader) assert.ok(fs.statSync(path.join(ROOT,file)).isFile(), file);
+    }
+    assert.ok(read(".gitignore").includes("/ReBF2/client/"));
+    assert.match(read("ReBF2/prepare.py"), /retrogamingsiteresource2\.dpdns\.org\/game\/bf2\/client\//);
+    if (fs.existsSync(path.join(ROOT,loader))) {
+        assert.ok(read(loader).includes('scope:"./ReBF2"'));
+        assert.ok(fs.existsSync(path.join(ROOT,"ReBF2-isolate.js")));
+    }
 });

@@ -11,8 +11,13 @@ Build and sync the runtime before serving a fresh checkout; see [graphics runtim
 - Common emulator controls: save state, load state, insert CD, eject CD, and full screen.
 - Diablo II, KartRider, Road Rash, and Ballance links from the game library enable the COM file-transfer UI automatically with `v8ft=1`.
 - MapleStory opens [ReMaple](ReMaple.html). The Wasm client and a private Cosmic world run in the browser. Use **Start Game**, sign in with `admin` / `admin` for a new world, then **Save and Stop** before leaving. See [setup and deployment](docs/remaple-local.md).
+- Battlefield 2 opens [ReBF2](ReBF2.html) and streams Wasm and game assets from R2.
 
 For site-wide popularity across all visitors, replace the local play-count storage with a backend analytics endpoint while keeping the same sorting interface.
+
+## Prepare ReBF2
+
+Run `node tools/r2/export.mjs` in the sibling `Battlefield2_Recompile` checkout with a matching web build and asset manifest. Then run `python3 ReBF2/prepare.py` here with esbuild on PATH or pass `--esbuild /absolute/path/to/esbuild`. The script generates the ignored client and isolation worker and creates `build/ReBF2-site.zip`. Extract it at the HTTPS site root. It includes the shared library pages, scripts and styles.
 
 ## Tests
 

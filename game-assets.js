@@ -32,10 +32,10 @@ window.RETRO_GAME_COVERS = Object.freeze({
 // Dedicated clients bypass the v86 detail page. Only map known library IDs.
 window.RETRO_GAME_ENTRIES = new Map([
     ["maplestory", "ReMaple.html"],
-    ["bf2", "https://retrogamingsiteresource2.dpdns.org/game/bf2/index.html"]
+    ["bf2", "ReBF2.html"]
 ]);
 
-// A cross-origin client cannot increment the library's local play count.
+// The standalone BF2 entry bypasses the regular game detail page.
 window.recordBF2Launch = function() {
     const key = "retro-gaming-site:play-counts:v1";
     try {

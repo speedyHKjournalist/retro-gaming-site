@@ -20,3 +20,8 @@ windowsxp/
 /linux/*.private
 *.rmsave
 /remaple/__pycache__/
+
+# Staged browser modules and deployment archive (ReBF2/prepare.py).
+/ReBF2/client/
+/ReBF2-isolate.js
+/build/ReBF2-site.zip
