@@ -513,7 +513,8 @@ function launchGameMultiDisk(gameId) {
 // Initialize on page load
 window.onload = function() {
     const gameId = new URLSearchParams(window.location.search).get("id");
-    if (gameId === "maplestory") return location.replace("ReMaple.html");
+    // game.html already started navigation before loading emulator scripts.
+    if (window.RETRO_GAME_ENTRIES.has(gameId)) return;
     const selectedGame = GAMES[gameId];
     if (!selectedGame) {
         document.getElementById("game_title").textContent = "Game not found";

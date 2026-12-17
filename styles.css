@@ -401,6 +401,15 @@ input:focus-visible {
     object-position: center;
 }
 
+/* Preserve landscape artwork inside the portrait library grid. */
+.game-cover.landscape {
+    background: linear-gradient(#f6f6f6 50%, #000 50%);
+}
+
+.landscape .cover-image {
+    object-fit: contain;
+}
+
 .game-cover::before,
 .mini-cover::before {
     position: absolute;

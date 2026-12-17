@@ -24,6 +24,7 @@ const GAMES_LIBRARY = {
     beachhead2002: ["Beachhead 2002", "2002", "Shooter", "Windows XP"],
     dino_crisis: ["Dino Crisis", "2000", "Survival", "Windows 98"],
     resident_evil_2: ["Resident Evil 2", "1999", "Survival", "Windows 98"],
+    bf2: ["Battlefield 2", "2005", "Shooter", "ReBF2 Wasm"],
     maplestory: ["MapleStory v83", "2003", "MMORPG", "ReMaple Wasm"],
     warcraft3: ["Warcraft III", "2002", "Strategy", "Windows XP"],
     kartrider: ["KartRider", "2004", "Racing", "Windows XP"]
@@ -69,7 +70,10 @@ function createGameCard(gameId, data, count) {
         gameId === "roadrash" || gameId === "ballance" || gameId === "beachhead2002") {
         query.set("v8ft", "1");
     }
-    link.href = gameId === "maplestory" ? "ReMaple.html" : `game.html?${query.toString()}`;
+    link.href = window.RETRO_GAME_ENTRIES.get(gameId) || `game.html?${query.toString()}`;
+    if (gameId === "bf2") link.addEventListener("click", function(event) {
+        if (!event.defaultPrevented) window.recordBF2Launch();
+    });
     link.setAttribute("aria-label", `Play ${name}`);
     link.innerHTML = `
         <div class="game-cover${coverPath ? " has-image" : ""}" style="${coverStyle(gameId)}">
@@ -81,6 +85,7 @@ function createGameCard(gameId, data, count) {
             <h3></h3>
             <div class="card-meta"><span>${year} · ${genre}</span><span class="card-play">${count ? `${count} play${count === 1 ? "" : "s"}` : "New"}</span></div>
         </div>`;
+    if (gameId === "bf2") link.querySelector(".game-cover").classList.add("landscape");
     link.querySelector("h3").textContent = name;
     card.appendChild(link);
     return card;
@@ -107,4 +112,8 @@ document.addEventListener("DOMContentLoaded", function() {
     renderLibrary("");
     const search = document.getElementById("game_search");
     search.addEventListener("input", function() { renderLibrary(search.value); });
+});
+
+window.addEventListener("pageshow", function(event) {
+    if (event.persisted) renderLibrary(document.getElementById("game_search").value);
 });
