@@ -17,7 +17,7 @@ For site-wide popularity across all visitors, replace the local play-count stora
 
 ## Prepare ReBF2
 
-Run `node tools/r2/export.mjs` in the sibling `Battlefield2_Recompile` checkout with a matching web build and asset manifest. Then run `python3 ReBF2/prepare.py` here with esbuild on PATH or pass `--esbuild /absolute/path/to/esbuild`. The script generates the ignored client and isolation worker and creates `build/ReBF2-site.zip`. Extract it at the HTTPS site root. It includes the shared library pages, scripts and styles.
+Run `node tools/r2/export.mjs` in the sibling `Battlefield2_Recompile` checkout with a matching web build and asset manifest. Then run `python3 ReBF2/prepare.py` here with esbuild on PATH or pass `--esbuild /absolute/path/to/esbuild`. The script generates the ignored client and isolation worker and creates `build/ReBF2-site.zip`. The archive contains only ReBF2 files and its cover. Run the matching R2 upload script in the sibling checkout with `stage`, then `publish` after verification. The client uses versioned Wasm and the v2 manifest at `https://resource2.19930724.xyz/game/battlefield2/client/`. Extract the archive at the HTTPS site root, replacing `ReBF2.html` last.
 
 ## Tests
 

@@ -107,8 +107,13 @@ test("BF2 runs from a scoped local entry and loads its large binaries from R2", 
         if (file !== loader) assert.ok(fs.statSync(path.join(ROOT,file)).isFile(), file);
     }
     assert.ok(read(".gitignore").includes("/ReBF2/client/"));
-    assert.match(read("ReBF2/prepare.py"), /retrogamingsiteresource2\.dpdns\.org\/game\/bf2\/client\//);
+    assert.match(read("ReBF2/prepare.py"), /resource2\.19930724\.xyz\/game\/battlefield2\/client\//);
+    assert.ok(html.includes('href="https://resource2.19930724.xyz"'));
     if (fs.existsSync(path.join(ROOT,loader))) {
+        const io = read("ReBF2/client/io.mjs");
+        assert.ok(io.includes('https://resource2.19930724.xyz/game/battlefield2/client/'));
+        assert.ok(io.includes('pack-v2.json'));
+        assert.ok(io.includes('bf2-assets-v2'));
         assert.ok(read(loader).includes('scope:"./ReBF2"'));
         assert.ok(fs.existsSync(path.join(ROOT,"ReBF2-isolate.js")));
     }
