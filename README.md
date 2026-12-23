@@ -44,3 +44,5 @@ Civilization II
 CounterStrike 1.5
 MapleStory v83
 Warcraft III
+
+After a ReBF2 deployment, run `python3 ReBF2/verify.py` with curl available. It checks the public entry, follows the release ZIP's versioned module URLs and compares two reads of each file with the local archive. If the entire package already matches, leave the VPS files in place. For a rollback, rebuild the previously verified revision with its matching web export, check R2 compatibility, install the modules before the entry and rerun verification. The Worker and desktop package have separate [release steps](https://github.com/MapleRecompile/ReBF2/blob/main/docs/lan-release.md).
