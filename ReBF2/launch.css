@@ -91,3 +91,10 @@ kbd { font:12px var(--mono); border:1px solid #eee9dc38; padding:2px 6px; border
     .brand { gap:8px; font-size:14px }
     .donate { padding:9px 15px }
 }
+
+#joinStatus:not(:empty) {
+    position: fixed; left: 1vw; bottom: 8vh; max-width: 96vw;
+    padding: 8px 12px; border-left: 3px solid #ffcb3c;
+    background: #101010e6; color: white; font: 13px/1.5 system-ui,sans-serif;
+    pointer-events: none; white-space: pre-wrap; overflow-wrap: anywhere;
+}

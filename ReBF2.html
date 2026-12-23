@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://resource2.19930724.xyz" crossorigin>
     <link rel="modulepreload" href="./ReBF2/client/loader.mjs">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./ReBF2/launch.css">
+    <link rel="stylesheet" href="./ReBF2/launch.css?v=2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" crossorigin="anonymous" media="print" onload="this.media='all'">
 </head>
 <body>
@@ -47,6 +47,7 @@
         </footer>
     </div>
     <div id="out" role="alert"></div><div id="shaderStatus"></div>
+    <div id="joinStatus"></div>
     <script>
         const retryButton=document.getElementById('retry')
         retryButton.onclick=()=>location.reload()
