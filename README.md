@@ -17,7 +17,7 @@ For site-wide popularity across all visitors, replace the local play-count stora
 
 ## Prepare ReBF2
 
-Run `node tools/r2/export.mjs` in the sibling `Battlefield2_Recompile` checkout with a matching web build and asset manifest. Then run `python3 ReBF2/prepare.py` here with esbuild on PATH or pass `--esbuild /absolute/path/to/esbuild`. The script generates the ignored client and isolation worker and creates `build/ReBF2-site.zip`. The archive contains only ReBF2 files and its cover. Run the matching R2 upload script in the sibling checkout with `stage`, then `publish` after verification. The client uses versioned Wasm and the v2 manifest at `https://resource2.19930724.xyz/game/battlefield2/client/`. Extract the archive at the HTTPS site root, replacing `ReBF2.html` last.
+Run `node tools/r2/export.mjs` in the sibling `Battlefield2_Recompile` checkout with a matching web build and asset manifest. Then run `python3 ReBF2/prepare.py` here with esbuild on PATH or pass `--esbuild /absolute/path/to/esbuild`. The script generates the ignored client and isolation worker and creates `build/ReBF2-site.zip`. The archive contains only ReBF2 files and its cover. For a JavaScript-only update, verify the existing R2 files with `node tools/r2/release.mjs verify` and `node tools/r2/release.mjs entry` in the sibling checkout. Deploy just the site ZIP when the asset manifest and Wasm match. New exports use a separate Wasm version for immutable URLs. For changed resources use the R2 upload script with `stage`, then `publish` after verification. The client uses versioned Wasm and the v2 manifest at `https://resource2.19930724.xyz/game/battlefield2/client/`. Extract the archive at the HTTPS site root, replacing `ReBF2.html` last.
 
 ## Tests
 

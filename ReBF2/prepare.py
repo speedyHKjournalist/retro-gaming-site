@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -24,7 +25,10 @@ modules = ['loader.mjs', 'worker.mjs', 'io.mjs', 'render_worker.mjs']
 manifest = json.loads((web / 'client/pack-v2.json').read_text())
 if manifest.get('version') != 2:
     raise ValueError('ReBF2 requires a v2 export')
-version = hashlib.sha256((web / 'client/build.mjs').read_bytes()).hexdigest()[:16]
+build = (web / 'client/build.mjs').read_bytes()
+version = hashlib.sha256(build).hexdigest()[:16]
+match = re.search(rb"^export const wasmVersion='([a-f0-9]{16})'$", build, re.MULTILINE)
+wasm_version = match[1].decode() if match else version
 
 
 def replace(path, old, new):
@@ -40,9 +44,9 @@ with tempfile.TemporaryDirectory() as temp:
     stage = Path(temp)
     shutil.copytree(web / 'client', stage / 'client', ignore=shutil.ignore_patterns('*.wasm', '*.br'))
     shutil.copyfile(web / 'loader.mjs', stage / 'loader.mjs')
-    remote = f"new URL(path.endsWith('.wasm')?'{version}/'+path:path,'{url}')"
+    remote = f"new URL(path.endsWith('.wasm')?'{wasm_version}/'+path:path,'{url}')"
     if args.versioned_wasm:
-        prefix = f'game/battlefield2/client/{version}/'
+        prefix = f'game/battlefield2/client/{wasm_version}/'
         bundle = root / 'build/ReBF2-wasm-r2.zip'
         bundle.parent.mkdir(exist_ok=True)
         with ZipFile(bundle, 'w') as out:
